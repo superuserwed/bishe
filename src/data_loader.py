@@ -37,7 +37,8 @@ def load_real_data(data_dir: str) -> pd.DataFrame:
             Col12: BP mag            ← 与 Col13 之差为颜色指数
             Col13: RP mag
 
-    返回 DataFrame，列: exposure_id, zenith_distance, color_index, ra_oc, dec_oc
+    返回 DataFrame，列: exposure_id, zenith_distance, color_index, bp_g, g_rp,
+                       g_mag, ra_oc, dec_oc
     """
     records: List[dict] = []
     data_path = Path(data_dir)
@@ -65,12 +66,16 @@ def load_real_data(data_dir: str) -> pd.DataFrame:
                         if zenith_distance is None:
                             continue
                         try:
+                            g_mag = float(tokens[5])
                             bp = float(tokens[12])
                             rp = float(tokens[13])
                             records.append({
                                 "exposure_id":     txt_file.name,
                                 "zenith_distance": zenith_distance,
-                                "color_index":     bp - rp,
+                                "color_index":     bp - rp,   # BP-RP: 传统单色指数
+                                "bp_g":            bp - g_mag, # BP-G:  蓝端色梯度，DCR 最敏感区间
+                                "g_rp":            g_mag - rp, # G-RP:  红端色梯度
+                                "g_mag":           g_mag,      # G 星等，信噪比代理量
                                 "ra_oc":           float(tokens[10]),
                                 "dec_oc":          float(tokens[11]),
                             })

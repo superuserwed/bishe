@@ -1,0 +1,208 @@
+Abstract
+Since the advent of Gaia catalog, positional precision of a ground-based telescope can be greatly improved by correction of more subtle errors, including positional biases induced by atmospheric turbulence, and some instrumental factors such as geometric distortion and the charge transfer efficiency. In our previous work, the correlation of positional precision as a function of two objects’ separation is studied and found to be effectively modeled by a sigmoidal function, which provides a good description of this rule. Based on our understanding of the physics of the precision premium, we further refine the astrometric approach in this paper, which determines a target's position in a small region through a weighting scheme. Based on the reductions of the observations of several open clusters and Himalia, Jupiter's largest irregular satellite, the refined approach has demonstrated substantial improvements in positional precision, particularly in scenarios where a sufficient number of reference stars are present in dense fields. We suspect that the contributing factor might be the refined approach's ability to mitigate not only turbulence effects but instrumental effects as well, prevalent among closely spaced star images, given that the approach focuses on localized measurements within a confined area.
+
+Export citation and abstract
+BibTeXRIS
+
+Previous article in issue
+Next article in issue
+Related links
+
+Original content from this work may be used under the terms of the Creative Commons Attribution 4.0 licence. Any further distribution of this work must maintain attribution to the author(s) and the title of the work, journal citation and DOI.
+
+1. Introduction
+Now, the Gaia catalog (Gaia Collaboration et al. 2016; L. Lindegren et al. 2018, 2021) serves as a benchmark for ground-based astrometric standards, allowing researchers to refine their techniques and algorithms for measuring celestial positions. Many small and moderate-size telescopes can identify and correct systematic errors more effectively by comparing their results to the ones based on Gaia's data, and finally to achieve a precision below ten milliarcseconds (mas).
+
+However, further improvement would be difficult for ground-based astrometry. First of all, telescopes without adaptive optics systems are limited by atmospheric turbulence, which should be the dominant source of positional uncertainties for bright stars on ground-based exposures. N. Zacharias (1996) analyzed astrometric calibration residuals based on short, repeated observational data taken with the KPNO and CTIO 0.9 m telescopes. The uncertainty caused by the atmosphere turbulence, after a linear transformation of the raw x, y data, is found to be 3–7 mas, normalized to 100 s exposure time and a field of view of 20′ near the zenith.
+
+The utilization of Gaussian process regression (GPR; W. H. Press et al. 1992; C. E. Rasmussen & C. K. I. Williams 2006; R. Frigola et al. 2013) has developed into a successful strategy for rectifying the stochastic errors induced by atmospheric turbulence, henceforth referred to as turbulence errors. The GPR's capability to model and subsequently diminish turbulence errors has been exemplified in recent studies (G. M. Bernstein et al. 2017; W. F. Fortino et al. 2021; P.-F. Lget et al. 2021), where it has demonstrated a profound efficacy in enhancing the precision of astrometric measurements. Specifically, the application of anisotropic Gaussian processes (P.-F. Lget et al. 2021) has led to a significant reduction in the covariance of astrometric residuals for bright sources, thereby attenuating the impact of atmospheric contributions and substantially improving the quality of astrometric data. This sophisticated approach, grounded in the principles of Gaussian random fields, offers a robust framework for interpolating turbulence errors across the field of view.
+
+Building upon the discussion of atmospheric turbulence as a predominant source of error in ground-based astrometry, we now turn our attention to the instrumental dynamic effects that also significantly impact the precision of astrometry. These effects, although often subtle, can introduce substantial uncertainties if not properly accounted for in the data analysis process.
+
+Geometric distortion, as one of the most important instrumental systematic, are inherent to the design and fabrication of the telescope's optical components. They can be static, such as the distortions observed in the Wide Field Planetary Camera 2 of the Hubble Space Telescope, where each of the four CCDs exhibits a distortion reaching up to five pixels at the edge of the field (J. Anderson & I. R. King 2003). This type of distortion is relatively stable and can be corrected for using some calibration techniques (J. Anderson & I. R. King 2003; P. B. Cameron & S. R. Kulkarni 2007; Q. Y. Peng et al. 2012).
+
+However, dynamic distortions pose a greater challenge. These are variations that occur in real-time due to changing environmental conditions. For instance, temperature fluctuations can cause the secondary mirror of the Optical Telescope Assembly (OTA) to move slightly, leading to short-term focus changes known as “OTA breathing” (H. Hasan & P. Y. Bely 1994). These changes can manifest as distortion variation in different CCD frames captured, affecting the accuracy of astrometric measurements. What is more, mechanical flexures are another critical aspect of instrumental dynamic effects. The gravitational flexure of the instrument, particularly for optical systems and imaging cameras mounted at the Cassegrain focus, can cause the telescope to flex as it tracks across the sky (P. B. Cameron et al. 2009). This flexure can lead to significant positional errors in the astrometric data.
+
+The paper by S. H. Lubow et al. (2021) presents a refinement in astrometric accuracy for the Pan-STARRS1 (PS1) Data Release 2. Specifically, the authors utilize a spatially adaptive correction algorithm by measuring a target's position relative to the nearest 33 reference stars. This method effectively reduces the positional residuals by 33% and proper motion residuals by 24%, which showcases an alternative strategy to GPR for enhancing astrometric precision. It should be note that, there are systematic, spatially variable errors when comparing PS1 original mean positions and Gaia DR2 positions. However, the errors are similar in a small region and the situation is similar to the turbulence errors and some instrumental systematic errors we discussed above.
+
+Such type of a local differential measurement is an effective mean of minimizing some of the instrumental effects especially if the telescope optics and instrument varies, such as suffering from telescope flexure or focus variations during the observation, since average correction solutions could not account for some of the instrumental systematics errors as they likely would change as conditions change. For example, J. Anderson et al. (2006) present a local transformation approach to measure the target's position relative to its nearest 55 reference stars, which minimizes the effect of uncorrected distortion. This technique is also effective for identify the obvious cluster-member stars because of a much lower intrinsic velocity dispersion among the cluster-members than the field stars (J. Anderson et al. 2006; R. K. S. Yadav et al. 2008; A. Bellini et al. 2009).
+
+Inspired by these methods, we propose a similar program in this paper, which determines a target's position in a small region through a weighting scheme. In order to explain our method, we recall our experience first from ground-based astrometry of natural satellites.
+
+Similarly, astrometry of two short-separation natural satellites can also delivery high-precision results by measuring one's position relative to another, founded by D. Pascu (1994) and the phenomenon is called the precision premium. The contribution for the high-precision results might be that, the similar turbulence errors of the two satellites and the centering errors caused by the instrumental effect (called instrumental error in this paper) have been reduced effectively. Based on the idea of the precision premium, a method called mutual approximation is developed. It measures central instant at the closest approach between a fast moving target and another reference in the sky plane and is applied to the astrometry of Galilean satellites (B. Morgado et al. 2019), Uranus satellites (S. Santos-Filho et al. 2019), and a main-belt asteroid (702) Alauda (B. F. Guo et al. 2023b). The best positional precision through the precision premium can reach about 1–3 and 1–4 mas in R.A. and decl., respectively (B. F. Guo et al. 2023b).
+
+To further benefit from the precision premium, we investigated the effective range of the precision premium and found that the precision premium works at less than about 100″ for two specific objects and the relative positional precision as a function of two objects’ separation can be well fitted by a sigmoidal function (F. R. Lin et al. 2019).
+
+In this paper, we aim to exert the precision premium of the reference stars on the target when it is imaged in an area of high stellar density, through a weighting scheme. The weighting scheme allows a reference star to be assigned a weight factor on the scale of the separation between the reference star and the target. The approach is also a spatially adaptive algorithm. Based on our previous work (F. R. Lin et al. 2019), better astrometric precision would be achieved in a smaller region. However, the determination for the plate model needs an adequate number of reference stars in such a small region. Therefore, the region for measuring a target should be increased gradually until the determination for the plate model is credible, of which the radius are not larger than about 100″.
+
+To test the performance of the refined approach, we reduce the observations of several open clusters, which have been calibration fields of our astrometric programs (Q. Y. Peng et al. 2015; H. J. Xie et al. 2019; Y. J. Shang et al. 2022) for many years. The refined approach are compared with the early version of the precision premium (PP) technique and a conventional weighted fourth-order polynomial in terms of precision. we also rereduce the observations of Himalia, the largest irregular satellite of Jupiter, when there are adequate reference stars in dense fields. The results demonstrate and quantify benefits that the refined approach bestows on ground-based astrometry.
+
+This paper is organized as follows. In Section 2, the procedure of the refined approach is given. The results derived by the refined approach are compared with a conventional weighted fourth-order polynomial and the early version PP technique based on the observations of several open clusters. In Section 3, as a demonstration of the improvement to the science, the observations of Himalia are rereduced. The results are compared with the ones using the early version PP technique. In Section 4, discussions and conclusions are given.
+
+2. Method and Analysis
+In order to explain the refined approach explicitly, we first present the error budget of ground-based astrometry. As Gaia is providing unprecedented high-precision astrometric parameters, the major error of ground-based astrometry has three components:
+
+1)  
+Shot noise, also known as poisson noise, which affects the centering accuracy on the detector. This component mainly depends on the signal-to-noise ratio (SNR) and the seeing of the target.
+2)  
+Static errors of transforming celestial coordinate (such as the apparent topocentric position) to detector coordinate. These errors mainly include the static term of the instrumental effects, such as the differential color refraction (DCR), geometric distortion (GD), the charge transfer efficiency (CTE), and so on, during the observations. These errors are estimated based on the prederived correction models.
+3)  
+Dynamic errors of transforming celestial coordinate to detector coordinate, mainly result from turbulence errors and the dynamic term of the instrumental systematic. It should be note that, the turbulence error is hard to estimate since it changes fast during the observation. And when the observations account instrumental issues and systematics such as telescope flexure or focus variations, the residuals from the correction models should not be underestimated.
+
+When a star is imaged in a dense field, its positional uncertainty should be approximately reduced to the shot noise limit based on its SNR and the seeing on the observation, if the second and the third components of errors are calibrated properly via some robust procedures.
+
+In this section, the observations of several open clusters are first calibrated in term of several static errors, including the GD effect, the CTE effect, and the DCR effect. Then we further focus on the dynamic errors, which mainly result from the turbulence and the instrumental variation. Next, the refined approach are compared with a conventional weighted fourth-order polynomial (F. R. Lin et al. 2019) and the early version PP application in terms of precision. Note that the details of a weighted fourth-order polynomial are given in Section 2.2. Lastly, the positional precision as the average separation of the reference stars relative to a target is studied and modeled based on observations of different instruments and different sites.
+
+2.1. Instruments and Observations
+To derive the GD solution for our astrometric programs (Q. Y. Peng et al. 2015; H. J. Xie et al. 2019; Y. J. Shang et al. 2022), several open clusters were observed for many years. During the observation, a dithering strategy was arranged by a set of pointings with a step of about ~1. And the observations were obtained in I filter with exposure time of about 15–60 s. Details of the telescopes and CCD cameras are shown in Table 1, and the details of the observations are shown in the first four columns of Table 2.
+
+Table 1. The Specifications of the Telescopes and the CCDs
+
+Parameter	1.0 m (Kunming)	1.0 m (Kunming)	0.8 m (Yaoan)	2.4 m (Lijiang)
+ 	CCD#1	CCD#2	CCD#3	CCD#4
+Approximate Focal Length	1330cm	1330cm	800 cm	1920 cm
+Diameter of Primary Morror	100 cm	100 cm	80 cm	240 cm
+Size of CCD Array	2048 × 2048	4096 × 4112	2048 × 2048	1900 × 1900
+Size of Pixel	13.5μ × 13.5μ	15μ × 15μ	13.5μ ×  13.5μ	15μ ×  15μ
+Approximate Scale Factor	0209 pixel−1	0234 pixel−1	0346 pixel−1	0286 pixel−1
+Effective FOV				
+Download table as: 
+ASCIITypeset image
+
+Table 2. Details of the Observations and the Statistics of the Results in Terms of Precision for Section 2.4
+
+CCD	Date	Target	Exp-time	ZD	FWHM	σα1	σδ1	σα2	σδ2		
+ 	 	 	 	(∘)	 	 	 	 	 	 	 
+CCD#1	2018.11.02	M35	79 × 60 s	12.0–43.1	136−157	3.8	3.5	3.4	2.9	11%	17%
+ 	2019.10.22	M35	67 × 60 s	0.7–16.3	139−153	4.4	4.8	4.1	4.0	7%	17%
+ 	2019.11.23	M35	49 × 60 s	9.6–25.2	150−156	3.7	4.7	3.5	4.3	5%	9%
+CCD#2	2018.11.13	M35	52 × 60 s	0.6–16.5	164−172	3.3	5.0	2.1	2.8	36%	44%
+ 	2021.01.15	M35	33 × 30 s	7.4–17.5	170−193	4.0	6.2	2.1	2.7	48%	56%
+ 	2021.12.09	M35	96 × 60 s	0.6–24.1	173−190	4.5	5.0	3.2	2.9	29%	42%
+CCD#3	2019.10.12	M35	23 × 60 s	20.9–34.6	173−197	4.5	5.4	2.8	2.8	73%	77%
+ 	2019.11.27	M35	40 × 60 s	2.6–14.2	189−227	4.6	6.6	3.2	3.6	30%	45%
+ 	2019.12.01	M35	47 × 60 s	20.4–34.9	193−212	5.1	7.0	3.2	3.9	37%	44%
+CCD#4	2013.02.06	M35	47 × 15 s	2.5– 9.8	208−215	6.4	8.3	5.4	6.8	16%	18%
+ 	2015.01.31	NGC 1664	44 × 40 s	17.0–18.4	175−202	3.8	5.3	3.0	3.8	21%	23%
+ 	2015.02.09	NGC 2324	44 × 40 s	29.0–35.0	182−221	4.5	6.8	3.2	4.1	29%	40%
+average	 	 	 	 	 	 	 	 	 	26%	34%
+Note. The first sixth columns are the specification of the observations, including CCD, the observational epoch, the number and the exposure time of each observations set, the target, the observational zenith distance (ZD), and the full width at half maximum (FWHM) of a typical reference star. The last six columns are the average precisions derived from the conventional weighted fourth-order polynomial (subscript 1), the precisions derived from the refined approach (subscript 2), and the premium rates () of the average precision by using the refined approach in two directions. Note that the residuals in R.A. direction have multiplied with cos (decl.), and the average precisions are given in mas and they are derived from the stars brighter than 14 Gmag. More details about the precision (σ) and the premium rate () can be found in Section 2.4.
+
+Download table as: 
+ASCIITypeset image
+
+2.2. Preliminary Reduction and Calibration for Static Errors
+First, the standard procedures including debiasing and flat fielding are performed. The pixel positions (x, y) of stars are achieved by a two-dimensional Gaussian centering. Second, we match the star's pixel positions with Gaia DR3 (L. Lindegren et al. 2021), and calculate their topocentric apparent positions at the observational epoch considering all the astrometric effects and the atmosphere-refraction effect. Note that the Gaia sources, of which the renormalised unit weight errors are larger than 2.0 have been excluded. Third, through the central projection the theoretical standard coordinate (ξc,ηc) of each matched star is calculated based on Gaia catalog and the observed standard coordinate (ξo,ηo) can be expressed via a fourth-order polynomial as following:
+
+To solve the 30 plate constants (ak, bk) for each observation, a weighted least-squares solution is applied. The weight of each star in the least-squares solution is designated by w = 1/σ(m)2. σ(m) can be expressed via a sigmoidal function, which describes the relation between the positional precision (σp) as a function of Gmag (similar to the fitted curve of the first column of Figure 1 in F. R. Lin et al. 2019). We also derive the precision-premium curve according to F. R. Lin et al. (2019; similar to the fitted curve of the first column of Figure 3 in F. R. Lin et al. 2019), which describes the relative positional precision (σr) as a function of the angular separation between two stars. Further, we calibrate the CTE effect and the DCR effect of the observations according to F. R. Lin et al. (2020). Finally, the GD solution is derived by the method proposed by Q. Y. Peng et al. (2012) and applied to the stars’ pixel positions.
+
+2.3. Methodology
+After the preliminary reduction, the DCR effects, the average CTE effects, and the average GD effects of the observations have been corrected. The major errors left on the stars’ pixel positions result from three components, which are discussed before: (1) stochastic wander of the star source caused by the atmospheric turbulence; (2) potential residual caused by the variation of instrumental systematics such as thermal or flexure induced in the telescope's optics during the observation; (3) centering noise based on a source's SNR and seeing. And the refined approach, which corrects the turbulence errors and some dynamic instrumental errors, is interpreted as follows.
+
+For a dense sky region, such as an open cluster, the accurate positions Gaia DR3 provides can be used to form a net to reduce the turbulence errors and some dynamic instrumental errors. Specifically, if the region of the net is small enough, the turbulence errors and some dynamic instrumental errors of the pixel positions in the net are similar, and therefore the errors in the center of a net can be significantly reduced by relating the pixel positions (affected by turbulence effects and instrumental effects) of the stars in the net to their topocentric apparent positions (unaffected) in the process of the determination for the plate model. Each position of a star on the observation is taken as the central position of the net and its observed apparent position would be derived via a weighted first-order or second-order polynomial, which depends on the number of the high-SNR reference stars. By considering the contribution of positional precision (σp) as a function of Gmag and the relative positional precision (σr) as a function of the angular separation between the reference star and the central position of the net, the weight of each reference star is set to , where σp0 is the relative positional precision of the highest-SNR reference star on each observations.
+
+Initially, the region is set to 30″ when the reduction of each star is started. If there are not enough reference stars for the determination of the plate model, the region will be increased gradually until the condition is met. The procedure of the refined approach is visualized in Figure 1.
+
+Zoom InZoom OutReset image size
+Figure 1. Diagram of the refined approach procedure.
+
+Download figure:
+
+Standard imageHigh-resolution image
+2.4. The Improvement of Astrometric Errors
+To illustrate the performance of the refined approach, a conventional weighted fourth-order polynomial (F. R. Lin et al. 2019) are adopted for the observation sets for comparison. Figure 2 shows the histograms depicting positional precision for the stars within the observation sets, as derived from both solutions. Significant improvements of the precisions in both R.A. and decl. are evident.
+
+Zoom InZoom OutReset image size
+Figure 2. The results of the precisions derived via a conventional weighted fourth-order polynomial in blue and the refined approach in red, respectively. The modes are shown as colored numbers. The bin size is 0.3 mas. Note that, the residuals in R.A. direction have multiplied with cos(decl.).
+
+Download figure:
+
+Standard imageHigh-resolution image
+An additional advantage is the reduced discrepancy in precision between the R.A. and decl. direction. The primary factor attributing to this improvement might be the refined approach’s effective correction of anisotropic turbulence-induced shifts on the stars’ positions, as discussed in several researches about turbulence errors (G. M. Bernstein et al. 2017; W. F. Fortino et al. 2021; P.-F. Lget et al. 2021). Atmospheric turbulence typically has a preferred direction due to wind direction and the wind direction at an observatory has a preferred direction, on average. So it is unlikely that the wind direction projected on the sky would average out the turbulence effects and they most possibly affects the precision of R.A. and decl. measurements differently. Moreover, we speculate that another potential factor might be the refined approach's capability to mitigate not only turbulence effects but instrumental effects as well, prevalent among closely spaced star images, given that the approach focuses on localized measurements within a confined area.
+
+To further look into the performance of the refined approach, we conducted a comparative analysis of the precisions yielded by both solutions, as illustrated in Figure 3. The right panel of Figure 3 demonstrates a consistent enhancement of approximately 2.5 mas in positional precision for well-exposured and high-SNR stars brighter than about 13 Gmag. The enhancement of position precision at the bright end is less significant than the medium-bright stars and the reason might be effects of saturation. The positional errors escalate for fainter stars, primarily due to the decreasing SNRs of their star images, as the shot noise potentially emerges as the predominant factor affecting positional measurements.
+
+Zoom InZoom OutReset image size
+Figure 3. The left panel shows the average precisions () in Gmag bins for the observations via a conventional weighted fourth-order polynomial in blue and the refined approach in red. The right panel shows the difference of the precisions. The enhancement of position precision at the bright end is less significant than the medium-bright stars and the reason might be effects of saturation. The bin size is 0.5 Gmag. Note that, the residuals in R.A. direction have multiplied with cos(decl.).
+
+Download figure:
+
+Standard imageHigh-resolution image
+To draw quantitative conclusions about the relative improvement level of the refined approach, especially for high-SNR stars (Gmag < = 14), we define the premium rate in percentage:
+
+where Pconv is the average precision derived via a conventional weighted fourth-order polynomial and Pnew is the average precision derived via the refined approach for high-SNR stars.
+
+Instead of using a conventional weighted high-order polynomial, the premium rates of precision by using the refined approach are shown in the last two columns of Table 2. The average of the premium rate of precision is 26% in R.A. direction and 34% in decl. direction, respectively. We also calculate the average premium rate () of precision for each CCD and is found to grow with the increasing of the effective FOV, as shown in Figure 4. But seem to converge to about 40% at large FOV. We suspect the reason might be primarily attributed to the increased availability of the reference stars, which facilitates the construction of a more accurate correction model prior to executing the refined approach. We also explore the relationship between and, respectively, the exposure time, full width at half maximum (FWHM) of a typical reference star, and the zenith distance in the Table 2, but no obvious trends are found.
+
+Zoom InZoom OutReset image size
+Figure 4. The average premium rate of the precision () as a function of the effective FOVs. The blue circles represent the premium rate and the red stars marks the average premium rate of the observation taken with the same CCD. Note that, the residuals in R.A. direction have multiplied with cos(decl.)
+
+Download figure:
+
+Standard imageHigh-resolution image
+2.5. Comparison with the Early Version PP Technique
+The early version PP technique takes only single star as reference, which is required to have a high-SNR star image on the observation, while the refined PP technique measures a target relative to several reference stars, including the high-SNR images and the low-SNR images as well. The results derived via the two methods are compared in terms of precision.
+
+All the observations are processed via the two techniques and the refined PP technique exhibits the improvements of the positional precision for all the observations. For brevity, only the results of the observations of 2018 November 13 and 2021 January 15 taken with CCD#2 are picked to show in the following section.
+
+To ensure the early version PP technique to achieve high-precision results, both the target star and the reference star should have positional precisions (σp), which are not worse than 10 mas. Moreover, the target star would be measured relative to the nearest reference star within 60″ radius. For the same target stars, the results of the two observation sets derived via the two methods are shown in Figure 5. The refined approach exhibits a significant improvement over the early version PP technique for high-SNR stars in terms of precision. Moreover, the precisions in R.A. and decl. directions becomes marginally more aligned by using the refined approach since it takes more stars as reference to determine a more accurate plate model.
+
+Zoom InZoom OutReset image size
+Figure 5. The results of the precisions derived via the early version PP technique (black circle) and the refined approach (red circle) for 2018 November 13 and 2021 January 15, respectively. The average of each bin of 1 Gmag is marked as a blue circle. The dotted line marks the average precision for all the results of each method. Note that the residuals in R.A. direction have multiplied with cos(decl.).
+
+Download figure:
+
+Standard imageHigh-resolution image
+To further look into how the low-SNR reference stars affect the refined approach, the refined approach is performed again by using only the high-SNR reference stars, the precision of which are not worse than 30 mas. The derived results are compared with the results by using both the high-SNR reference stars and low-SNR reference stars. As illustrated averages of the differences in Figure 6 (marked as red circles), the precision differences between the two sets of results were found to be minimal statistically. However, the results of 2018.11.13 has more scattered points than the ones of 2021.01.15. After checking carefully, we suspect there might be two reasons. One reason is that, positional determination for a target star near the edge of the FOV are easily affected by the reference star, whether it has high-SNR or low-SNR since the reference star is important for correction of the edge GD effects which are hard to addressed. Another reason is that the total FOV covered by the observations on 2018 November 13 is much larger than the observations on 2021 January 15, which increases the number of the target stars that are near the edge. Overall, this result suggests that the inclusion of low-SNR reference stars, inherently plagued by larger centroiding errors due to their low SNR, does not significantly contribute to the enhancement of the astrometric solution under our refined method. Consequently, the refinement process appears to be largely unaffected by the integration of these less reliable reference stars.
+
+Zoom InZoom OutReset image size
+Figure 6. The differences of the precisions () by using only high-SNR reference stars and by using both high-SNR reference stars and low-SNR reference stars when measuring the same stars via the refined approach. Average of each bin of 1 Gmag is marked as a red circle. Note that, the residuals in R.A. direction have multiplied with cos(decl.).
+
+Download figure:
+
+Standard imageHigh-resolution image
+3. Application to the Jupiter’s Satellite Himalia
+As a demonstration of the improvement to the science, we rereduce some of the observations of Himalia (Y. J. Shang et al. 2022), the largest irregular satellite of Jupiter (J6), when the target is imaged with I filter in the dense stellar field near the galactic plane. All the observations are taken with CCD#4 installed in the 2.4 m telescope at Lijiang Observatory. Note that we also observed other irregular satellite of Jupiter but the low SNRs of their images may bring more uncertainties in centroiding. Since Jupiter is near the galactic belt on 2019 yr, the observations have sufficient reference stars; therefore, the observations of J10, J12, and J13 with 60 s exposure time are used for calibration of the DCR effects and GD effect of the astrometric positions of Himalia. Moreover, For achieving reliable positions of Himalia, some observations are excluded when Himalia is very close to a reference star or it is greatly affected by the flux of a nearby saturated star. Because we focus on the validity of the refined approach in this paper, any star image subtraction, such as an effective point-spread-function subtraction (J. Anderson & I. R. King 2000; Y. J. Shang et al. 2022), or other image processing techniques would not be used for these problems. The details of the observations are shown in Table 3.
+
+Table 3. Details and the Rereduced Results of the Observations of Himalia via a Weighted Fourth-order Polynomial (30c), the Early Version PP Technique (PP), and the Refined Approach (Refined PP)
+
+Date	Exp-time	ZD	FWHM	30c	Early Version PP	Refined PP
+ 	 	(∘)	 	〈Δα〉	σα	〈Δδ〉	σδ	〈Δα〉	σα	〈Δδ〉	σδ	〈Δα〉	σα	〈Δδ〉	σδ
+2019.05.09	10 × 20s (39)	49.7–50.1	154−160	−0.5	12.6	−14.4	19.0	0.8	12.6	−14.5	19.0	−2.1	9.5	−9.9	12.1
+2019.05.10	11 × 20s (46)	49.0–49.1	192−196	3.0	6.8	−11.6	11.7	5.4	6.8	−12.0	11.8	2.3	5.3	−6.0	8.0
+2019.05.12	9 × 20s (45)	49.1–49.2	149−155	−4.9	7.0	0.1	10.6	−4.4	7.0	1.1	10.6	−2.7	5.0	−0.2	5.2
+2019.05.14	10 × 20s (37)	49.1–49.2	151−159	−3.7	11.3	2.8	18.2	−1.0	11.3	1.8	18.0	−5.0	8.4	−5.8	10.0
+Average	 	 	 	−1.5	9.4	−5.8	14.9	0.2	9.4	−5.9	14.9	−1.9	7.1	−5.5	8.8
+Note. The first four columns are the date of the observations, the number of the frames times the exposure time, the range of the zenith distance (ZD), and the range of FWHM of a typical reference star, respectively. The number of the frames for correction of the systematic effects are in parentheses of the second column. The last 12 columns list the mean residuals (indicated by angle brackets) and the precisions in R.A. and decl. direction via different approaches. The results of the statistics on the astrometric reduction are in mas. Note that, the residuals in R.A. direction have multiplied with cos(decl.).
+
+Download table as: 
+ASCIITypeset image
+
+The major process of the astrometric reduction is similar to Y. J. Shang et al. (2022). And the correction for the DCR effects of Himalia is based on the BP-RP derived by B. F. Guo et al. (2023a). The stacked results of the four nights for stars before and after DCR correction are shown in Figure 7. The dispersion of residuals in altitude is nearly the same as that in the unaffected azimuth direction.
+
+Zoom InZoom OutReset image size
+Figure 7. Residual in alt-azimuth coordinate system against (BP − RP)Gaia before and after DCR correction. Note that the results are based on the stars brighter than 16 Gmag.
+
+Download figure:
+
+Standard imageHigh-resolution image
+A weighted fourth-order polynomial (i.e., 30 plate constant method as shown in Section 2.2), the early version PP technique and the refined approach are performed to derive the observed astrometric positions of Himalia, respectively. Note that the observed astrometric positions of Himalia via the early version PP technique are measured relative to the nearest high-SNR star within 60″ radius.
+
+The observed astrometric positions are compared with Himalia's theoretical astrometric positions from the JPL4 Horizons ephemeris (A. B. Chamberlin et al. 1997), including the satellite ephemeris Jup344 and planetary ephemeris DE441 (Jup344+DE441). The residuals via the three approaches are shown in Figures 8 and 9, and the statistical results are shown in the last twelve columns of Table 3. It can be found that, the weighted fourth-order polynomial and the early version PP technique have similar positional residuals and precisions. And the reasons might be the sufficient reference stars allow the solved plate constants of a CCD frame to be accurate enough and the errors of the plate constants might be reduced marginally even if performing the early version PP technique in a very small separation. Clearly, the refined approach exhibits a significant improvement especially in decl. direction compared with the other two approaches. More importantly, the precisions of the two directions by the refined approach stay almost at the same level. These results demonstrate the potential to achieve better precision in ground-based astrometry by using the refined approach, since it exploits the precision premium effects of more reference stars in a small region for the positional measurement of the target.
+
+Zoom InZoom OutReset image size
+Figure 8. The residuals of the astrometric reduction for Himalia's observations of each night via a weighted fourth-order polynomial (30c), the early version PP technique, and the refined approach (refined PP), which are marked as a black circle, blue circle, and red circle, respectively. Note that the residuals in R.A. direction have multiplied with cos(decl.).
+
+Download figure:
+
+Standard imageHigh-resolution image
+Zoom InZoom OutReset image size
+Figure 9. All the residuals of the astrometric reduction for Himalia via a weighted fourth-order polynomial (30c), the early version PP technique, and the refined approach (refined PP), which are marked as a black circle, blue cross, and red triangle, respectively. Note that the residuals in R.A. direction have multiplied with cos(decl.).
+
+Download figure:
+
+Standard imageHigh-resolution image
+4. Discussion and Conclusion
+Based on our understanding of the physics of the precision premium, we proposed a refined precision premium (PP) approach in this paper, which exerts the precision premium of the reference stars on the target when it is imaged in an area of high stellar density through a weighting scheme. Based on the reductions of the observations of several open clusters and Himalia, the largest irregular satellite of Jupiter, we found that the refined approach exhibits significant advantages over the early version PP technique and a weighted fourth-order polynomial in terms of positional precision. It is found that the improvement increases with the increase of FOV in a certain range. The opportunity to apply the refined approach would improve with the advent of more deep and dense astrometric catalogs and telescopes with a large FOV in the future.
+
+Another improvement the refined approach bestows should be that, the deviation of the precision between R.A. and decl. direction becomes smaller. We think the contribution might be due to the fact that the refined approach performs local measurements in a small region, in which not only the positional error caused by turbulence effects but also most of the instrumental effects are common for star images sufficiently close together. Since there is a definite trend to install mosaic instruments with increasing numbers of chip elements (Z. J. Zheng et al. 2022) for current or future optical imaging telescopes, intensive researches are needed to derive average correction models of the complex systematic effects. After applying average correction models, many of the residual systematic effects that affect positional precision can further be absorbed via the refined approach.

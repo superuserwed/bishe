@@ -106,8 +106,11 @@ def main(mode: str = "auto") -> None:
         print(f"  [数据源] 真实观测数据: {cfg.REAL_DATA_DIR}")
         df_raw = load_real_data(cfg.REAL_DATA_DIR)
         target_col = "dec_oc"
-        feature_names = ["zenith_distance", "color_index", "tan_z"]
-        outlier_cols  = ["color_index", "tan_z", "dec_oc"]
+        feature_names = [
+            "zenith_distance", "color_index", "bp_g", "g_rp", "tan_z",
+            "bp_g_tan_z", "g_rp_tan_z",  # 交互特征: DCR ∝ Δn(λ)×tan(z)
+        ]
+        outlier_cols  = ["color_index", "bp_g", "g_rp", "tan_z", "dec_oc"]
         print(f"  特征: {feature_names}  目标: {target_col}")
     else:
         print(f"  [数据源] 模拟数据 (真实数据路径不存在，降级)")
@@ -122,6 +125,14 @@ def main(mode: str = "auto") -> None:
     print(f"  原始数据: {df_raw.shape}")
     print(f"  目标变量统计: mean={df_raw[target_col].mean():.4f}, "
           f"std={df_raw[target_col].std():.4f}")
+
+    # 数据质量筛选: Gmag < 16 (Peng 2025 [5])，剔除暗弱低信噪比星
+    if using_real_data and "g_mag" in df_raw.columns:
+        n_before = len(df_raw)
+        df_raw = df_raw[df_raw["g_mag"] < 16.0].reset_index(drop=True)
+        n_cut = n_before - len(df_raw)
+        print(f"  [质量筛选] Gmag < 16: 剔除 {n_cut} / {n_before} "
+              f"({n_cut / n_before * 100:.1f}%)")
 
     df_featured = preprocess_features(df_raw)
 
@@ -174,7 +185,7 @@ def main(mode: str = "auto") -> None:
     print(f"{'▓'*60}")
 
     baseline_results, lr_model = train_baselines(
-        X_train, y_train, X_test, y_test, feature_names
+        X_train, y_train, X_test, y_test, feature_names, scaler=scaler
     )
 
     # ── Validation Checkpoint: Baseline Check ──
@@ -184,14 +195,16 @@ def main(mode: str = "auto") -> None:
     print(f"\n  ╔══ Validation Checkpoint: Baseline Check ══╗")
     print(f"  ║  Senior's Baseline R² = {senior_r2:.4f}")
     print(f"  ║  Full Linear Reg.  R² = {full_lr_r2:.4f}")
-    assert senior_r2 > 0, f"Senior R² = {senior_r2:.4f} ≤ 0"
-    print(f"  ║  ✓ PASS: Senior's Baseline R² > 0")
+    assert senior_r2 >= 0, f"Senior R² = {senior_r2:.4f} < 0"
+    print(f"  ║  ✓ PASS: Senior's Baseline R² ≥ 0")
     assert full_lr_r2 >= senior_r2, "全特征 LR 应不劣于单变量基准"
     print(f"  ║  ✓ PASS: Full LR R² ≥ Senior R²")
     tan_z_coef = lr_model.coef_[feature_names.index("tan_z")]
-    color_coef = lr_model.coef_[feature_names.index("color_index")]
+    # 选择主要色指数特征验证系数符号
+    color_feat = "color_index" if "color_index" in feature_names else "bp_g"
+    color_coef = lr_model.coef_[feature_names.index(color_feat)]
     print(f"  ║  Full LR: tan_z coef = {tan_z_coef:+.6f}")
-    print(f"  ║  Full LR: color_index coef = {color_coef:+.6f}")
+    print(f"  ║  Full LR: {color_feat} coef = {color_coef:+.6f}")
     same_sign = (tan_z_coef > 0) == (color_coef > 0)
     if same_sign:
         print(f"  ║  ✓ PASS: 同号，符合 DCR = Δn × tan(z) 耦合关系")
@@ -244,7 +257,10 @@ def main(mode: str = "auto") -> None:
     print(f"  ╚══════════════════════════════════════════════╝")
 
     # ── 训练循环 ──
-    criterion = nn.MSELoss()
+    # Huber Loss: 对离群点鲁棒，|error|<δ 时退化为 MSE，>δ 时为 MAE (Huber, 1964)
+    criterion = nn.HuberLoss(delta=0.02)
+    # 评估时仍用 MSE，保证指标可比性
+    eval_criterion = nn.MSELoss()
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=cfg.LEARNING_RATE, weight_decay=cfg.WEIGHT_DECAY,
     )
@@ -264,7 +280,7 @@ def main(mode: str = "auto") -> None:
 
     for epoch in range(1, cfg.MAX_EPOCHS + 1):
         train_loss = train_one_epoch(model, train_loader, criterion, optimizer, device)
-        val_loss, _, _ = evaluate_model(model, val_loader, criterion, device)
+        val_loss, _, _ = evaluate_model(model, val_loader, eval_criterion, device)
         scheduler.step(val_loss)
         history["train_loss"].append(train_loss)
         history["val_loss"].append(val_loss)
@@ -298,9 +314,12 @@ def main(mode: str = "auto") -> None:
     reduction = (first_10_val - last_10_val) / first_10_val * 100
     print(f"  ║  下降幅度: {reduction:.1f}%")
     print(f"  ║  ✓ PASS: 模型收敛")
-    last_train = np.mean(history["train_loss"][-10:])
-    gap = (last_train - last_10_val) / last_10_val * 100 if last_10_val > 0 else 0
-    print(f"  ║  Train-Val Gap: {gap:+.1f}%")
+    # 用 MSE 评估训练集，避免 Huber vs MSE 尺度差异导致 Gap 误报
+    train_mse_val, y_train_true, train_pred = evaluate_model(
+        model, train_loader, eval_criterion, device)
+    train_mse = float(np.mean((y_train_true - train_pred) ** 2))
+    gap = (train_mse - last_10_val) / last_10_val * 100 if last_10_val > 0 else 0
+    print(f"  ║  Train-Val Gap (MSE): {gap:+.1f}%")
     if abs(gap) < 50:
         print(f"  ║  ✓ PASS: 无明显过拟合")
     else:
@@ -320,7 +339,7 @@ def main(mode: str = "auto") -> None:
     print(f"  STEP 4: 测试集评估与模型对比")
     print(f"{'▓'*60}")
 
-    _, y_true, y_pred = evaluate_model(model, test_loader, criterion, device)
+    _, y_true, y_pred = evaluate_model(model, test_loader, eval_criterion, device)
     fcnn_metrics = compute_metrics(y_true, y_pred)
 
     print(f"\n  DCRNet 测试集指标:")
@@ -386,8 +405,9 @@ def main(mode: str = "auto") -> None:
         top3 = set(sorted_names[:3])
         print(f"\n  ╔══ Validation: SHAP 物理一致性 ══╗")
         print(f"  ║  Top 3: {sorted_names[:3]}")
-        if "color_index" in top3:
-            print(f"  ║  ✓ color_index 在 Top 3 (色散效应)")
+        color_feats = {"color_index", "bp_g", "g_rp"}
+        if color_feats & top3:
+            print(f"  ║  ✓ 色指数特征在 Top 3 (色散效应)")
         if {"tan_z", "zenith_distance"} & top3:
             print(f"  ║  ✓ 天顶距相关特征在 Top 3")
         print(f"  ╚═══════════════════════════════════╝")

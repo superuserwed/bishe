@@ -1,0 +1,340 @@
+Highlights
+•
+A narrow-band Methane filter was tried to use to eliminate the planet’s halo.
+•
+The astrometric performance of this Methane filter was assessed.
+•
+The color indices BP
+RP were measured for the four brightest satellites.
+•
+The symmetric subtraction and stacking methods were effectively utilized.
+Abstract
+During ground-based observations of satellites near a bright planet, the satellite images are often affected by the planet’s halo, introducing significant uncertainty in their astrometric positions. To address this issue, we employed a narrow-band methane filter for observations of the five major Uranian satellites, which makes them easily discernible on CCD frames without requiring halo removal procedures. We systematically evaluated the astrometric performance of this Methane filter and compared it to that of the commonly used Clear and Cousins-I filters. Totally, the positional precision for most of the four brightest satellites is approximately 30 mas in both right ascension and declination, comparable to the Cousins-I filter and superior to the Clear filter. On the other hand, the faint satellite Miranda achieves a precision of better than 80 mas after image stacking in the methane band images. Based on our experiments, we recommend using the Methane filter for observing objects with an apparent visual magnitude brighter than 15, as it offers a sufficient signal-to-noise ratio (SNR) of approximately 55 within a reasonable exposure time of 200 s using a 0.8 m telescope.
+Graphical abstract
+
+Download: Download high-res image (431KB)
+Download: Download full-size image
+Previous article
+Next article
+Keywords
+TechniquesImage processingAstrometryDifferential color refractionPlanets and satellitesIndividualUranus
+1. Introduction
+Compared to the gas giant Jupiter and Saturn, the ice giant Uranus remains largely unexplored, having been visited only once by Voyager 2 in 1986 (Fletcher et al., 2021). Uranus presents profound questions concerning its large axial tilt (nearly 97. °77), rings, atmosphere, and magnetic field, which call for future space missions in the coming decade (Buratti et al., 2024).
+Accurate positions of Uranian satellites are important to develop their dynamical models (Lainey, 2016), and to improve our understanding of the orbit of Uranus itself. In addition, the accurate positions are fundamental for the prediction of mutual events (Arlot et al., 2013, Santos-Filho et al., 2019) and stellar occultations (Widemann et al., 2009), which can provide valuable information about their sizes, shapes and atmospheric conditions. Although high resolution images can be obtained by space telescopes (such as Hubble), ground-based observations still play a unique role for their lower-cost and ability to provide long-term tracking data. Over the past decades, a lot of regular ground-based observations have been conducted on the five major Uranian satellites: Miranda, Ariel, Umbriel, Titania, and Oberon (see Veiga et al., 2003, Qiao et al., 2013, Xie et al., 2019, Camargo et al., 2022). The recently released Gaia FPR data (Gaia Collaboration et al., 2023b) also provide positional measurements of these five Uranian satellites with superior precision compared to ground-based observations. However, due to Gaia’s scanning law and the natural satellites’ motion, the data coverage for individual Uranian satellites is limited. Therefore, ground-based observations, which can yield denser and high-frequency measurements, are crucial for studying the dynamics of Uranus and its satellites (Emelyanov et al., 2023).
+For ground-based CCD images, one of the most common issues is that satellites quite close to Uranus are largely affected by the planet’s halo and scattered light, rendering normal source detecting and centering methods ineffective. To solve this problem, some scholars directly fitted the two-dimensional sky background near the planet using polynomial functions up to the third order (Stone, 2001, Ershova et al., 2016), while others proposed heuristic methods based on certain assumptions, such as symmetric subtraction (Veiga and Vieira Martins, 1995) and digital coronagraphy (Assafin et al., 2008). According to Arlot (2007) and Karkoschka and Tomasko (2009), Uranus is not so bright at near-infrared methane window due to atmospheric absorption. Therefore, we can use a narrow-band methane filter to address the halo effect of Uranus. Some successful cases can be found in the mutual phenomena campaigns of Jovian satellites with exposures of a few seconds (see Dias-Oliveira et al., 2013, Morgado et al., 2019, Catani et al., 2023); however, there is little research on its application to the astrometry of Uranian satellites.
+In this paper, we present an astrometric study for the five major Uranian satellites using a narrow-band methane filter, which effectively mitigates the halo effect of Uranus. The astrometric performance of this Methane filter was assessed and compared with that of the Clear and Cousins-I filters. In addition, image processing techniques, including symmetric subtraction (Veiga and Vieira Martins, 1995) and image stacking (Guo et al., 2022), are employed to enhance the astrometric precision. Finally, we also account for the differential color refraction (DCR) effect when a Clear filter is used.
+The context of this paper are arranged as follows. Section 2 presents the basic information on CCD observations and the relevant image processing techniques. In Section 3, data reduction and the method of measuring color indices are described. Section 4 provides the comparison of our positions with the ephemerides, along with discussions. Finally, in Section 5, conclusions are drawn.
+2. Observations and measurement
+2.1. CCD observations
+We observed the five major Uranian satellites using two different telescopes: a 0.8 m azimuthal-mounted telescope at Yaoan Station, Purple Mountain Observatory (IAU code O49, E
+, N
+, H1943m), and a 1 m equatorial-mounted telescope at Kunming Station, Yunnan Observatory (IAU code 286, E
+, N
+, H1952m). The 0.8 m telescope is equipped with a narrow-band methane filter centered at 889 nm and having a width of 15 nm. Table 1 summarizes the specifications of both telescopes and their CCD detectors.
+For the 1 m telescope, observations were made with the Cousins-I filter at a small zenith distance (ZD), which can reduce the DCR effect; while for the 0.8 m telescope, we alternately used the Methane and Clear filter to observe at large ZDs. The Methane filter effectively mitigates the scattered light from Uranus, while the Clear filter serves as a reference for comparison under similar weather conditions. Here, the choice of the Clear filter is based on two considerations: (1) it can obtain high signal-to-noise ratio (SNR) images in a short time due to its wide pass-band; (2) it causes large difference of DCR effect compared to the Methane filter, which helps to measure the color indices of objects (Guo et al., 2023). In addition, we used the 2 × 2 binning mode on November 7, 2023, to provide a higher SNR for the star images. Consequently, the spatial resolution per pixel in the image is approximately 0 .
+ 419.
+An overview of our observations can be found in Table 2. During one night in November 2023, as well as seven nights in January and March 2024, we obtained a total of 219 CCD frames. Note that the number of images measured for each satellite varies due to their relative positions to the planet and the halo effect (especially noticeable for the Clear filter, see Fig. 1).
+Table 1. Specifications of the telescopes and CCD detectors.
+
+Telescope	0.8 m	1 m
+Type	Azimuthal-mounted	Equatorial-mounted
+Focal length	800 cm	1330 cm
+Diameter of primary mirror	80 cm	101.6 cm
+F-Ratio	10.0	13.1
+CCD field of View	11 .
+ 9 ×11 .
+ 9	7 .
+ 1 ×7 .
+ 1
+Size of pixel	13.5 
+m 
+m	13.5 
+m 
+m
+Size of CCD array (pixels)	2048 × 2048	2048 × 2048
+Approximate angular resolution	0 .
+ 348 pixel−1	0 .
+ 209 pixel−1
+Table 2. CCD observations of the five major Uranian satellites.
+
+Date	Filters	Frame	ExpTime	ZD	FWHM	Telescope
+(UT)	Empty Cell	(No.)	(s)	(deg)	(arcsec)	Empty Cell
+2023-11-07	I	19	120	7.3–13.1	1.64	1 m
+2024-01-17	M	31	200	25.5–57.0	1.85	0.8 m
+2024-03-07	M/C	5/5	120/30	39.7–44.2	1.80/2.08	0.8 m
+2024-03-08	M/C	19/10	120–200/10	42.8–56.4	2.16/2.72	0.8 m
+2024-03-09	M/C	27/15	120/30	42.6–57.2	1.94/2.38	0.8 m
+2024-03-10	M/C	17/16	200/10	43.4–58.1	2.18/2.61	0.8 m
+2024-03-11	M/C	14/17	200/10	44.3–58.9	1.84/2.22	0.8 m
+2024-03-12	M/C	12/12	200/10	46.3–59.8	2.38/2.56	0.8 m
+Note. The I, M, and C represent the Cousins-I, Methane, and Clear filters, respectively.
+2.2. Image processing
+To measure the pixel positions of reference stars and Uranian satellites, all raw CCD frames were first corrected for bias and flat fielding. Fig. 1 displays typical corrected images obtained by the Methane, Clear, and Cousins-I filters. As can be seen, when using the Clear filter, satellites (Miranda, Ariel and Umbriel) near Uranus are significantly affected by its scattered light and cannot be directly detected. A similar condition occurs when observed with the Cousins-I filter, though the impact of halo is less significant. In contrast, these objects are easily discernible in the methane-band image.
+For images obtained using the Clear and Cousins-I filters, we performed a symmetric subtraction procedure similar to that of Veiga and Vieira Martins (1995), where the planetary center was determined through circle fitting (Peng, 2005, Xie et al., 2019). In this procedure, the chosen axis (horizontal or vertical) should contain the planetary center but not pass through the satellites. Notably, employing a centrosymmetric approach can significantly reduce not only the halo but also the diffraction spikes caused by reflections from the support of the secondary mirror (see Fig. 1). The formula is expressed as
+(1)
+where 
+ represents the pixel value at coordinates 
+ in the region of the satellites, and 
+ denotes the coordinates of the planetary center.
+
+Download: Download high-res image (1MB)
+Download: Download full-size image
+Fig. 1. Typical CCD images containing Uranus and its main satellites, obtained with the 0.8 m telescope on March 11, 2024, and the 1 m telescope on November 7, 2023. The left, middle, and right panels were obtained by the Methane, Clear, and Cousins-I filters, respectively. The bottom panels show the results after halo removal from the upper panels, where images obtained with the Methane filter did not require halo removal procedures.
+
+
+Download: Download high-res image (197KB)
+Download: Download full-size image
+Fig. 2. Four individual images of Miranda and their stacked image, as obtained on March 11, 2024. The upper left section of this stacked image is still affected by the halo of Uranus, which was subsequently removed using the symmetric subtraction procedure, as illustrated in Fig. 3.
+
+Although all five major satellites of Uranus are discernible in the methane-band images, we found that Miranda has a low SNR (about 11–21) compared with the other four brighter satellites, making it challenging to detect and determine its centroid. Therefore, we stacked the images of Miranda to improve its SNR. The procedures are described as follows. First, we grouped 4
+6 frames together based on their observation times and selected the middle one as the master frame. Then, within each group, the reference stars were aligned using a 6-parameter model
+(2)
+where 
+ are the coordinates in an individual frame, and 
+ are their corresponding transformed coordinates in the master frame. This formula utilizes an inverse mapping approach to generate star-stacked frames. Finally, the shifts of Miranda were calculated and added to the parameters 
+ and 
+. We started by using shift values based on its ephemeris (see Guo et al., 2022 for more details) and then adjusted these shifts to maximize the SNR in the stacked image. Specifically, we iteratively search for an improved shift value by examining the neighbors of the current value in both the X and Y directions. The search begins with a relatively large step size, such as 0.02 pixels. If a better SNR is not achieved, the step size is halved, and the search is repeated until the step size is less than 0.001 pixels. As a result, we obtained the object-stacked frames with a higher SNR, as shown in Fig. 2. In this case, the stacked image still suffers from the halo effect of Uranus. Therefore, we again applied the symmetric subtraction algorithm (Veiga and Vieira Martins, 1995) described above to eliminate the background gradient (see Fig. 3). It is important to note that the background gradient can sometimes influence the iteration process when maximizing the SNR in the stacked image; therefore, we can remove it prior to stacking.
+Generally, the pixel positions of stars and objects were measured by a two-dimensional symmetric Gaussian model. In particular, for some images of satellites near Uranus, we added a first order polynomial to the Gaussian model (Xie et al., 2019), as their backgrounds are not perfectly flat even after halo removal. Additionally, the default range for the Gaussian fit is 2 times the FWHM. However, for cases where Miranda is close to Ariel (e.g., 4.5 arc-seconds apart), only pixels within 1 FWHM are computed (Assafin et al., 2010). The related comparison is shown in Fig. 4.
+
+Download: Download high-res image (539KB)
+Download: Download full-size image
+Fig. 3. The counts (ADU) across the pixel coordinates (X and Y axes) of Miranda are shown. The top two panels are from an individual frame, the middle two are from the stacked frame, and the bottom two show the results after background gradient removal (see text for details).
+
+
+Download: Download high-res image (352KB)
+Download: Download full-size image
+Fig. 4. The (O–C) residuals of Miranda with different fitted region for the Gaussian fit in cases where Miranda is close to Ariel (e.g., 4.5 arc-seconds apart), as obtained on November 7, 2023.
+
+3. Astrometric reduction
+3.1. Data reduction
+The data reduction procedures in this paper were performed as detailed below. First, the reference stars were matched to the Gaia DR3 catalog (Gaia Collaboration et al., 2023a). Second, for each catalog-matched star, we computed its astrometric position at the observational epoch. Here, the positions are in the equatorial coordinates, which are then projected onto the standard coordinates (Green, 1985). Third, a weighted least squares scheme (Lin et al., 2019) was used to solve the plate model with a fourth-order polynomial (using a third-order one for observations with fewer than about 25 reference stars to minimize the effects of geometric distortion). The selection of the polynomial degree also considered the number of bright stars, whose astrometric precision is consistent and not limited by their brightness. Next, the theoretical positions of five major Uranian satellites were retrieved from the JPL ephemeris,1 including the satellite ephemeris ura111 and the planetary ephemeris DE441. Finally, based on the plate model determined by reference stars in the same field, the (O–C)s (observed minus computed) of each satellite were calculated.
+We refer to our aforementioned reduction method using a high-order plate model as the classic method. One potential issue with this method is the limited number of reference stars for the Methane filter, which ranges from approximately 24 to 36. This leads to a small ratio of equations to parameters. Considering this situation, we also implemented a 6-parameter model transformation after geometric distortion correction (GDC), utilizing the GD model from our previous work (Guo et al., 2022). A comparison of these two methods can be found in Section 4.3. By default, the classic method is employed.
+3.2. DCR and color index
+For ground-based observations, the light from stars passing through the Earth’s atmosphere experiences different degrees of positional refraction depending on its color, known as differential color refraction (DCR). The refraction direction is towards the zenith, with shorter wavelength light (blue) being refracted more and longer wavelength light (red) being refracted less. In the zenith direction, the DCR effect can be expressed by
+(3)
+where 
+ and 
+ are the DCR coefficients for a certain filter, 
+ is the color index (
+ in Gaia system used here) of the object, and 
+ is the zenith distance (ZD). Conventionally, the terms on the right side of Eq. (3) are used to determine and correct the DCR effect, while on the other hand, we can deduce the object’s color index based on the DCR effect.
+In this paper, we used the methods of Guo et al. (2023) to solve the DCR coefficients and calibrate the DCR effect. The color indices of the satellites were measured using both Methane and Clear CCD frames, as detailed in Section 2.4 of Guo et al. (2023). To minimize the uncertainty of the measured color index, the method requires observing with two filters that have a large difference in DCR coefficients (e.g. the Methane and the Clear filter) and at a large ZD. In addition, it is important to collect a sufficient number of frames (at least 15) and capture enough reference stars (more than 20) covering a broad range of color indices.
+4. Results and discussion
+4.1. DCR corrections for the clear filter
+First, we determined the DCR coefficients of the Methane and the Clear filter used in this paper, denoted as 
+ and 
+, respectively. The results are shown in Table 3. As can be seen, the DCR coefficients are generally stable over several nights. We also found that 
+ is approximately zero, which aligns with theoretical expectations due to the Methane filter’s very narrow bandwidth. One exception occurred on March 7th, attributed to the limited range of zenith distance and fewer reference stars. Additionally, the coefficient 
+ is significantly larger than 
+, which is attributed to poly-chromatic aberration (Stone, 2002). This large difference is beneficial for measuring the object’s color index.
+Then, we measured the color indices (
+ in Gaia system) of the four brightest satellites: Ariel, Umbriel, Titania, and Oberon. The color index of the faint satellite Miranda was not measured because its images obtained with the Clear filter were indistinguishable, preventing us from measuring its color index using two filters alternately. Additionally, due to limitations in the number of available images and reference stars, the nights used for measuring their colors varied, as detailed in Section 3.2. Our results were compared with those from Karkoschka (2001), where the originally measured color indices (
+) were transformed to the 
+ system according to Gaia Data Release 3 Documentation.2 As shown in Table 4, our results agree with those of Karkoschka (2001) for all four satellites. The uncertainty in our results is smaller than that in Karkoschka (2001), as their results contain transformation errors between different photometric systems. We chose the Gaia system because it provides numerous high-precision astrometric data products. In addition, it is convenient to calibrate the DCR effect using the Gaia catalog (Lin et al., 2020).
+Table 3. Detailed parameters of DCR derived from the observations in Table 2.
+
+Date	Filters	ZD	Stars	
+(UT)	Empty Cell	(deg)	(number)	(mas/mag)	(mas/mag)
+2024-01-17	Methane	25.5–57.0	36	3.8 ± 5.1	–
+2024-03-07	Methane/Clear	39.7–44.2	24/55	−24.3 ± 4.7	−114.5 ± 2.3
+2024-03-08	Methane/Clear	42.8–56.4	29/43	3.9 ± 4.0	−112.7 ± 8.7
+2024-03-09	Methane/Clear	42.6–57.2	30/60	−7.3 ± 6.6	−113.2 ± 2.2
+2024-03-10	Methane/Clear	43.4–58.1	33/48	−0.5 ± 5.4	−108.6 ± 5.6
+2024-03-11	Methane/Clear	44.3–58.9	35/54	2.4 ± 3.6	−105.8 ± 3.3
+2024-03-12	Methane/Clear	46.3–59.8	29/39	5.6 ± 7.0	−86.5 ± 2.4
+Note. The parameters 
+ and 
+ represent the DCR coefficients for the Methane and Clear filters, respectively (for detailed information, one can refer to subSection 3.2). The DCR coefficient of the Cousins-I filter is not provided, as observations with this filter were made at a small ZD, allowing us to ignore its DCR effect.
+After obtaining the DCR coefficients of the Clear filter and the color indices of the objects, we corrected the DCR effect in our reduced positional residuals in the equatorial coordinate system. Note that we only handled the Clear filter here. For the Methane filter, the DCR effect is considered negligible due to its very narrow pass-band, which can be treated as monochromatic. For the Cousins-I filter, the DCR effect was minimized because it passes relatively long wavelengths and the observations were made at small ZDs (see Ciddor, 2002).
+Table 4. Color indices (
+) and uncertainty measurements for the four brightest Uranian satellites.
+
+Objects	Work	Observations	BP–RP (mag)	Uncertainty (mag)
+Ariel	Karkoschka (2001)	–	0.98	0.05
+2024-03-10	0.922	0.059
+This work	2024-03-11	1.020	0.046
+Total	0.983	0.036
+Umbriel	Karkoschka (2001)	–	0.94	0.05
+2024-03-10	0.991	0.078
+This work	2024-03-11	0.956	0.038
+Total	0.963	0.032
+Titania	Karkoschka (2001)	–	1.03	0.05
+This work	2024-03-09	0.990	0.021
+2024-03-10	0.903	0.045
+2024-03-11	1.047	0.044
+Total	0.986	0.016
+Oberon	Karkoschka (2001)	–	1.02	0.05
+This work	2024-03-09	0.940	0.020
+2024-03-10	0.928	0.056
+2024-03-11	0.956	0.043
+Total	0.941	0.016
+Note. Because of the constraints on available images and reference stars, the nights chosen for color measurements varied, as outlined in Section 3.2.
+4.2. Astrometric performance: Three different filters
+Table 5 presents the statistics of (O–C)s for each satellite using different filters. We observe that the number of measurable images is considerably lower for the Clear filter compared to the Methane filter, especially for nearby satellites such as Ariel and Umbriel, due to Uranus’s halo effect and scattered light. Overall, for Titania and Oberon, which are slightly farther from Uranus, the mean (O–C) values in RA and Dec are consistent across both the Methane and Clear filters. However, for Ariel and Umbriel, the mean (O–C)s exhibit larger differences between these two filters, likely due to the image processing involved in removing the halo effect of Uranus. The dispersion of (O–C) values from the Methane filter is better than that from the Clear filter, with improvements of 3–21 mas in RA and 27–34 mas in Dec. From Table 5, we can also see that for the four brighter satellites, the astrometric results from the Methane filter are comparable to those from the Cousins-I filter. However, for Miranda, the Methane filter shows an uncertainty of about 0.1 arcsec, which is twice as large as that of the Cousins-I filter.
+In Table 6, Oberon was selected as the reference object due to its highest centering precision and minimal impact from the halo of Uranus. The positional residuals of the other four satellites were then calculated with respect to it. For the Clear and Cousins-I filters, satellites with small separations from Oberon, such as Ariel and Umbriel, exhibit reduced standard deviations, consistent with the precision premium (pp) phenomenon (Lin et al., 2019). However, for the Methane filter, the benefit of the pp effect is marginal, potentially caused by the long exposure time and the motions of the objects. For instance, during our observation on March 11, 2024, Titania’s angular rate was approximately 0.1 arcsec per minute, resulting in a trailing of about 0.18 FWHM with a 200 s exposure time. Under the same conditions, Oberon’s trailing was about 0.14 FWHM. Therefore, the benefit of the pp effect could be neglected by the centering error of the trailing images.
+To compare the astrometric errors of the Methane and Clear filters on the same scale, accounting for their different exposure times, we calculated the FWHM and SNR of the stars. According to Van Altena (2013), the ratio FWHM
+SNR is positively proportional to the astrometric error 
+. As an illustration, we used the results obtained on March 11, 2024, to plot the mean values of SNR and FWHM against the Gaia 
+ magnitude for both the Methane and Clear filters, displayed in Fig. 5. For reference stars, it takes nearly 20 times more exposure time with the Methane filter to achieve half the SNR value with the Clear filter. On the other hand, the FWHM of the Methane filter is approximately 80% of that of the Clear filter, owing to its reduced susceptibility to chromatic aberration. From the bottom panels of Fig. 5, we observe that the relationship between the astrometric error and FWHM
+SNR can be well fit by a linear function for both filters. The slope of the Methane filter is smaller than that of the Clear filter, which may explain why the astrometric results of the Methane filter are slightly better. We also mark the astrometric errors of the four brightest satellites, among which Oberon and Titania have SNR values greater than 100 for the Methane filter. Their astrometric results are consistent with those of the reference stars, demonstrating the reliability of our reduction procedures.
+
+Download: Download high-res image (618KB)
+Download: Download full-size image
+Fig. 5. The upper two panels show the SNR and FWHM versus Gaia G magnitude for the Clear and Methane filters. The bottom two panels display the astrometric error 
+ as a function of FWHM
+SNR (SNR 
+ 10, FWHM in arcsec, Left: Clear filter, Right: Methane filter).
+
+Table 5. Statistics of (O–C) residuals for the five major Uranian satellites by using different filters.
+
+Objects	Filters	No.	
+ in RA	SD	
+ in Dec	SD
+Empty Cell	Empty Cell	Empty Cell	(arcsec)	Empty Cell	(arcsec)	Empty Cell
+Ariel	Methane	125	−0.007	0.030	0.003	0.029
+Clear	39	−0.011	0.051	0.035	0.063
+Cousins-I	19	0.003	0.032	−0.002	0.032
+Umbriel	Methane	124	−0.002	0.049	−0.002	0.042
+Clear	68	−0.021	0.059	0.039	0.069
+Cousins-I	19	−0.020	0.027	0.000	0.028
+Titania	Methane	125	−0.004	0.033	0.026	0.032
+Clear	71	−0.008	0.036	0.028	0.059
+Cousins-I	19	0.029	0.031	0.036	0.039
+Oberon	Methane	125	0.010	0.031	0.005	0.032
+Clear	75	0.010	0.037	0.013	0.059
+Cousins-I	19	0.010	0.035	−0.016	0.035
+Miranda	Methane	13	0.026	0.079	0.018	0.071
+Cousins-I	19	0.001	0.039	−0.007	0.042
+Table 6. Overall residuals with respect to Oberon by using different filters.
+
+Objects	Separation	Filters	
+ RA	SD	
+ Dec	SD
+Empty Cell	(arcsec)	Empty Cell	(arcsec)	Empty Cell	(arcsec)	Empty Cell
+Ariel	39	M	−0.017	0.034	−0.002	0.027
+C	−0.021	0.044	0.027	0.057
+I	−0.007	0.013	0.014	0.009
+Umbriel	43	M	−0.011	0.051	−0.008	0.037
+C	−0.031	0.054	0.029	0.050
+I	−0.030	0.018	0.017	0.013
+Titania	59	M	−0.014	0.032	0.021	0.035
+C	−0.020	0.041	0.019	0.066
+I	0.018	0.030	0.052	0.030
+Miranda	40	M	0.017	0.086	0.022	0.087
+I	−0.009	0.029	0.009	0.030
+Note. The second column displays the mean separation between the objects and Oberon during our observation period.
+4.3. Other comparisons and limitations
+As mentioned in Section 3.1, the number of reference stars for the methane-band images may be insufficient to determine a high-order polynomial. Therefore, we compared the classic method with a linear 6-parameter model following geometric distortion correction (GDC+6para). Table 7 presents the results, where the classic method indicates a high-order plate model. Specifically, on the nights of March 7 and 8, 2024, we utilized a third-order polynomial, while for the other nights, we employed a forth-order polynomial. As shown, the results from both methods are generally consistent, particularly for UIV (Oberon), with the GDC+6para method demonstrating slightly improved internal (O–C) convergence. However, we also observed that the absolute mean (O–C) values for the GDC+6para method are larger, which may be attributed to the GD model utilized. If calibration fields had been observed close to the time of our observations, a GD model derived from those nearby epochs could potentially yield accurate results. Based on these considerations, we prefer to publish our positions using the classic method. Later on, we shall take some calibration fields to solve the distortion while the observations for natural satellites are taken (Lin et al., 2024).
+Table 8 presents an extract of our observed topocentric astrometric positions, with the complete table accessible on our website3, or available at CDS via anonymous ftp to cdsarc.u-strasbg.fr (130.79.128.5) or via https://cdsarc.cds.unistra.fr/viz-bin/cat/J/other/PSS. Using the positions reduced from images taken by the Methane filter as an example, we also compared our observed positions to those from the Lainey 2015 ephemeris (LA15), an updated version of Lainey’s theory (Lainey, 2008), available on the MULTI-SAT website (http://nsdb.imcce.fr/multisat/). The results in Table 7 demonstrate strong consistency with both the JPL (ura111) and LA15 ephemerides. Generally, the differences of the mean (O–C) values and standard deviations are less than 10 mas, except for UIII’s (Titania) mean (O–C) in the declination direction, which exhibits a deviation of 20 mas.
+Table 7. Statistics of (O–C) residuals for the four brightest Uranian satellites using different reduction methods and satellite ephemerides, with positions reduced from the methane band images as an example. The planetary ephemeris used here is DE441.
+
+Objects	No.	Methods	Ephemeris	
+ in RA	
+ in Dec
+Empty Cell	Empty Cell	Empty Cell	(satellite)	(arcsec)	(arcsec)
+UIV	125	Classic	ura111	0.009 ± 0.031	0.005 ± 0.032
+LA15	0.008 ± 0.032	0.006 ± 0.031
+GDC+6para	ura111	−0.006 ± 0.024	0.001 ± 0.024
+LA15	−0.009 ± 0.026	0.002 ± 0.022
+UIII	125	Classic	ura111	−0.005 ± 0.033	0.026 ± 0.032
+LA15	−0.003 ± 0.030	0.006 ± 0.029
+GDC+6para	ura111	−0.010 ± 0.028	0.042 ± 0.028
+LA15	−0.009 ± 0.023	0.022 ± 0.023
+UII	124	Classic	ura111	−0.002 ± 0.049	−0.002 ± 0.042
+LA15	−0.004 ± 0.051	−0.003 ± 0.042
+GDC+6para	ura111	−0.017 ± 0.041	0.011 ± 0.037
+LA15	−0.020 ± 0.043	0.010 ± 0.037
+UI	125	Classic	ura111	−0.007 ± 0.030	0.003 ± 0.029
+LA15	−0.008 ± 0.034	−0.002 ± 0.038
+GDC+6para	ura111	−0.023 ± 0.024	0.016 ± 0.026
+LA15	−0.025 ± 0.029	−0.010 ± 0.035
+Table 8. Extract of the observations. The first column identifies the Uranian satellites. Column 2 presents the exposure middle time of each CCD frame in Julian Date (UTC). RA and Dec represent the observed topocentric astrometric positions in right ascension and declination, respectively. Column 5 lists the IAU code of the observatory. The final column presents the filter used (M: Methane; C: Clear; I: Cousins-I).
+
+Satellites	JD	RA	Dec	Site	Filter
+Empty Cell	(UTC)	(h m s)	(
+ 
+)	Empty Cell	Empty Cell
+UI	2460327.09853472	03 05 42.3228	17 07 18.931	O49	M
+UI	2460327.10089930	03 05 42.3153	17 07 19.001	O49	M
+...					
+UII	2460327.09853472	03 05 42.0974	17 07 04.220	O49	M
+UII	2460327.10089930	03 05 42.0938	17 07 04.250	O49	M
+...					
+UIII	2460327.09853472	03 05 39.6957	17 07 11.166	O49	M
+UIII	2460327.10089930	03 05 39.6877	17 07 11.081	O49	M
+...					
+UIV	2460327.09853472	03 05 40.7580	17 08 00.630	O49	M
+UIV	2460327.10089930	03 05 40.7473	17 08 00.593	O49	M
+...					
+UV	2460256.21440972	03 14 31.8253	17 41 12.548	286	I
+UV	2460256.21586806	03 14 31.8106	17 41 12.500	286	I
+...					
+Table 9. Statistics of (O–C)s for the five major Uranian satellites, in comparison with other observations. Q＋13, E＋16, X＋19, and C＋22 are the short forms of Qiao et al. (2013) (the best precision results from their Table 5), Ershova et al. (2016), Xie et al. (2019), and Camargo et al. (2022), respectively. The (O–C) values of references are sourced from the original papers, and the star catalogues and ephemerides used are UCAC2
+DE421/LA06 (Q
+13), UCAC4
+INPOP13c/LA15 (E
+16), Gaia DR1
+DE431/ura111 (X
+19), Gaia EDR3+DE440/ura111 (C
+22), and Gaia DR3
+DE441/ura111 (Ours).
+
+Objects	Reference	No.	
+ in RA	SD	
+ in Dec	SD
+Empty Cell	Empty Cell	Empty Cell	(arcsec)	Empty Cell	(arcsec)	Empty Cell
+Ariel	Q＋13	269	−0.030	0.090	0.000	0.130
+E＋16	80	0.043	0.110	−0.074	0.110
+X＋19	702	0.020	0.021	−0.008	0.027
+C＋22	3485	0.019	0.049	−0.009	0.039
+Ours	183	−0.007	0.036	0.010	0.041
+Umbriel	Q＋13	389	−0.020	0.090	0.040	0.120
+E＋16	255	0.025	0.090	−0.069	0.110
+X＋19	709	0.019	0.020	−0.006	0.029
+C＋22	3666	−0.022	0.051	−0.014	0.042
+Ours	211	−0.010	0.051	0.011	0.055
+Titania	Q＋13	673	−0.010	0.080	0.000	0.090
+E＋16	523	−0.009	0.030	−0.014	0.030
+X＋19	710	0.019	0.016	−0.007	0.029
+C＋22	4442	−0.021	0.043	−0.016	0.037
+Ours	215	−0.003	0.035	0.027	0.043
+Oberon	Q＋13	835	−0.020	0.080	0.020	0.090
+E＋16	578	−0.001	0.030	−0.019	0.040
+X＋19	710	0.020	0.017	−0.012	0.025
+C＋22	4456	−0.024	0.042	−0.012	0.037
+Ours	219	0.010	0.033	0.006	0.044
+Miranda	Q＋13	15	−0.080	0.100	0.310	0.090
+E＋16	–	–	–	–	–
+X＋19	501	0.010	0.046	−0.010	0.037
+C＋22	1680	−0.015	0.096	−0.019	0.074
+Ours	32	0.011	0.059	0.003	0.056
+To compare all our observations with those from other observers, we list some major observational statistics of the five Uranian satellites in Table 9. It can be seen that our measurements have relatively high precision and are comparable to other observations. Among them, the results of our previous work (Xie et al., 2019) are superior, which may be attributed to a more accurate distortion model derived close to the time of the observations and the use of Cousins-I filter.
+
+Download: Download high-res image (1MB)
+Download: Download full-size image
+Fig. 6. (O–C) residuals of positional offsets with regard to DE441 and INPOP19a plantary ephemerides for satellites UI to UV. The satellite ephemeris used here is LA15.
+
+Finally, we present comparisons of our whole dataset with two planetary ephemerides, DE441 and INPOP19a, using the satellite ephemeris LA15. Our results in Table 10 demonstrate that the DE441 ephemeris provides somewhat better agreement with our observed RA and Dec values. The corresponding (O–C) residuals of positional offsets are shown in Fig. 6.
+Table 10. Statistics of (O–C) residuals for the five major Uranian satellites using different planetary ephemerides. The satellite ephemeris used here is LA15.
+
+Objects	No.	Ephemeris	
+ in RA	
+ in Dec
+Empty Cell	Empty Cell	(planetary)	(arcsec)	(arcsec)
+UI	183	DE441	−0.007 ± 0.042	0.003 ± 0.047
+INPOP19a	0.083 ± 0.041	0.029 ± 0.047
+UII	211	DE441	−0.012 ± 0.054	0.011 ± 0.055
+INPOP19a	0.078 ± 0.054	0.037 ± 0.055
+UIII	215	DE441	−0.003 ± 0.030	0.008 ± 0.040
+INPOP19a	0.088 ± 0.030	0.035 ± 0.040
+UIV	219	DE441	0.008 ± 0.035	0.007 ± 0.043
+INPOP19a	0.098 ± 0.035	0.034 ± 0.042
+UV	32	DE441	−0.030 ± 0.079	−0.024 ± 0.064
+INPOP19a	0.064 ± 0.077	0.003 ± 0.064
+5. Conclusions
+We used a narrow-band methane filter centered at 889 nm with a bandwidth of 15 nm to mitigate the halo effect of Uranus. The astrometric performance of the five brightest Uranian satellites using this filter was evaluated and compared to that of the Clear and Cousins-I filters. Overall, the positional precision for the four brightest satellites (Ariel, Umbriel, Titania, and Oberon) ranges from 29 to 49 mas with the Methane filter (see Table 5), comparable to the Cousins-I filter and superior to the Clear filter. On the other hand, for images of the faint satellite Miranda, with an apparent visual magnitude of approximately 16.5, obtained using the Methane filter, we employed an image stacking algorithm to enhance the SNR, which is beneficial for the centering procedure. As a result, the positional precision for Miranda is better than 100 mas in both right ascension and declination. These results suggest that the Methane filter may be particularly effective for the astrometry of satellites with an apparent visual magnitude brighter than 15 when using 1-meter-class telescopes. This makes it a suitable choice for observing some inner satellites of Jupiter and Saturn.
+The advantage of the Methane filter is that it can eliminate the halo from the planet, thus avoiding the need for halo removal procedures that could introduce unknown errors (see our results for the Clear filter). When using the Methane filter to observe the five major satellites of Uranus, several considerations are important. First, long exposure times are required to achieve a sufficient SNR (e.g., greater than 55) for objects with a magnitude of approximately 15. Consequently, the object’s motion should be accounted for to prevent trailing. Additionally, the number of reference stars may be insufficient for solving a high-order plate model, necessitating the observation of calibration fields to correct for geometric distortion. Finally, observational efficiency and positional precision are expected to improve with the use of a larger aperture telescope (e.g. 2-meter-class).
+CRediT authorship contribution statement
+X.Q. Fang: Writing – original draft, Software, Data curation, Conceptualization. Q.Y. Peng: Writing – review & editing, Project administration, Funding acquisition, Formal analysis, Conceptualization. X. Lu: Writing – review & editing, Data curation. B.F. Guo: Writing – review & editing, Validation.
+Declaration of competing interest
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.

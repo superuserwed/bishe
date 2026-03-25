@@ -1,0 +1,280 @@
+ABSTRACT
+Differential colour refraction (DCR) is a major limiting factor in the astrometric accuracy of ground-based telescopes. Conventional strategies to mitigate DCR involve restricting observations to near-meridian transits or employing near-infrared filters. However, even under these optimized conditions, DCR remains non-negligible when the zenith distance is non-zero. In this study, we present a method to determine both colour indices (CIs) and precise astrometric positions using a single Clear filter. By iteratively modelling the DCR–CI relation in the equatorial coordinate system with reference stars from Gaia DR3, we correct for DCR effects and obtain accurate positions of natural satellites. This method was applied to eight nights of observations of the Jovian irregular satellites Himalia and Carme, observed between 2024 December 21 and 2025 January 24 with the 80 cm telescope at the Yaoan Station of Purple Mountain Observatory. The derived CIs are 
+ for Himalia and 
+ for Carme. The mean observed-minus-computed (O – C) offsets and standard deviations relative to the JPL ephemeris are −0.002 ± 0.013 and 0.000 ± 0.015 arcsec in right ascension and declination for Himalia, and 0.015 ± 0.029 and −0.022 ± 0.026 arcsec for Carme. This approach significantly improves ground-based astrometric accuracy and efficiency and offers a practical method for providing high-precision data to improve the ephemerides of faint Solar system satellites.
+
+methods: observational, techniques: image processing, astrometry, planets and satellites: individual
+1 INTRODUCTION
+Differential colour refraction (DCR) is an atmospheric effect wherein light from stars of different colours is refracted differentially toward the zenith – blue light is refracted more strongly than red light, and the degree of refraction increases with air mass. DCR is considered a fundamental factor that limits the accuracy of ground-based telescope (Monet & Dahn 1983; Tinney 1993). A strategy to minimize this effect is to make observations near transit or to use filters, ideally near-infrared (IR) filters (Stone 2002; Ortiz et al. 2020; Peng et al. 2023). However, even under these optimized conditions, DCR remains non-negligible when the zenith distance is non-zero. In parallax measurements for faint stars, Monet et al. (1992) and Jao et al. (2005) introduced a method that uses the frame closest to the meridian as a zero-point reference, quantifying DCR by comparing other frames within the same field. Stone (2002) proposed a novel approach to compute DCR using both conventional and narrow-band interference filters. While their methods allowed for more comprehensive modelling, significant scatter persisted in their results, probably due to the absence of high-precision astrometric catalogues at the time.
+
+With the release of the Gaia catalogue (Gaia Collaboration 2018), accurate measurement and modelling of the DCR effect have become possible. Lin, Peng & Zheng (2020) developed an effective method for calibrating DCR in the alt-azimuth coordinate system, improving ground-based astrometric accuracy and correcting systematic errors in astronomical observations for stellar objects. Based on Lin’s work, Guo et al. (2023) further determined the colour index of a Solar system object, enabling DCR corrections to achieve precise positional measurements of their target.
+
+In this paper, we explore the measurement of DCR using the Gaia DR3 catalogue (Gaia Collaboration 2023) and aim to derive a more accurate empirical formula for DCR (i.e. DCR curve). By applying this formula to correct DCR, we aim to achieve more accurate astrometric positions and measure its colour of a natural satellite. This approach was tested on Himalia (JVI) and a fainter satellite Carme (JXI), two irregular satellites of Jupiter.
+
+The remainder of this paper is organized as follows: Section 2 introduces the methods for DCR correction and colour index (CI) determination, along with the observations. Section 3 covers data reduction and analysis, including image processing, DCR correction and testing, as well as the reduction results and analysis for Himalia and Carme. Finally, some discussions and conclusions are presented in the last section.
+
+2 METHOD AND OBSERVATIONS
+2.1 DCR determination
+As described by Monet et al. (1992), the distance a star is refracted can be decomposed into components in the X (i.e. right ascension, RA) and Y (i.e. declination, DE) directions, and expressed as,
+
+ 
+ 
+(1)
+where A is a factor primarily dependent on the zenith distance z and weakly on air temperature T (Stone 1984). Notably, under typical observing conditions and for observations within 2 h of the meridian, A can be treated as a constant with high precision (better than 
+⁠) (Monet et al. 1992; Tinney 1993). For a star with declination 
+ observed at an hour angle t from a site at latitude 
+⁠, the projected tangents of the zenith distance in the X and Y directions, denoted as 
+ and 
+⁠, respectively, can be expressed as
+
+ 
+ 
+ 
+ 
+(2)
+with
+
+ 
+ 
+ 
+(3)
+The coefficient 
+ in equation (1) can be expressed as the product of a purely wavelength function 
+ and a second function 
+⁠, depended only on air temperature T, and air pressure P. This second function can also be approximated as a constant with a dispersion of 
+ under typical observing conditions (Monet et al. 1992). Thus, we can replace the coefficients in equation (1) with a purely colour-dependent (i.e. wavelength-dependent) constant 
+⁠,
+
+ 
+ 
+(4)
+When a field is observed from east to west across the meridian on a single night, the only systematic variation in the RA and DE (O – C residuals in RA and DE, i.e. 
+ and 
+⁠) of each reference star across the image sequence – apart from random measurement errors – is attributable to DCR. The constant 
+ of each star can be directly obtained through a linear fit to the observed data using equation (4); that is, 
+ is the slope of the linear fit, and for a well-calibrated reference star, the intercept is expected to be zero. Since 
+ is purely colour-dependent, it can be modelled as a formula of the CI, such as Gaia  
+⁠. This 
+ formula can then be used to perform DCR correction based on the CI of each star in the field. As 
+ exhibits a wide variation – from negative to positive values – in observations taken from east of meridian to west, while 
+ remains either positive or negative and varies only within a much narrower range over the same range of observations, the fit of 
+ must primarily relies on the measurements of 
+ (fig. 2 in Monet et al. 1992). Stars with different CIs have different 
+s (i.e. the slopes), as shown in Fig. 1.
+
+Residuals in RA alone with $Z_X$. The data exhibit a strong linear relationship, and a linear fit is used to obtain $R_m$ (i.e. the slope). The slope of the star (dashed black line) with its Gaia ID 3327303437568897152 ($CI = 0.659$, $BP-RP$ in Gaia) is $0.083 \pm 0.002$, while the slope for another star (dashed red line) with its Gaia ID 3411898900133445888 ($CI = 2.894$, $BP-RP$ in Gaia) is $-0.154 \pm 0.002$ in the same field of view. These observations of Himalia are taken from 2024 December. 25, see Table 2 for more details.
+Figure 1.Residuals in RA alone with 
+⁠. The data exhibit a strong linear relationship, and a linear fit is used to obtain 
+ (i.e. the slope). The slope of the star (dashed black line) with its Gaia ID 3327303437568897152 (⁠
+⁠, 
+ in Gaia) is 
+⁠, while the slope for another star (dashed red line) with its Gaia ID 3411898900133445888 (⁠
+⁠, 
+ in Gaia) is 
+ in the same field of view. These observations of Himalia are taken from 2024 December. 25, see Table 2 for more details.
+Open in new tabDownload slide
+It is essential to use exactly the same set of reference stars for reduction within the same field, as the 
+ for each star in a given field depends on the colour of each individual star relative to the mean colour of all of the used reference stars in that field. The determination of DCR requires an iterative solution because its influence on the observed stellar position is initially unknown. The iterative process described in Algorithm 1 employs theoretical positions C, which are derived by projecting the topocentric positions on to the standard coordinate system. A 
+ threshold of 
+ and a maximum of 10 iterations are adopted in the iterative procedure. Generally, convergence is achieved in a few iterations (usually 3–5).
+
+Algorithm 1Open in new tabIterative Solution with DCR Fitting
+graphic
+2.2 Colour determination of a target
+Once the relationship between 
+ and the colour index CI (i.e. DCR curve) is precisely fitted, 
+ of a target can be obtained from its 
+ as follows. If the colour of the target is initially unknown, we can proceed by assuming 
+⁠. Under this assumption, the target’s (O – C)s (from a reference ephemeris) are calculated, and a linear relationship is fitted between (O – C)s in RA and 
+ to derive 
+ (i.e. the slope). In contrast to reference stars, the intercept of the fit represents the positional error from the referenced ephemeris. Through the linear fitting process, we are able to separate the ephemeris error from the DCR effect. As a result, our method does not require alternating multifilter observations, which marks a fundamental difference from the method proposed by Guo et al. (2023). From this obtained 
+⁠, the target’s 
+ can then be determined by interpolation, using the solved relationship between 
+ and the colour index 
+ established from reference stars.
+
+2.3 Observations
+Our observing campaign with the 80 cm telescope at Yaoan Station of Purple Mountain Observatory (IAU Code O49, longitude 
+⁠, latitude 
+ and 1975 m above sea level) included eight nights primarily dedicated to observing Himalia (JVI) for method validation and attempting observations of Carme (JXI) for testing on a fainter target. An additional three nights of this campaign were allocated to observing NGC 2324, a blue cluster, and Cr 95, a redder cluster with a larger CI range most probably due to interstellar reddening (Draine 2003), as calibration fields. Importantly, our method does not require long-duration tracking of a single field; multiple fields can be alternately observed within the same night, enabling flexible and efficient scheduling. The parameters of the telescope and the corresponding CCD are shown in Table 1, and the details of observations are given in Table 2.
+
+Table 1.Open in new tabSpecifications of the telescope and CCD detector.
+Parameter	Value
+Focal length	8000 mm
+Diameter of primary mirror	800 mm
+F-ratio	10.0
+CCD field of View	11.9 arcmin × 11.9 arcmin
+Size of pixel	
+Size of CCD array (pixels)	
+Approximate scale factor	0.348 arcsec pixel−1
+Table 2.Open in new tabObservations of Himalia (apparent mag ∼14.8) and Carme (apparent mag ∼18.1) as well as calibration clusters. Columns 1 to 4 list the Target, the observation date (Date), the exposure time (Exp) in seconds, and the number of CCD frames (No.). Columns 5 to 8 represent the range of seeing (Seeing) in arcseconds, the range of zenith distances (ZD) in degrees, the hour angle (HA) in degrees, and the common reference star colours (BP–RP) in mag appearing in their frames, respectively.
+Target	Date	Exp (s)	No.	Seeing (arcsec)	ZD (⁠
+⁠)	HA (⁠
+⁠)	
+ (mag)
+(1)	(2)	(3)	(4)	(5)	(6)	(7)	(8)
+Himalia	2024-12-22	80	53	
+ 	2024-12-23	80	52	
+ 	2024-12-24	80	47	
+ 	2024-12-25	80	45	
+ 	2025-01-21	80	44	
+ 	2025-01-22	80	34	
+ 	2025-01-23	80	31	
+ 	2025-01-24	80	31	
+Carme	2025-01-21	300	29	
+ 	2025-01-22	300	18	
+ 	2025-01-23	300	23	
+ 	2025-01-24	300	25	
+NGC 2324	2025-02-26	60	17	
+ 	2025-02-27	60	22	
+ 	2025-02-28	60	17	
+Cr 95	2025-02-26	60	14	
+ 	2025-02-27	60	15	
+ 	2025-02-28	60	28	
+3 REDUCTION AND ANALYSIS
+3.1 Image processing
+All CCD frames were pre-processed by conventional bias and flat-field corrections. For the CCD frames with exposure time longer than 100 s, a dark correction was done for each night’s frames. A two-dimensional background subtraction was performed to mitigate the impact of the primary planet’s brightness (Bradley et al. 2024).
+
+After all the pre-processing steps, a two-dimensional Gaussian centering algorithm, which is very flexible and well-suited for our ground-based CCD images (Lin et al. 2021), was applied to obtain the pixel positions of all reference stars and the moving target in each frame. The pixel positions of stars were then matched with their corresponding entries in the Gaia DR3 catalogue (Gaia Collaboration 2023).
+
+3.2 DCR calibration and test
+As described in Section 2.1, we applied the iterative procedure outlined in Algorithm 1 to address DCR using observations of NGC 2324 and Cr 95. A 4-order plate model (Lin et al. 2021) was adopted to relate the pixel and standard coordinates of matched stars. To construct an accurate DCR curve, we selected the observations from 2025 February 26, due to the wide colour range. Only bright stars with signal-to-noise ratios (SNR) greater than 100 (corresponding to G < 16 mag for both NGC 2324 and Cr 95) were included in the process. The DCR measurements for NGC 2324 and Cr 95 are presented in Fig. 2. This figure displays both the initial DCR measurements and the final ones obtained after iteration for each cluster. It is evident that the iterative solution significantly enhances the precision of DCR measurements. Furthermore, high-precision results can be achieved with only a few iterations.
+
+DCR measurements for NGC 2324 and Cr 95. Initial and final iterative solutions are shown for NGC 2324 (left panel) and Cr 95 (right panel). The iterative solution clearly enhances DCR measurement precision, achieving high accuracy within a few iterations.
+Figure 2.DCR measurements for NGC 2324 and Cr 95. Initial and final iterative solutions are shown for NGC 2324 (left panel) and Cr 95 (right panel). The iterative solution clearly enhances DCR measurement precision, achieving high accuracy within a few iterations.
+Open in new tabDownload slide
+To obtain a DCR curve (i.e. relationship between 
+ and 
+⁠) that spans a wide range of colour indices, it is necessary to combine multiple fields with different colour ranges. An individual field contains a series of CCD frames, and each frame must include the same set of stars. From each field, a relation between 
+ and 
+ can be derived. These 
+–
+ relations from different fields follow same second-order curves but differ only by a zero-point offset.
+
+The 
+–
+ relations from NGC 2324 (196 common reference stars) and Cr 95 (33 common reference stars) were combined for the fit. Following the approach used by Monet et al. (1992), by defining the zero point of 
+ to be at 
+⁠, a non-linear, least-squares solution was applied to solve for four constants (the two polynomial coefficients involving 
+ and the two zero-point constants). Fig. 3 shows the resulting fit and the final DCR curve is given by
+
+ 
+ 
+(5)
+The combined colour curve derived from Cr 95 and NGC 2324 covers a wide colour range from 0.15 to 3.74. The DCR zero points for both clusters are set when $CI = 0$. As the errors are very small, error bars are omitted for ease of readability. A second-order polynomial is used to fit the curve, with a fitting error of $0{_{.}^{\prime\prime}} 005 /Z_X$.
+Figure 3.The combined colour curve derived from Cr 95 and NGC 2324 covers a wide colour range from 0.15 to 3.74. The DCR zero points for both clusters are set when 
+⁠. As the errors are very small, error bars are omitted for ease of readability. A second-order polynomial is used to fit the curve, with a fitting error of 
+⁠.
+Open in new tabDownload slide
+To verify the accuracy of colour measurements, we randomly selected 12 stars from the two clusters as test stars, according to the method described in Section 2.2. The test results demonstrate that 
+ obtained by our method are in good agreement with the colours from Gaia DR3 (Gaia Collaboration 2023). Detailed results are provided in Table 3.
+
+Table 3.Open in new tabRandomly selected 12 reference stars for colour measurement testing. The first column represents the source ID, the second column shows the Gaia magnitude (Gmag), the third column lists the Gaia standard colour (i.e. 
+⁠), and the fourth column provides the measured colour along with its corresponding uncertainty.
+Source ID	Gmag	Gaia CI	Measured CI
+3114552919759098368	15.14	
+3114545772934571520	14.92	
+3114553160277223040	14.32	
+3114552782320171008	12.58	
+3114594220164672640	15.00	
+3114594254524395648	13.07	
+3327500525030859776	14.80	
+3327305842750555776	14.67	
+3327306358146616704	14.90	
+3327500731189291776	13.91	
+3327312783419247488	14.87	
+3327302303697488512	14.44	
+3.3 Application to Jovian satellites
+We applied our method to two Jovian satellites: Himalia (apparent magnitude ∼14.8) and Carme (apparent magnitude ∼18.1). First, using the Gaia DR3 catalogue, astrometric reduction was performed by fitting a fourth-order weighted polynomial plate model (Lin et al. 2021), incorporating DCR correction via equation (5). Then, the target’s astrometric positions were calculated. Comparing these positions with the theoretical positions from the JPL ephemeris1 (JUP344+DE441), the slope 
+s first derived from the linear relationship between the (O – C) residuals in RA and 
+ (as defined in equation 4). The colour index (CI) of the target is then estimated by interpolating the previously established 
+ relation, following the procedure described in Section 2.1. Finally, based on the calculated colour, the DCR correction applied to the target’s astrometric position was performed to obtain a more accurate astrometric position. The variation of O – C residuals in RA of Himalia and Carme with respect to 
+ is shown in Fig. 4, during the observation interval, the average 
+ (i.e. 
+⁠) of Himalia and Carme were derived as 
+ mag and 
+ mag, respectively. As shown in Table 4, our results demonstrate good consistency with those obtained through photometry (Degewij, Andersson & Zellner 1980; Luu 1991; Rettig, Walsh & Consolmagno 2001).
+
+The variation of O – C residuals in RA of Himalia and Carme with respect to $Z_X$, based on all observation nights, relative to the JPL ephemeris. The final $BP-RP$ colour indices of Himalia and Carme were determined to be $0.847 \pm 0.010$ mag and $1.028 \pm 0.072$, respectively.
+Figure 4.The variation of O – C residuals in RA of Himalia and Carme with respect to 
+⁠, based on all observation nights, relative to the JPL ephemeris. The final 
+ colour indices of Himalia and Carme were determined to be 
+ mag and 
+⁠, respectively.
+Open in new tabDownload slide
+Table 4.Open in new tabMeasured colour indices (⁠
+⁠) of Himalia and Carme, along with comparisons to results from other studies. Colour indices from other studies were converted to the Gaia  
+ following Gaia documentation.2
+Target	Observations	
+ (mag)
+Himalia	Degewij et al. (1980)	
+ 	Rettig et al. (2001)	
+ 	This work	
+Carme	Luu (1991)	
+ 	Rettig et al. (2001)	
+ 	This work	
+After determining the nightly CIs of the targets, we reduced all available observations for both objects to obtain their astrometric positions. Although the derived astrometric positions for both targets showed relatively good agreement with the corresponding predicted positions from the JPL ephemeris, a noticeable offset was found specifically for Carme (JXI). Prompted by this offset, an additional comparison for Carme (JXI) was performed with the Institut de Mécanique Céleste et de Calcul des Éphémérides (IMCCE) ephemeris3 (Emelyanov N.V. Vers. 2022-11-GAIA+DE441) to further assess its astrometric solution. The detailed nightly CIs and the derived astrometric positions from our observations are provided in Table 5. For irregular-shaped small bodies like Himalia and Carme, their light curves in different filters show gradual periodic variations due to rotation (Degewij et al. 1980), which might lead to changes in their colours. Therefore, the CI obtained on different observing nights represents only the average colour during the respective observation interval.
+
+Table 5.Open in new tabThis table lists the results and errors for Himalia and Carme. The first column lists the target and the corresponding ephemeris, the second column provides the observation date, and the third column presents the mean CI values together with their associated uncertainties (i.e. 
+⁠, in mag). Columns 4 and 5 show the mean O – C values (with uncertainties) in RA and DE before DCR correction, in arcsecond. Columns 6 and 7 show the same quantities after DCR correction. As expected, the colours of Carme obtained by referencing JPL and IMCCE ephemerides are consistent. This is because the two ephemerides differ only by a systematic bias over a certain period, which, in linear fitting of (O – C)RA against 
+⁠, results merely in an intercept difference and has no impact on the slope, from which colour is calculated.
+Target	Date	BP–RP	
+ (Before DCR)	
+ (After DCR)
+(1)	(2)	(3)	(4)	(5)	(6)	(7)
+Himalia	2024-12-22	
+(JPL)	2024-12-23	
+ 	2024-12-24	
+ 	2024-12-25	
+ 	2025-01-21	
+ 	2025-01-22	
+ 	2025-01-23	
+ 	2025-01-24	
+ 	All	
+Carme	2025-01-21	
+(JPL)	2025-01-22	
+ 	2025-01-23	
+ 	2025-01-24	
+ 	All	
+Carme	2025-01-21	
+(IMCCE)	2025-01-22	
+ 	2025-01-23	
+ 	2025-01-24	
+ 	All	
+Regarding the colour determination, as expected, the nightly CIs derived for Carme using both the JPL and IMCCE ephemerides were consistent. This consistency arises because the two ephemerides differ only by a systematic bias over a certain period, which, in linear fitting of (O – C) in RA against 
+⁠, results merely in an intercept difference and has no impact on the slope, from which colour is calculated. Applying the DCR correction based on these determined nightly CIs, we obtained accurate astrometry results. For Himalia, the results indicate a greatly improvement in precision in RA and enhanced accuracy in DE after correction (see Fig. 5 for specific O – C residuals). For the fainter satellite, Carme, a similar astrometric improvement was also observed. The specific O – C residuals for Carme relative to the JPL ephemeris are illustrated in Fig. 6, and those relative to the IMCCE ephemeris are shown in Fig. 7. Our derived positions of Carme were generally in good agreement with the predictions from the two ephemerides. Nevertheless, the presence of observed offsets suggests that the ephemerides for faint irregular satellites may require refinement.
+
+O – C residuals of the positional offsets with respect to JPL ephemeris for JVI using a Clear filter before and after DCR correction. Left panel for RA, middle panel for DE, and right panel indicate the comparison of dispersion of (O – C) residuals in DE with respect to RA.
+Figure 5.O – C residuals of the positional offsets with respect to JPL ephemeris for JVI using a Clear filter before and after DCR correction. Left panel for RA, middle panel for DE, and right panel indicate the comparison of dispersion of (O – C) residuals in DE with respect to RA.
+Open in new tabDownload slide
+O – C residuals of the positional offsets with respect to JPL ephemeris for JXI using a Clear filter before and after DCR correction. Left panel for RA, middle panel for DE, and right panel indicate the comparison of dispersion of (O – C) residuals in DE with respect to RA.
+Figure 6.O – C residuals of the positional offsets with respect to JPL ephemeris for JXI using a Clear filter before and after DCR correction. Left panel for RA, middle panel for DE, and right panel indicate the comparison of dispersion of (O – C) residuals in DE with respect to RA.
+Open in new tabDownload slide
+O – C residuals of the positional offsets with respect to IMCCE ephemeris for JXI using a Clear filter before and after DCR correction. Left panel for RA, middle panel for DE, and right panel indicate the comparison of dispersion of (O – C) residuals in DE with respect to RA.
+Figure 7.O – C residuals of the positional offsets with respect to IMCCE ephemeris for JXI using a Clear filter before and after DCR correction. Left panel for RA, middle panel for DE, and right panel indicate the comparison of dispersion of (O – C) residuals in DE with respect to RA.
+Open in new tabDownload slide
+Additionally, to compare our observations with previous ones, some major observational statistics of Himalia and Carme are listed in Table 6. Our results are in good agreement with previous data sets. For Himalia, the use of a Clear filter combined with DCR correction yields significantly improved precision compared to the results of Shang et al. (2022) obtained with the same telescope. For Carme, our results also demonstrate significantly improved precision compared to those reported by Lu et al. (2025) using 2.4 m telescope at Lijiang Station of Yunnan Observatory (IAU code O44). Nevertheless, the observed O – C deviations for Carme suggest that its ephemeris still requires further refinement. These results demonstrate the significant potential of combining a Clear/Null filter with DCR correction, which can effectively enhance both the depth and precision of ground-based telescope observations.
+
+Table 6.Open in new tabCompared with previous observations for Himalia and Carme. The first column lists the target. Columns 2 and 3 list the references and the time range of observations. Columns 4 and 5 list the IAU code of observatory and the number of CCD observations. Columns 6 and 7 list the mean O – C values (with standard deviations) in RA and DE, respectively.
+Target	Reference	Time	IAU code	No.	O – C in RA (arcsec)	O – C in DE (arcsec)
+(1)	(2)	(3)	(4)	(5)	(6)	(7)
+Himalia	Stone (2001)	2013–2015	689	93	
+ 	Gomes-Júnior et al. (2015)	1997–2008	511	357	
+ 	Yan et al. (2019)	2016–2018	286	267	
+ 	Shang et al. (2022)	2015–2021	O49	81	
+ 	This work	2024–2025	O49	337	
+Carme	Veiga (2006)	1996–1998	874	25	
+ 	Gomes-Júnior et al. (2015)	1997–2008	511	204	
+ 	Lu et al. (2025)	2018–2021	O44	137	
+ 	This work	2025	O49	95	
+4 CONCLUSIONS
+In this work, we presented an effective method to obtain both accurate astrometric positions and CIs of faint nature satellites using a single Clear filter. By decomposing DCR into the equatorial coordinate system and leveraging Gaia DR3 as the reference catalogue, we iteratively established an accurate empirical relation between DCR and CI. This relation was successfully applied to the reduction of the Jovian satellites Himalia and Carme. The resulting measurements yielded CIs of 
+ mag and 
+ mag, and O – C residuals and standard deviations relative to the JPL ephemeris were 
+/
+ arcsec in RA/Dec. for Himalia, and 
+/
+ arcsec for Carme. This method eliminates the need for meridian-limited observations and near-IR filters, allowing high SNR images to be obtained within the same exposure times. As a result, it significantly enhances the observing efficiency and capability of ground-based telescopes, particularly for tracking faint natural satellites and contributing to the improvement of their ephemerides, thereby presenting a promising avenue for future astrometric surveys of Solar system objects.
+
+ACKNOWLEDGEMENTS
+This work was supported by the National Key R&D Program of China (Grant no. 2022YFE0116800), by the National Natural Science Foundation of China (Grant nos 11873026, 11273014), by the China Manned Space Program (Grant nos CMS-CSST-2025-A16, CMS-CSST-2021-B08) and the Joint Research Fund in Astronomy (Grant no. U1431227). This work has made use of data from the European Space Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC; https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement. We are grateful to Professor Yan-Ning Fu and Senior Engineer Fan Li from Purple Mountain Observatory for their generous support during the observations. We also thank Hao Jin, and Shi-Tao Wang from the Sino-French Joint Research Laboratory at Jinan University for their assistance with data pre-processing.

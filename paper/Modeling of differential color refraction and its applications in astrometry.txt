@@ -1,0 +1,737 @@
+Abstract
+This article focuses on the determination of differential color refraction (DCR) in the atmosphere with clear filter observations. Experimental observations using the 80 cm telescope at the Yao’an Observational site of Purple Mountain Observatory have shown that tracking and taking CCD frames for the same stars within a large hour-angle range (4–5 h) before and after the meridian, and using the theoretical position of the Gaia catalog (Gaia DR3), can accurately and precisely determine the effect of DCR with an error of 0.004 arcsec/zx. The CCD observations of two natural satellites (Himalia and Phoebe) during the same period of time show that after correcting DCR effect, the positioning accuracy and precision of the clear filter observations are greatly improved and these results are well-consistent with those when using a Johnson Cousin I filter during the same period. For instance, the positional precision of Himalia was improved from 0′′.07 to 0′′.01 in right ascension. In addition, it was found that using a clear filter with a shorter exposure time can derive higher positioning precision than using an I filter with a longer exposure time. These new discoveries will have an important impact on the precise measurement of the positions of faint celestial bodies by ground-based optical telescopes, and an important impact on some survey observations of some big telescopes.
+
+
+1 引言 ​
+由于大气折射率与波长相关, 不同颜色的星光会受到不同程度的向天顶方向的折射[1–4], 且蓝光的折射程度会大于红光. 因此, 不同光谱型的恒星会产生不同程度的大气折射, 这一现象称为较差颜色折射(Differential Color Refraction, DCR). 历史上, DCR效应的改正主要应用在地面望远镜进行恒星三角视差的测量中[1,2,4], 也应用于星表的归算处理中[5]. 最近, Zhai等人[6]将DCR的改正应用于近地小行星的位置测量. Monet等人[1](以后称为文1)认为, DCR效应是地面三角视差测量中影响视差测量的主要障碍. 他们提出在较大的时角范围内对恒星进行跟踪观测求解出DCR, 然后对目标进行DCR改正. 遗憾的是, 因为没有高精度的参考星表, 他们当时导出的DCR经验规律存在相当大的弥散(见文1的图4). 类似的情况也见于Jao等人[4]和Tinney[2]的三角视差测量工作中.
+
+Stone[3]认为文1提出的求解DCR的方法非常好, 但是他担心在定标观测过程中大气条件的变化(例如温度、气压和湿度等)影响了DCR的测量. 据此, Stone提出利用窄带滤光片与其他滤光片的交替观测, 即在短时段内将其他滤光片观测恒星的位置化算到窄带滤光片观测的恒星位置中, 以克服大气条件的变化. 但是, Stone的DCR测量结果具有更大的弥散(见文献[3]的图2).
+
+分析文1和Stone等人的工作, 我们认为, 缺乏高精度的天体测量参考星表可能是DCR测定具有相当大弥散的根本原因. 特此, 本文尝试文1中的观测方法, 同时使用最新的Gaia星表进行归算, 希望高精度测量DCR. 此外, 为了进一步验证DCR改正的效果, 我们将其应用到暗弱的天然卫星(木卫六和土卫九)的高精度定位观测中.
+
+本文的组织如下: 第2节是观测原理; 观测资料和DCR定标分析分别在第3节和第4节阐述; 第5节给出目标星受DCR影响前后以及Cousins I滤光片(以下简称I滤光片)观测条件下的资料分析; 第6节是结论和讨论.
+
+
+2 观测原理 ​
+遵循文1的做法和分析, 假设在某一天顶距观测的星象位置中, 经过合适的底片常数模型求解后[7], 得到了每颗恒星的观测位置与理论位置的差(O-C). 其中, 在赤经、赤纬的分量分别为Rx和Ry, 可以将它们表示为
+
+
+R
+x
+=
+α
+A
+z
+x
+,
+(1)
+
+R
+y
+=
+α
+A
+z
+y
+,
+(2)
+其中, A是天顶距z的函数, 且与观测时的温度有较弱的相关性. 按照文1的分析, 与子午面时角相距约2 h的观测范围内, A的变化不超过±0.02%. 而zx, zy分别为天顶距正切在赤经、赤纬方向的投影(如图1), 即
+
+
+View Download
+Figure 1
+
+(Color online) Schematic diagram of DCR effects, where P represents the north celestial pole, Z represents the zenith, and tan(z) indicates the tangents of the zenith distance, with its components in right ascension and declination represented as zx and zy, respectively.
+
+
+
+z
+x
+=
+cos(
+ϕ
+) sin(
+t
+) sec(
+z
+),
+(3)
+
+z
+y
+=
+S
+( sin(
+ϕ
+) sec(
+δ
+) sec(
+z
+)
+−
+tan(
+δ
+) ),
+(4)
+其中,
+
+
+S
+=
+{
++
+1, 
+ϕ
+≥
+δ
+,
+−
+1, 
+ϕ
+<
+δ
+,
+(5)
+式中, ϕ为观测站的纬度, t是时角, δ为天体的赤纬.
+
+进一步, 式(1)和(2)中, 系数α可视为两项之积, 其中一项仅与光的波长有关, 另一项依赖于大气压和温度, 对于紫金山天文台姚安观测站这个因子在通常观测条件下的变化将在4%以内(参考文1估计). 综合前面关于系数A和α的讨论可知, 式(1)和(2)中的系数(αA)在高阶近似程度下, 仅依赖于恒星的波长, 对特定颜色的星可视为常数. 按照文1的做法, 我们把它表示为函数F(c), 其中c为天体的颜色(色指数).
+
+跟踪观测某一目标或视场时, 我们选取视场中相同的星进行资料分析, 以确保求解的F(c)中只存在共同星的一个常数项, 该常数项对应于它们的平均颜色. 采用Gaia星表的优点在于每个CCD (Charge Coupled Device)视场中, 我们都可以将恒星观测的位置化算到该CCD视场平均时刻Gaia星表对应的理论位置, 这与历史上其他人的做法不同. 通过跟踪观测同一视场从子午面东边到西边, 可以依据式(1)计算出每颗星在赤经方向的观测位置与星表位置的差(O-C), 即Rx, 将Rx相对于该星的zx进行点图, 则其图线为一条直线. 该直线的斜率代表了该星受DCR的影响(而直线在纵轴上截距为恒星的星表误差, 这里我们只关注斜率), 所有不同星的DCR相对于颜色的分布即体现了视场中星的颜色对位置测量的影响, 即F(c).
+
+
+3 观测资料 ​
+我们使用紫金山天文台姚安观测站(MPC编号O49) 80 cm望远镜进行了试验观测. 望远镜以及CCD参数见表1. 观测的定标场为疏散星团NGC2324, 目标对象为木卫六(J6)和土卫九(S9). 我们使用空滤光片在子午面以东开始间断观测NGC2324. 目标对象主要以空滤光片观测, 部分也使用I滤光片交替观测(因I滤光片观测几乎不产生DCR效应[1–6], 同时希望将I滤光片的结果与空滤光片的结果进行比对). 具体资料分布见表2.
+
+Table 1  Specifications of the telescope and CCD used
+参数
+
+数值
+
+望远镜直径
+
+800 mm
+
+焦距
+
+8000 mm
+
+CCD阵列尺寸
+
+2048×2048
+
+像素大小
+
+13.5 μm×13.5 μm
+
+近似比例因子
+
+0.348 arcsec/pixel
+
+视场
+
+12 arcmin×12 arcmin
+
+
+Table 2  Observations overview. S9 refers to Phoebe, with an apparent magnitude of approximately 16.5 mag. J6 refers to Himalia, with an apparent magnitude of approximately 14.6 mag. C denotes the clear filter, while I represents the I filter. Frame/Filter indicates the number of image frames observed and the filters used. Exp-T represents the exposure time. The zenith distance of all observed objects ranges from 15° to 64°
+Obs-Dates
+
+Object
+
+Frame/Filter
+
+Exp-T (s)
+
+Frame/Filter
+
+Exp-T (s)
+
+Calibration field
+
+Frame/Filter
+
+Exp-T (s)
+
+2024-11-29
+
+S9
+
+16C
+
+200
+
+16I
+
+300
+
+–
+
+–
+
+–
+
+2024-11-30
+
+S9
+
+18C
+
+200
+
+18I
+
+300
+
+–
+
+–
+
+–
+
+2024-12-01
+
+S9
+
+17C
+
+200
+
+17I
+
+300
+
+–
+
+–
+
+–
+
+2024-12-02
+
+S9
+
+17C
+
+200
+
+17I
+
+300
+
+–
+
+–
+
+–
+
+2024-12-22
+
+J6
+
+49C
+
+80
+
+52I
+
+120
+
+–
+
+–
+
+–
+
+2024-12-23
+
+J6
+
+52C
+
+80
+
+51I
+
+120
+
+–
+
+–
+
+–
+
+2024-12-24
+
+J6
+
+47C
+
+80
+
+45I
+
+120
+
+–
+
+–
+
+–
+
+2024-12-25
+
+J6
+
+45C
+
+80
+
+43I
+
+120
+
+–
+
+–
+
+–
+
+2025-01-21
+
+J6
+
+44C
+
+80
+
+–
+
+–
+
+NGC2324
+
+40C
+
+80
+
+2025-01-22
+
+J6
+
+38C
+
+80
+
+–
+
+–
+
+NGC2324
+
+44C
+
+80
+
+2025-01-23
+
+J6
+
+39C
+
+80
+
+–
+
+–
+
+NGC2324
+
+40C
+
+80
+
+2025-01-24
+
+J6
+
+35C
+
+80
+
+–
+
+–
+
+NGC2324
+
+46C
+
+80
+
+
+
+4 定标与分析 ​
+我们发现星团NGC2324的颜色范围(采用Gaia星表中的色指数Bp-Rp)仅分布在0.2–1.8 mag. 为了在更大颜色范围求解DCR, 我们使用J6视场内的参考星作为补充. 具体地, 我们的资料求解过程如下.
+
+在常规的本底(Bias)和平场(Flat)处理后, 我们采用二维高斯拟合方法测量每颗星(包括目标星)的像素位置[8]. 对于每颗星的理论位置, 我们选择Gaia星表DR3[9], 剔除重整单位权误差(Renormalised Unit Weight Error, RUWE)大于1.5的星, 并把其星表历元位置化算到观测时刻的站心位置. 对于目标星(J6和S9), 我们采用了最新的JPL (Jet Propulsion Laboratory)历表位置(https://ssd.jpl.nasa.gov/horizons.cgi). 其中, 卫星J6的历表为jup344, S9的历表为sat441l, 而大行星历表为DE441, 并把卫星的位置化算到站心位置.
+
+在疏散星团NGC2324观测资料的处理中, 我们首先选用共同星进行归算, 剔除暗星(暗于16 Gmag), 且计算每颗星观测时刻的Rx和Ry. 因为沿时角方向从东边到西边观测过程中, zx相比zy具有更大的变化范围, 因此赤经方向(O-C)的分析对求解F(c)具有更好的精度. 为了求得高精度的DCR, 我们还采用了迭代求解的办法. 也就是说, 以上次求得的F(c)作为基础, 校正它对星象像素位置的影响后再重新计算. 通常, 这种迭代只需两次即可收敛. 图2表示星团NGC2324在第一个晚上进行DCR求解时, 初步求解的F(c)两次迭代后的变化情况, 可见迭代的收敛速度很快.
+
+
+View Download
+Figure 2
+
+(Color online) The process of solving the DCR for the calibration field (NGC2324) observed on January 21, 2025. The left panel shows the distribution of the initial DCR solution and the distribution after the first iteration. The right panel illustrates the distribution after the first and second iterations.
+
+
+我们可以求解出所有定标场的DCR变化曲线(我们称为颜色曲线). 图3显示了每个晚上NGC2324视场求解的颜色曲线. 同样, 我们对木卫六视场中的参考星实施同样的DCR求解. 最后, 联合NGC2324与J6视场求解后精度最高的颜色曲线, 导出更大颜色范围的颜色曲线. 具体做法是, 假定每条颜色曲线不同之处仅在于多项式零点的偏差, 而共同的多项式部分可以根据实际情况(二阶、三阶或四阶多项式表示)确定. 当采用二阶多项式拟合时, F(c)=−0.16420×c+0.01951×c2拟合误差为0.00414; 采用三阶多项式拟合时, F(c)=−0.16969×c+0.00846×c2+0.00269×c3拟合误差为0.00410. 结合前人的研究经验, 我们采用了三次多项式拟合的结果. 图4表示了联合求解得到的更大颜色范围的颜色曲线. 我们后续所有资料的分析均基于该颜色曲线. 同时, 为了验证曲线的准确性, 我们从NGC2324星团中随机选取了部分参考星作为测试星. 测试结果如表3所示, 本方法测量的色指数与Gaia星表的色指数相符.
+
+Table 3  Randomly selected reference stars for color measurement testing. The first column represents the Source ID, the second column shows the Gaia magnitude (Gmag), the third column lists the Gaia standard color (Bp-Rp), and the fourth column provides the measured color along with its corresponding uncertainty
+Source ID
+
+Gmag
+
+Gaia CI
+
+Measured CI
+
+3114552571860930176
+
+14.34
+
+0.146±0.005
+
+0.171±0.009
+
+3114552709299880576
+
+13.95
+
+0.255±0.005
+
+0.279±0.001
+
+3114545665553526656
+
+14.36
+
+0.308±0.005
+
+0.287±0.008
+
+3114546971223574016
+
+14.06
+
+0.403±0.005
+
+0.373±0.007
+
+3114553160277223040
+
+14.32
+
+0.558±0.005
+
+0.563±0.008
+
+3114552782320171008
+
+12.58
+
+0.681±0.005
+
+0.683±0.008
+
+3114599820801983872
+
+13.04
+
+0.772±0.005
+
+0.762±0.009
+
+3114551575428521216
+
+12.79
+
+0.921±0.005
+
+0.935±0.010
+
+3114593807847839232
+
+14.53
+
+1.035±0.005
+
+1.039±0.010
+
+3114546593266457984
+
+13.10
+
+1.288±0.005
+
+1.283±0.008
+
+3114599889521463168
+
+12.85
+
+1.305±0.005
+
+1.315±0.008
+
+3114545802998030592
+
+12.47
+
+1.441±0.005
+
+1.462±0.009
+
+3411995897676164992
+
+12.68
+
+1.647±0.005
+
+1.660±0.008
+
+3411998165418881920
+
+16.75
+
+1.926±0.014
+
+1.910±0.030
+
+3411999127491551232
+
+16.89
+
+2.159±0.014
+
+2.165±0.045
+
+3411996756669613440
+
+16.25
+
+2.542±0.010
+
+2.525±0.039
+
+3411998302857832320
+
+17.68
+
+2.746±0.039
+
+2.733±0.097
+
+
+
+View Download
+Figure 4
+
+(Color online) The DCR color curve with a larger color range obtained by jointly solving the field of NGC2324 and the field of J6 reference star.
+
+
+
+View Download
+Figure 3
+
+The DCR curves obtained from the calibration field (NGC2324) over four nights of observation. All the curves show good similarity, but their zero points are different. The DCR curve from the night of January 23, 2025, has slightly larger dispersion due to poor seeing conditions.
+
+
+
+5 目标星的资料处理与分析 ​
+对于目标星, 因为它们的颜色(Bp-Rp)通常是未知的, 我们可以先假设它们的颜色为0, 计算目标星的所有资料相对于视场中参考星的(O-C), 其中所有参考星必须采用DCR改正. 接着, 我们将目标星的这些(O-C)在赤经方向的残差相对于zx进行点图就可以求解出其斜率, 进而从定标好的DCR颜色曲线(即图4)内插出目标的颜色. 图5给出了J6在8个晚上观测的赤经方向的(O-C)相对于zx的点图. 我们可以使用线性拟合容易求得其斜率进而由DCR颜色曲线内插出其Bp-Rp颜色(c = 0.85±0.01). 这与Degewij等人[10]测得的结果(V-I色指数为0.73, 转换至Gaia Bp-Rp为0.824)1)相近. 对于土卫九, 同样方法可求得其颜色c = 0.81±0.02.
+
+
+View Download
+Figure 5
+
+(Color online) The variation of the (O-C)s in right ascension (RA) obtained from the initial solution of J6 over eight nights. After performing a linear fit, the slope was obtained, and the color index was interpolated from the DCR color curve to be 0.85.
+
+
+1) https://gea.esac.esa.int/archive/documentation/GDR3.
+
+一旦知道了目标的颜色, 我们就可以在改正DCR影响后再采用底片常数模型(我们这里采用了30常数模型)求解它们的观测位置与历表位置的偏差. 需要注意的是, 因为我们的计算是在赤道坐标系中进行的, 上述目标星斜率的计算不影响其历表偏差(历表的偏差体现在直线与纵轴的截距上). 这与Stone[3]和Guo等人[11]在地平坐标系进行计算显著不同. 在Guo等人的工作中, 需要使用两种滤光片才能进行求解. 其关键是待求的目标星的历表偏差与DCR影响混为一体而需要两种滤光片的观测来分解. 所以, 本文仅使用空滤光片在赤道坐标系进行分析, 即可以分解两种误差的影响.
+
+图6显示了空滤光片观测木卫六时, DCR改正前后的结果对比(对应于J6在2025年1月观测的资料, 如表2). 我们看到在赤经方向DCR改正前会出现大的弥散和系统偏离. 大范围的弥散是由于在较大时角范围观测的缘故, 而系统的偏离与CCD观测时图像中的参考星的平均颜色有关. 在赤纬方向, 即便不做DCR改正, 其(O-C)也不会出现很大的弥散, 这是因为zy通常变化不大. 但是, 赤纬方向的平均(O-C)也会出现系统的偏差, 其大小取决于目标对象的赤纬与观测站地理纬度的关系(如式(4)和(5)及图1).
+
+
+View Download
+Figure 6
+
+(Color online) Comparisons of the DCR correction effects when observing with the clear filter (corresponding to the data of J6 observed in January 2025, see Table 2). We found that without DCR correction, there is not only a large dispersion in right ascension (RA) direction (left panel) but also a significant average deviation from zero. This deviation is determined by the average color of the reference stars in the field of view. In the declination (DE) direction (right panel), the mean (O-C) before DCR correction also shows a deviation (which is positive here), and the magnitude of this deviation depends on the declination of the observed target and the latitude of the observational station, as detailed in the text.
+
+
+图7显示了目标星J6使用空滤光片且做了DCR改正和I滤光片交替观测期间的结果. 其中I滤光片的资料我们没有做任何DCR的处理(因为其他学者[1–6]的实践表明使用I滤光片几乎不存在DCR效应). 我们看到, 空滤光片(80 s曝光)结果的弥散相比于增加50%曝光时间(120 s)的I滤光片结果的弥散更小(尤其体现在赤经方向, 从表4可见相关的具体数据).
+
+Table 4  Summary of positional results for Phoebe (S9) and Himalia (J6) observed using different filters. represents the mean value of the observational data, and SD denotes the standard deviation, both measured in arcseconds (arcsec). The fifth column indicates two scenarios: without DCR correction (No-DCR-correct) and with DCR correction (DCR-correct). RA and DE represent right ascension and declination, respectively
+Year
+
+Dates
+
+Object
+
+Frame No./Filter
+
+Notes
+
+RA
+
+SDRA
+
+DE
+
+SDDE
+
+2024
+
+from 11-29 to 12-02
+
+S9
+
+68C
+
+No-DCR-correct
+
+0.039
+
+0.045
+
+0.046
+
+0.033
+
+68C
+
+DCR-correct
+
+0.007
+
+0.017
+
+−0.004
+
+0.021
+
+68I
+
+No-DCR-correct
+
+0.001
+
+0.027
+
+0.002
+
+0.025
+
+2024
+
+from 12-22 to 12-25
+
+J6
+
+193C
+
+No-DCR-correct
+
+0.032
+
+0.058
+
+0.013
+
+0.017
+
+193C
+
+DCR-correct
+
+0.005
+
+0.016
+
+−0.002
+
+0.016
+
+191I
+
+No-DCR-correct
+
+0.008
+
+0.023
+
+−0.001
+
+0.017
+
+2025
+
+from 01-21 to 01-24
+
+J6
+
+156C
+
+No-DCR-correct
+
+0.036
+
+0.067
+
+0.020
+
+0.021
+
+156C
+
+DCR-correct
+
+−0.005
+
+0.014
+
+0.000
+
+0.019
+
+
+
+View Download
+Figure 7
+
+(Color online) Distributions of the (O-C)s in RA and DE for J6 using the clear filter and the I filter, with observations from the nights of December 22 to December 25, 2024. We observed that when DCR correction was applied to the results obtained using the clear filter with a short exposure (80 s), its positioning accuracy was significantly better than that of the I filter with a long exposure (120 s).
+
+
+土卫九的观测与木卫六具有类似的情况. 但土卫九更暗, 我们需要更长的曝光时间进行观测才能得到好的信噪比. 图8显示了空滤光片观测时DCR改正前后对赤经、赤纬的影响, 我们看到土卫九空滤光片观测资料经过DCR改正后, 其位置(O-C)在两个方向的弥散相比DCR改正前也具有显著的减少, 而且平均(O-C)值更加接近0 (说明观测值与历表理论位置的一致性). 图9比较了土卫九空滤光片(经DCR改正)与I滤光片观测的效果. 我们同样发现, 短曝光(200 s)的空滤光片的结果相比长曝光(300 s)的I滤光片结果具有更好的精度(见表4中S9的情况). 以上目标S9和J6的观测资料没做任何剔除处理(如3σ剔除), 以保证结果的客观性.
+
+
+View Download
+Figure 8
+
+(Color online) The impact of the DCR effect on observations of Phoebe (S9) using a clear filter. The left panel represents the RA direction, while the right panel represents the DE direction. The black squares indicate the results before DCR correction, and the red dots represent the results after DCR correction.
+
+
+
+View Download
+Figure 9
+
+(Color online) Comparisons of the (O-C) results from Phoebe (S9) observations using the I filter and clear filter after DCR correction. Once again, we observe that the precision of the clear filter after DCR correction is better than that of the I filter with a long exposure.
+
+
+对照2022年JPL天然卫星轨道理论学者Jacobson土星卫星最新历表[12]所列国际上观测资料(文献[12]的表19), 可以看到上述土卫九的观测资料精度(空滤光片观测经DCR改正后在赤经、赤纬方向上分别为0′′.017和0′′.021)比历史上最好水平(赤经、赤纬方向精度分别为0′′.038和0′′.034[13])有显著的提高; 而木卫六I滤光片观测资料的精度与国际上最新发表的观测资料[14,15]精度(每个方向约0′′.02) 相当. 对于这两颗天然卫星, 它们空滤光片观测资料经DCR改正后的精度相比I滤光片资料精度具有一定的提高.
+
+
+6 结论与讨论 ​
+大气较差颜色折射本质上取决于望远镜光学系统特性、CCD照相机以及所用的滤光片的光学响应. 利用紫金山天文台姚安观测站80 cm望远镜的实际观测资料结合Gaia星表进行了精确测定DCR的试验. 结果表明, 使用空滤光片观测资料可以精准测定大气的DCR. 对空滤光片观测资料进行DCR改正后, 我们既可以精确测定太阳系天体的色指数, 还可以进行高精度的定位. 相比其他测光系统(UBVRI系统或Sloan测光系统)的滤光片, 空滤光片对太阳系运动天体在相同曝光时间的条件下可以获得更高信噪比的星象, 因而具有高精度的位置测量. 不同口径的光学望远镜, 当合适定标空滤光片观测的DCR后, 我们可以精确测定更暗或运动更快的目标的位置.
+
+同样的测量方法可以用于不同滤光片的DCR定标, 并应用于大口径望远镜的巡天观测中. 我们也可以利用大量太阳系天体的测光资料, 使其用于高精度的定位. 此外, 对具体望远镜DCR的长期监测以便研究其随时间变化的规律, 可能是今后需要注意的, 这种情况类似于高精度的测光研究.

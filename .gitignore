@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# 原始观测数据（文件量大，不纳入版本控制）
+StarDCR_ultra/
+
+# 训练好的模型权重（可选，如需保留删除此行）
+# models/
+
+# 其他无关文件
+.windsurfrules
+新建 DOCX 文档.docx

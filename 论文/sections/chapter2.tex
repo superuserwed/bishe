@@ -1,0 +1,325 @@
+% 第2章 相关理论基础
+
+\section{相关理论基础}
+
+本章系统阐述本文研究所涉及的理论基础。首先介绍大气折射与较差颜色折射（DCR）效应的物理原理及其数学描述，为后续特征工程和基准模型的设计提供物理依据；其次阐述全连接神经网络的基本理论，包括前向传播、损失函数、反向传播算法、残差连接和正则化技术等核心概念；最后介绍本文采用的模型评估指标体系和SHAP可解释性分析方法。
+
+\subsection{大气折射与DCR效应}
+
+\subsubsection{大气折射的基本原理}
+
+地球大气层是一个折射率随高度连续变化的介质。来自天体的电磁辐射在穿越大气层时，由于大气密度沿径向递减，光线发生连续弯折，导致天体的表观位置相对于其真实位置向天顶方向偏移。这一现象即为大气折射（Atmospheric Refraction）。
+
+对于平面平行大气近似，大气折射量$R$可由Snell定律推导得到。设$z$为天体的真天顶距，$z'$为观测到的表观天顶距，则在大气顶层和地面观测点之间，Snell定律给出：
+\begin{equation}
+n_0 \sin(z') = \sin(z)
+\end{equation}
+
+其中$n_0$为地面处的大气折射率。大气折射量定义为真天顶距与表观天顶距之差：
+\begin{equation}
+R = z - z'
+\end{equation}
+
+在天顶距不太大（$z < 70°$）的条件下，折射量可近似表示为\textsuperscript{[1]}：
+\begin{equation}
+R \approx (n_0 - 1) \times \tan(z)
+\end{equation}
+
+公式（2-3）揭示了大气折射的两个核心特征：第一，折射量与天顶距的正切值成正比，当天顶距增大时折射效应迅速增强；第二，折射量与大气折射率直接相关，而折射率又取决于当地的气象条件（气压、温度、湿度）。
+
+\subsubsection{大气折射率的波长依赖性}
+
+大气折射率并非一个常数，而是波长的函数——这一性质称为色散（Dispersion）。短波长（蓝光）的折射率大于长波长（红光），这意味着不同波长的光线经历不同程度的弯折。
+Stone\textsuperscript{[1]}在1996年引用了Owens（1967）提出的色散公式，给出标准状态（$P_s = 1013.25$ hPa，$T_s = 288.15$ K）下干空气折射率的Cauchy色散展开：
+\begin{equation}
+(n_s - 1) \times 10^6 = 64.328 + \frac{29498.1}{146 - \sigma^2} + \frac{255.4}{41 - \sigma^2}
+\end{equation}
+
+其中$\sigma = 1/\lambda$为波数（$\lambda$的单位为微米）。该公式表明折射率随波长减小（即$\sigma$增大）而增大，蓝光的折射率显著高于红光。
+
+对于实际大气条件，需要通过Gladstone-Dale关系将标准折射率缩放到当地的气压和温度\textsuperscript{[1]}：
+\begin{equation}
+n(\lambda) - 1 = [n_s(\lambda) - 1] \times \frac{P}{P_s} \times \frac{T_s}{T}
+\end{equation}
+
+其中$P$为当地气压（hPa），$T$为当地温度（K）。该关系表明，在高海拔、低气压的观测站（如丽江站，海拔3193米），大气折射率相应降低。
+
+\subsubsection{较差颜色折射（DCR）的数学描述}
+
+由于大气折射率的波长依赖性，不同光谱类型（即不同颜色）的天体在CCD像面上产生不同的位置偏移。这种位置偏移的差异被称为较差颜色折射（Differential Color Refraction, DCR）。
+设$\lambda_{\text{eff}}$为某天体的有效观测波长，$\lambda_{\text{ref}}$为参考波长（通常取视场内参考星的平均有效波长），则DCR效应的大小可以表示为\textsuperscript{[2]}：
+\begin{equation}
+\text{DCR} = [n(\lambda_{\text{eff}}) - n(\lambda_{\text{ref}})] \times \tan(z)
+\end{equation}
+
+公式（2-6）即为Stone\textsuperscript{[2]}于2002年提出的DCR计算公式的核心形式。其中$\Delta n(\lambda) = n(\lambda_{\text{eff}}) - n(\lambda_{\text{ref}})$为不同波长处折射率之差，它与天体的光谱能量分布直接相关，通常通过颜色指数（如Gaia的BP-RP）来表征。
+
+将公式（2-5）代入公式（2-6），可以得到DCR的完整表达式：
+\begin{equation}
+\text{DCR} = [n_s(\lambda_{\text{eff}}) - n_s(\lambda_{\text{ref}})] \times \frac{P}{P_s} \times \frac{T_s}{T} \times \tan(z)
+\end{equation}
+
+公式（2-7）清晰地展示了DCR效应受四个因素共同影响：天体的光谱类型（通过$\lambda_{\text{eff}}$体现）、观测时的天顶距$z$、大气压$P$和温度$T$。这些因素之间存在乘法耦合关系，构成了本文特征工程中构造交互特征的物理基础。
+
+\subsubsection{DCR的归一化与简化公式}
+
+在实际观测中，同一晚上的观测通常在相近的气象条件下进行。Stone\textsuperscript{[2]}提出了一种归一化方法，将不同天顶距下的DCR值统一到参考条件（$t'$, $P'$, $ZD'$）下：
+\begin{equation}
+\text{DCR}(t', P', ZD') = \frac{t + 273.15}{t' + 273.15} \times \frac{P'}{P} \times \frac{\tan(ZD')}{\tan(ZD)} \times \text{DCR}(t, P, ZD)
+\end{equation}
+
+其中$t$为温度（℃），$P$为气压，$ZD$为天顶距。
+Lin等\textsuperscript{[4]}在此基础上指出，在单个观测夜中，温度和气压的变化相对较小，可以近似视为常数。
+
+在此简化条件下，DCR效应可以用一阶多项式充分拟合，得到如下简化公式：
+\begin{equation}
+\text{DCR}(a_1, a_2) = a_1 + a_2 \times \text{color} \times \tan(ZD)
+\end{equation}
+
+其中$a_1$和$a_2$是通过最小二乘拟合求得的参数，color为参考星的颜色指数（BP-RP）。$a_1$代表与颜色无关的系统零点偏移，$a_2$则量化了颜色与天顶距耦合效应的强度。Lin等\textsuperscript{[4]}进一步指出，更高阶的多项式并不能显著改善DCR修正效果，一阶模型已足够捕捉不同颜色天体所受DCR影响的主要特征。
+
+公式（2-9）是本文构建基准模型（Senior's Baseline）的理论基础。在实际应用中，该公式对每幅CCD图像独立拟合$a_1$和$a_2$两个参数，利用视场内参考恒星的已知颜色指数进行参数求解，然后将拟合结果应用于目标天体的DCR校正。
+
+\subsection{全连接神经网络}
+
+\subsubsection{人工神经元与前向传播}
+
+人工神经网络的基本计算单元是人工神经元（Artificial Neuron）。一个神经元接收$n$个输入信号$x_1, x_2, \ldots, x_n$，通过加权求和并经过非线性激活函数变换，产生输出信号\textsuperscript{[6]}：
+\begin{equation}
+z = \sum_{i=1}^{n}(w_i \times x_i) + b
+\end{equation}
+\begin{equation}
+a = f(z)
+\end{equation}
+
+其中$w_i$为连接权重（Weight），$b$为偏置项（Bias），$f(\cdot)$为激活函数（Activation Function），$z$为加权输入的线性组合，$a$为神经元的输出（激活值）。
+
+全连接神经网络（Fully Connected Neural Network, FCNN），又称多层感知器（Multi-Layer Perceptron, MLP），由多个神经元按层组织而成\textsuperscript{[18]}。网络由输入层（Input Layer）、若干隐藏层（Hidden Layer）和输出层（Output Layer）构成。相邻层之间的所有神经元两两相连，故称"全连接"。
+图\ref{fig:mlp_components}展示了MLP由输入层、隐藏层与输出层构成的基本拓扑结构。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{ch2_mlp.png}
+\caption{多层感知器（MLP）基本组成示意图。}
+\label{fig:mlp_components}
+\end{figure}
+
+设网络共有$L$层，第$l$层的输出为向量$\mathbf{a}^{(l)}$，则第$l$层的前向传播（Forward Propagation）过程可以用矩阵形式表示为：
+\begin{equation}
+\mathbf{z}^{(l)} = \mathbf{W}^{(l)} \times \mathbf{a}^{(l-1)} + \mathbf{b}^{(l)}
+\end{equation}
+\begin{equation}
+\mathbf{a}^{(l)} = f(\mathbf{z}^{(l)})
+\end{equation}
+
+其中$\mathbf{W}^{(l)}$为第$l$层的权重矩阵，$\mathbf{b}^{(l)}$为偏置向量，$\mathbf{a}^{(0)} = \mathbf{x}$为网络的输入特征向量。输入信号从输入层开始，逐层经过线性变换和非线性激活，最终到达输出层产生预测值，这一过程即为前向传播。
+
+对于本文的DCR回归预测问题，输出层仅包含一个神经元且不使用激活函数，直接输出连续的位置偏差预测值：
+\begin{equation}
+\hat{y} = \mathbf{W}^{(L)} \times \mathbf{a}^{(L-1)} + \mathbf{b}^{(L)}
+\end{equation}
+
+\subsubsection{损失函数}
+
+损失函数（Loss Function）用于量化模型预测值$\hat{y}$与真实值$y$之间的偏差，是模型优化的目标函数。本文涉及的损失函数包括以下两种。
+（1）均方误差损失（Mean Squared Error, MSE）
+MSE是回归问题中最常用的损失函数，定义为预测误差的平方均值：
+\begin{equation}
+L_{\text{MSE}} = \frac{1}{N} \sum_{i=1}^{N}(y_i - \hat{y}_i)^2
+\end{equation}
+
+MSE对大误差赋予更高的惩罚权重（由于平方运算），这使得模型倾向于减小极端偏差，但也导致其对异常值（Outliers）较为敏感。
+（2）Huber损失
+Huber\textsuperscript{[19]}于1964年提出的Huber损失函数结合了MSE和平均绝对误差（MAE）的优点。设$\delta$为阈值参数，Huber损失定义为：
+\begin{equation}
+L_{\text{Huber}}(y, \hat{y}) = \begin{cases}
+0.5 \times (y - \hat{y})^2, & |y - \hat{y}| \leq \delta \\
+\delta \times |y - \hat{y}| - 0.5 \times \delta^2, & |y - \hat{y}| > \delta
+\end{cases}
+\end{equation}
+
+当预测误差较小时（$|y - \hat{y}| \leq \delta$），Huber损失退化为MSE，保持对小误差的二次灵敏度；当误差较大时（$|y - \hat{y}| > \delta$），损失退化为MAE的线性增长，有效降低异常值对梯度更新的影响。这一特性使得Huber损失在含噪声天文观测数据的建模中具有显著的鲁棒性优势。
+
+图\ref{fig:loss_compare}给出了MSE、MAE、RMSE与Huber损失在不同误差区间下的曲线对比，可见Huber损失在大误差区间具有更平缓的增长趋势。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{ch2_loss.png}
+\caption{不同损失函数随预测误差变化的对比曲线。}
+\label{fig:loss_compare}
+\end{figure}
+
+\subsubsection{反向传播与梯度下降}
+
+反向传播算法（Backpropagation）\textsuperscript{[6,18]}是训练神经网络的核心算法。其基本思想是：利用链式法则（Chain Rule），从输出层开始逐层向前计算损失函数$L$对每个参数的偏导数（梯度），然后利用梯度信息更新参数以最小化损失。
+对于第$l$层的权重$\mathbf{W}^{(l)}$，其梯度计算过程如下。首先定义第$l$层的误差项$\boldsymbol{\delta}^{(l)}$：
+\begin{equation}
+\boldsymbol{\delta}^{(L)} = \frac{\partial L}{\partial \mathbf{z}^{(L)}}
+\end{equation}
+\begin{equation}
+\boldsymbol{\delta}^{(l)} = (\mathbf{W}^{(l+1)})^T \times \boldsymbol{\delta}^{(l+1)} \odot f'(\mathbf{z}^{(l)})
+\end{equation}
+
+其中$\odot$表示逐元素乘法，$f'(\cdot)$为激活函数的导数。得到各层的误差项后，权重梯度为：
+\begin{equation}
+\frac{\partial L}{\partial \mathbf{W}^{(l)}} = \boldsymbol{\delta}^{(l)} \times (\mathbf{a}^{(l-1)})^T
+\end{equation}
+
+在得到梯度后，使用梯度下降法更新参数。最基本的随机梯度下降（Stochastic Gradient Descent, SGD）更新规则为：
+\begin{equation}
+\mathbf{W}^{(l)} \leftarrow \mathbf{W}^{(l)} - \eta \times \frac{\partial L}{\partial \mathbf{W}^{(l)}}
+\end{equation}
+
+其中$\eta$为学习率（Learning Rate），控制参数更新的步长。
+
+本文采用的AdamW优化器\textsuperscript{[20]}是Adam（Adaptive Moment Estimation）的改进版本，结合了动量法和自适应学习率的优点。Adam维护梯度的一阶矩估计（均值）$m_t$和二阶矩估计（未中心化方差）$v_t$：
+\begin{equation}
+m_t = \beta_1 \times m_{t-1} + (1 - \beta_1) \times g_t
+\end{equation}
+\begin{equation}
+v_t = \beta_2 \times v_{t-1} + (1 - \beta_2) \times g_t^2
+\end{equation}
+
+其中$g_t$为当前梯度，$\beta_1$和$\beta_2$为衰减系数（通常取0.9和0.999）。经过偏差校正后，参数更新规则为：
+\begin{equation}
+\mathbf{W} \leftarrow \mathbf{W} - \eta \times \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \varepsilon} - \lambda \times \mathbf{W}
+\end{equation}
+
+其中$\hat{m}_t$和$\hat{v}_t$为偏差校正后的矩估计，$\varepsilon$为数值稳定性常数，$\lambda$为权重衰减（Weight Decay）系数。AdamW的特点在于将权重衰减项从梯度计算中解耦，使正则化效果更加稳定。
+
+\subsubsection{激活函数}
+
+激活函数为神经网络引入非线性变换能力。没有激活函数的多层网络在数学上等价于单层线性变换，无法拟合复杂的非线性关系\textsuperscript{[18]}。
+（1）ReLU（Rectified Linear Unit）
+\begin{equation}
+f(x) = \max(0, x)
+\end{equation}
+
+ReLU是目前最广泛使用的激活函数，其优势在于计算简单、梯度不会饱和（正区间梯度恒为1）、能有效缓解梯度消失问题。然而，ReLU存在"神经元死亡"（Dead Neuron）问题：当输入为负时，梯度恒为零，导致对应的神经元永久停止更新。
+（2）LeakyReLU
+\begin{equation}
+f(x) = \begin{cases}
+x, & x > 0 \\
+\alpha \times x, & x \leq 0
+\end{cases}
+\end{equation}
+
+其中$\alpha$为一个较小的正数（本文取$\alpha = 0.1$）。LeakyReLU通过在负区间保留一个微小的梯度（$\alpha$）来解决神经元死亡问题，使得负输入区域的神经元仍然能够参与梯度更新。本文的DCRNet模型采用LeakyReLU作为激活函数。
+
+\subsubsection{残差连接}
+
+随着网络深度的增加，深层网络面临梯度退化（Degradation）问题：训练误差不降反升，且这一现象并非由过拟合引起。He等\textsuperscript{[14]}于2016年提出的深度残差学习框架通过引入跳跃连接（Skip Connection）有效解决了这一问题。
+残差块（Residual Block）的核心思想是：不直接学习目标映射$H(\mathbf{x})$，而是学习残差映射$F(\mathbf{x}) = H(\mathbf{x}) - \mathbf{x}$。残差块的输出为：
+\begin{equation}
+\mathbf{y} = F(\mathbf{x}, \{W_i\}) + \mathbf{x}
+\end{equation}
+
+其中$F(\mathbf{x}, \{W_i\})$为残差函数，$\mathbf{x}$为跳跃连接传递的输入。当输入和输出维度不一致时，使用线性投影$\mathbf{W}_s$进行维度匹配：
+\begin{equation}
+\mathbf{y} = F(\mathbf{x}, \{W_i\}) + \mathbf{W}_s \times \mathbf{x}
+\end{equation}
+
+残差连接的优势在于：第一，梯度可以通过跳跃连接直接从深层传递到浅层，有效缓解梯度消失问题；第二，在最优解接近恒等映射时，网络只需将残差$F(\mathbf{x})$学习为零，这比从头学习完整的映射$H(\mathbf{x})$更为容易；第三，残差结构使得增加网络深度不会导致训练性能的退化。
+本文的DCRNet模型中，每个残差块包含全连接层、批归一化层、LeakyReLU激活函数和Dropout层，并通过跳跃连接将输入直接加到块的输出上。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{ch2_residual.png}
+\caption{残差学习模块示意图。输入$x$经两层映射得到$F(x)$，再与恒等映射$x$相加形成$F(x)+x$。}
+\label{fig:residual_block}
+\end{figure}
+
+\subsubsection{正则化技术}
+
+正则化（Regularization）是防止神经网络过拟合（Overfitting）的关键技术。过拟合表现为模型在训练集上表现良好但在未见过的测试数据上泛化能力差。本文采用以下四种正则化手段。
+（1）Dropout
+Dropout\textsuperscript{[18]}在训练阶段随机以概率$p$将隐藏层中的部分神经元置零（即暂时"丢弃"），测试阶段则使用全部神经元并将输出按$(1-p)$缩放。这迫使网络中的每个神经元不能过度依赖特定的输入特征组合，从而增强了网络的泛化能力。Dropout可以被理解为一种隐式的模型集成：每次训练迭代实际上是在训练一个不同的"子网络"，最终的预测结果等效于这些子网络的平均。本文DCRNet的Dropout率设置为0.1。
+（2）批归一化（Batch Normalization）
+批归一化对每个小批量（Mini-batch）数据的各特征维度进行标准化处理，使其均值接近0、方差接近1，然后通过可学习的缩放参数$\gamma$和偏移参数$\beta$恢复网络的表达能力：
+\begin{equation}
+\hat{x}_i = \frac{x_i - \mu_B}{\sqrt{\sigma_B^2 + \varepsilon}}
+\end{equation}
+\begin{equation}
+y_i = \gamma \times \hat{x}_i + \beta
+\end{equation}
+
+其中$\mu_B$和$\sigma_B^2$分别为当前批次的均值和方差。批归一化的作用包括：加速训练收敛（允许使用更大的学习率）、减轻对参数初始化的敏感性、以及提供一定的正则化效果。本文在每个残差块的全连接层之后均使用批归一化层。
+（3）早停法（Early Stopping）
+早停法通过监控验证集上的损失值来确定训练终止时机。具体而言，在训练过程中持续记录验证集损失的最小值，若连续patience个epoch内验证集损失没有改善（即未超过当前最优值减去最小改善阈值min\_delta），则停止训练并恢复验证集损失最低时的模型权重。早停法有效防止了模型在训练后期因过度拟合训练数据而导致泛化性能下降。本文设置patience为50个epoch。
+（4）权重衰减（Weight Decay）
+权重衰减通过在损失函数中添加权重参数的L2范数惩罚项来限制模型复杂度：
+\begin{equation}
+L_{\text{total}} = L_{\text{data}} + \lambda \times \|\mathbf{W}\|^2
+\end{equation}
+
+其中$\lambda$为权重衰减系数。较大的权重会受到更强的惩罚，促使模型学习更平滑的函数映射。如前文所述，本文采用的AdamW优化器将权重衰减从梯度计算中解耦，提供了更规范的正则化效果。
+
+\subsubsection{学习率调度}
+
+学习率是影响神经网络训练效果的关键超参数。过大的学习率可能导致训练振荡甚至发散，过小的学习率则导致收敛缓慢。学习率调度（Learning Rate Scheduling）策略在训练过程中动态调整学习率，以兼顾训练初期的快速收敛和后期的精细优化。
+
+本文采用ReduceLROnPlateau策略：当验证集损失在连续patience\_lr个epoch内没有改善时，将学习率乘以衰减因子factor。具体而言：
+\begin{equation}
+\text{若验证集损失连续patience\_lr个epoch无改善: } \eta \leftarrow \eta \times \text{factor}
+\end{equation}
+本文设置patience\_lr = 20，factor = 0.5，即每当验证集损失停滞20个epoch，学习率减半。这一策略使得训练初期以较大学习率快速接近最优区域，后期以较小学习率在最优区域附近进行精细搜索。
+
+\subsection{模型评估指标}
+
+为定量评估模型的预测性能，本文采用以下四个评估指标。设测试集共有$N$个样本，$y_i$为第$i$个样本的真实值，$\hat{y}_i$为对应的预测值，$\bar{y}$为真实值的均值。
+
+\subsubsection{均方根误差（RMSE）}
+
+均方根误差（Root Mean Squared Error, RMSE）定义为预测误差的均方根：
+\begin{equation}
+\text{RMSE} = \sqrt{\frac{1}{N} \sum_{i=1}^{N}(y_i - \hat{y}_i)^2}
+\end{equation}
+
+RMSE的量纲与目标变量一致（本文中为角秒），便于直接与天文观测中的测量精度进行比较。RMSE对大误差较为敏感，能够反映模型在极端情况下的预测偏差。
+
+\subsubsection{平均绝对误差（MAE）}
+
+平均绝对误差（Mean Absolute Error, MAE）定义为预测误差的绝对值均值：
+\begin{equation}
+\text{MAE} = \frac{1}{N} \sum_{i=1}^{N}|y_i - \hat{y}_i|
+\end{equation}
+
+MAE对所有误差赋予相同的权重，相比RMSE更能反映模型的平均预测水平，且对异常值不敏感。RMSE和MAE的差异程度可以间接反映预测误差分布的离散程度。
+
+\subsubsection{决定系数（$R^2$）}
+
+决定系数（Coefficient of Determination, $R^2$）衡量模型预测值对目标变量方差的解释比例：
+\begin{equation}
+R^2 = 1 - \frac{SS_{\text{res}}}{SS_{\text{tot}}}
+\end{equation}
+
+其中$SS_{\text{res}} = \sum_{i=1}^{N}(y_i - \hat{y}_i)^2$为残差平方和，$SS_{\text{tot}} = \sum_{i=1}^{N}(y_i - \bar{y})^2$为总平方和。$R^2$的取值范围为$(-\infty, 1]$，其中$R^2 = 1$表示完美预测，$R^2 = 0$表示模型的预测能力等同于使用均值作为预测，$R^2 < 0$表示模型表现劣于均值预测。在本文的DCR预测场景中，由于去中心化处理后目标变量中包含大量不可预测的随机观测噪声，$R^2$值通常不会很高，但通过比较不同模型的$R^2$值仍可有效区分其相对优劣。
+
+\subsubsection{Pearson相关系数}
+
+Pearson相关系数衡量预测值与真实值之间的线性相关程度：
+\begin{equation}
+r = \frac{\sum_{i=1}^{N}[(y_i - \bar{y})(\hat{y}_i - \bar{\hat{y}})]}{\sqrt{\sum_{i=1}^{N}(y_i - \bar{y})^2 \times \sum_{i=1}^{N}(\hat{y}_i - \bar{\hat{y}})^2}}
+\end{equation}
+
+其中$\bar{\hat{y}}$为预测值的均值。$r$的取值范围为$[-1, 1]$，$|r|$越接近1表示线性相关性越强。需要注意的是，Pearson $r$与$R^2$并不等价：$R^2 = r^2$仅在模型为无偏的简单线性回归时成立。在一般情况下，$R^2$衡量的是解释方差的比例，而$r$衡量的是线性相关的方向和强度。
+
+\subsection{SHAP可解释性方法}
+
+数据驱动模型在科学研究中应用的一个关键挑战是可解释性问题。神经网络通常被视为"黑箱"模型，其预测结果难以直接与物理机制建立对应关系。为使模型的结论具有科学可信度，本文采用SHAP（SHapley Additive exPlanations）方法\textsuperscript{[9]}对DCRNet的预测进行归因分析。
+SHAP方法基于合作博弈论中的Shapley值理论。在$n$人合作博弈中，Shapley值为每个参与者分配一个公平的边际贡献值。将这一概念映射到机器学习中：将每个输入特征视为一个"参与者"，模型的预测值视为"收益"，则第$i$个特征的SHAP值$\phi_i$定义为该特征在所有可能的特征组合中的平均边际贡献：
+\begin{equation}
+\phi_i = \sum_{S \subseteq N \setminus \{i\}} \frac{|S|!(|N|-|S|-1)!}{|N|!} \times [f(S \cup \{i\}) - f(S)]
+\end{equation}
+
+其中$N$为全部特征集合，$S$为不包含特征$i$的任意特征子集，$f(S)$为仅使用特征子集$S$时的模型预测值。
+
+SHAP方法满足三个重要的理论性质\textsuperscript{[9]}：（1）局部精确性（Local Accuracy），即所有特征的SHAP值之和加上基线值等于模型的预测值；（2）缺失性（Missingness），即对预测无贡献的特征其SHAP值为零；（3）一致性（Consistency），即当某特征的边际贡献在所有特征组合中均增大时，其SHAP值不会减小。
+
+由于精确计算公式（2-36）涉及所有特征子集的遍历，计算复杂度为$O(2^n)$，在特征数$n$较大时不可行。本文采用Kernel SHAP近似方法\textsuperscript{[9]}，通过对特征子集进行加权采样来高效估计SHAP值。
+
+在本文的应用场景中，SHAP分析的核心目的是验证DCRNet是否学习到了与DCR物理机制一致的特征重要性排序。根据公式（2-6）和（2-9），颜色指数和天顶距正切值应是DCR的主要驱动因素。若SHAP分析得到的特征重要性排名与这一物理先验一致，则可增强对模型预测结果的物理可信度。
+
+\subsection{本章小结}
+
+本章系统阐述了本文研究所需的理论基础。在大气物理方面，从大气折射的基本原理出发，推导了DCR效应的数学表达式DCR = $\Delta n(\lambda) \times \tan(z)$，并介绍了Lin等\textsuperscript{[4]}提出的简化公式DCR = $a_1 + a_2 \times \text{color} \times \tan(ZD)$，该公式是基准模型的理论基础。在深度学习方面，阐述了全连接神经网络的前向传播、反向传播、残差连接和多种正则化技术，为第3章DCRNet模型的设计提供了理论支撑。在评估方法方面，定义了RMSE、MAE、$R^2$和Pearson $r$四个定量指标，并介绍了SHAP归因分析方法的原理和应用场景，为第4章的实验评估和物理一致性验证奠定了方法论基础。

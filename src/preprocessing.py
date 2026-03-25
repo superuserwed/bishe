@@ -15,6 +15,16 @@ def preprocess_features(df: pd.DataFrame) -> pd.DataFrame:
     df_out = df.copy()
     # tan(z): 大气折射的主导非线性因子 (Stone, 1996 [1])
     df_out["tan_z"] = np.tan(np.deg2rad(df_out["zenith_distance"]))
+    # 交互特征: DCR ∝ Δn(λ) × tan(z) (Stone, 1996 [1])
+    # 显式编码物理公式中的乘法关系，避免 FCNN 需多层近似
+    if "bp_g" in df_out.columns:
+        df_out["bp_g_tan_z"] = df_out["bp_g"] * df_out["tan_z"]
+    if "g_rp" in df_out.columns:
+        df_out["g_rp_tan_z"] = df_out["g_rp"] * df_out["tan_z"]
+    # 学长公式 (薛正炀, 公式5-2): DCR = a1 + a2 × (BP-RP) × tan(z)
+    # 在原始空间预计算交互项，避免标准化后相乘导致物理含义失真
+    if "color_index" in df_out.columns:
+        df_out["color_tan_z"] = df_out["color_index"] * df_out["tan_z"]
     # P/T: Gladstone-Dale 关系 (Stone, 1996 [1])，仅在气象数据存在时构造
     if "pressure" in df_out.columns and "temperature" in df_out.columns:
         df_out["P_over_T"] = (

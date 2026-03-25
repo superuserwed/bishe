@@ -1,0 +1,254 @@
+1 INTRODUCTION
+Aten-type Asteroid (99942) Apophis was discovered in June 2004 and subsequently recognized as potentially hazardous, with a peak impact probability of 2.7 per cent in April 2029, as reported by Sentry.1 Thanks to the considerable focus and follow-up observations by the astronomical community, the impact possibility for 2029 or 2068 was later ruled out (J. D. Giorgini et al. 2008; D. Farnocchia et al. 2013; F. Yoshida et al. 2021). Apophis will pass close to Earth in April 2029 at a distance of only 36 000 km. This close approach will turn a well determined pre-2029 orbit to a poorly estimated post-2029 orbit, as even small perturbations prior to 2029 play a significant role (P. Pravec et al. 2014). Therefore, obtaining high-precision astrometric positions of Apophis is crucial for improving the accuracy of its orbital parameters and for the upcoming observational window.
+
+To achieve high-precision positional measurements of Apophis, the geometric distortion (GD) of the field of view was derived and applied in our previous work (N. Wang et al. 2015), which significantly improved both accuracy and precision. At present, the release of Gaia DR3 catalogue (Gaia Collaboration 2023) facilitates the accounting for GD effect, as it typically provides sufficient reference stars to solve a high-order plate model that can absorb GD effect (B. F. Guo et al. 2022). Furthermore, the unprecedented accuracy of Gaia DR3 highlights some previously negligible issues in ground-based astrometry, notably the effect of differential colour refraction (DCR; F. R. Lin, Q. Y. Peng & Z. J. Zheng 2020).
+
+Because the programme object and reference stars are not of identical colour, their positions may shift differentially towards the zenith as seen from beneath Earth’s atmosphere. This phenomenon, known as DCR, can impair the accuracy of ground-based astrometry. To mitigate this effect, some researchers employed narrow band filters (R. C. Stone 2002; X. Q. Fang et al. 2025) or filters with longer wavelength passbands, such as Cousins-I (M. Kilic et al. 2012; Y. J. Shang et al. 2022). In addition, observing a target close to the meridian can help minimize this effect (J. L. Ortiz et al. 2017). However, our observations of Apophis in 2013 did not follow these observing schemes, necessitating a correction for the DCR effect. D. G. Monet et al. (1992) proposed an effective method for correcting DCR, which is widely used and has successfully computed DCR (W. C. Jao et al. 2005; S. Velasco et al. 2016; C. X. Zhai et al. 2024). Our method (Q. Y. Peng, X. Lu & X. Q. Fang 2025 in Chinese and X. Lu et al. 2025b) is similar to that of D. G. Monet et al. (1992), and one difference is the use of the Gaia DR3 catalogue as a DCR-free reference frame (see Section 3.2 for further details).
+
+In this work, we aim to address the DCR effect in our 2013 observations of Apophis, which was not considered in our previous work (N. Wang et al. 2015). Furthermore, utilizing the Gaia DR3 catalogue is expected to further enhance the accuracy and precision of positional measurements. Finally, we discuss the trailing problem evident in Apophis images from our observations.
+
+This paper is structured as follows: Section 2 details the observations; Section 3 presents the position error analysis and DCR correction methods; Section 4 provides the astrometric results and discussions; and Section 5 draws a conclusion.
+
+2 OBSERVATIONS
+Our observations of Apophis in 2013 are the same as those reported by N. Wang et al. (2015), acquired during the Gaia Follow-Up Network for Solar System Objects (Gaia-FUN-SSO) campaign (W. Thuillot et al. 2015). All observations were obtained using the 2.4-m telescope at Lijiang Station, Yunnan Observatory (IAU code O44). Geolocation errors at this site were corrected following W. Thuillot et al. (2015). During the observational period, the apparent visual magnitude of Apophis ranged from 16.0 to 17.5 mag. A large number of reference stars (typically over 600) can be found in the same field as Apophis, which is beneficial for calibrating the field. Table 1 provides an overview of all observations. Different from N. Wang et al. (2015), we excluded observations from February 18 due to poor seeing conditions (approximately 4 arcsec). For simplicity, observations from February 4 to 7 are designated as Set1, and those from February 25 to March 2 are designated as Set2.
+
+Table 1.Open in new tabObservations of Apophis in 2013. The I, B, and N denote the Cousins-I, Johnson-B, and no filters, respectively. ‘ZD’ represents the zenith distance.
+Date	Frames	Seeing	Exposure	ZD	Hour angle
+(No.)	(arcsec)	(s)	(deg)	(deg)
+Set1
+02-04	29 I	1.5	20	33.1–33.9	(1.2, 7.6)  
+02-04	37 B	1.9	20–25	33.9–36.2	(7.8, 15.2)
+02-05	58 B	1.8	30	32.3–38.4	(–13.5, 21.4)
+02-06	64 B	2.1	30	31.6–50.4	(–5.6, 40.5)
+02-07	30 B	1.9	30–40	31.2–35.9	(–19.0, –4.7)
+Set2
+02-25	14 N	1.5	120	20.7–22.6	(–10.0, –2.6)
+02-26	13 N	1.3	120	24.7–28.9	(–21.9, –15.1)
+02-27	21 N	1.4	10–120	23.7–28.8	(–22.2, –13.9)
+03-01	14 N	1.8	120	22.8–27.4	(–20.9, –13.6)
+03-02	13 N	1.4	120	21.8–25.7	(–18.9, –12.2)
+Total	293	 	 	 	 
+According to our previous work (N. Wang et al. 2015), a two-dimensional Gaussian fit or a modified moment method is good enough to obtain the pixel position of Apophis. For Set1, we initially employed a symmetric two-dimensional Gaussian function (F. R. Lin et al. 2021) to measure the object’s pixel position. In contrast, for Set2, a modified moment method (R. C. Stone 1989; Q. F. Zhang et al. 2021) was utilized because the images are somewhat elongated to eye (see Fig. 1). We will discuss the trailing problem of Apophis images in Section 4.3.
+
+Example images of Apophis from Set1 and Set2. Images from Set2 exhibit more pronounced trailing than those from Set1.
+Figure 1.Example images of Apophis from Set1 and Set2. Images from Set2 exhibit more pronounced trailing than those from Set1.
+Open in new tabDownload slide
+3 METHODS AND ANALYSIS
+3.1 Position error analysis
+We begin by presenting the individual error contributions of ground-based astrometry. Building on the work of N. Zacharias, C. Finch & J. Frouard (2017), the astrometric solution error, 
+⁠, can be formulated as
+
+ 
+ 
+(1)
+where 
+ represents the errors of the reference star catalogue, 
+ denotes the centering error in the x and y coordinates, 
+ represents the static errors in transforming pixel coordinate to celestial coordinate, such as the DCR and GD, and 
+ denotes the error introduced by atmospheric turbulence, that is, 
+ scales inversely with exposure time.
+
+In this paper, 
+ can be ignored due to the high precision of the Gaia DR3 catalogue. For 
+⁠, our previous work (N. Wang et al. 2015) found no significant difference between a two-dimensional Gaussian fit and a modified moment method; however, we observed that the Gaussian fit is significantly more affected by the trailed Apophis images than the modified moment method. This discrepancy may be attributed to the fact that the difference in centering error between these two methods were obscured by the position errors of the UCAC4 catalogue, which was referenced by N. Wang et al. (2015). Regarding 
+⁠, N. Wang et al. (2015) only considered the GD effect, whereas we now also account for the DCR effect.
+
+3.2 Differential colour refraction corrections
+According to F. R. Lin et al. (2020), the DCR effect is significant when using no or Johnson-B filter. Unfortunately, this is the case for most of our observations of Apophis. To correct this effect, we follow the successful practices of D. G. Monet et al. (1992).
+
+3.2.1 Correction for the B filter
+For reference stars, after a fourth-order polynomial (i.e. a 30-parameter model) is used to solve a plate model, the positional residuals are solely due to the DCR effect, as given below:
+
+ 
+ 
+ 
+(2)
+with
+
+ 
+ 
+ 
+(3)
+where 
+ and 
+ represent the residuals in right ascension (RA) and declination (Dec.), respectively; 
+ denotes the latitude of the observing site, t is the hour angle (h) of a given star, and z is its zenith distance (ZD). As pointed out by D. G. Monet et al. (1992), 
+ is approximately a function only of the colour index (here, we use Gaia  
+⁠). For each star, this value should be fitted along 
+ rather than 
+⁠, as 
+ exhibits a greater range of variation with changes in hour angle than 
+ does.
+
+This method requires that the range of 
+ be as broad as possible, for example, by observing the target from 2 h east of the meridian to 2 h west. In addition, common stars should be adopted each night, as they collectively determine the zero point of 
+⁠. Fig. 2 presents DCR curves for the B filter, derived from observations on February 5 and 6, both of which had a broad range of hour angle (see Table 1). As shown, a second-order polynomial is adequate for our observations. It should be noted that there are some essential differences between our method and that of D. G. Monet et al. (1992):
+
+We utilize precise 
+ colour indices of reference stars from the Gaia DR3 catalogue, whereas D. G. Monet et al. (1992) performed absolute photometry to obtain the 
+ colours.
+
+The Gaia DR3 catalogue can provide us with a reference frame free from DCR; in contrast, they needed to select a common exposure closest to meridian passage.
+
+We adopted an iteration process to obtain a more precise DCR curve. Given the original pixel coordinates of a star as 
+⁠, we first used a previously fitted DCR curve to correct its pixel coordinates to 
+⁠. We then used these new coordinates to solve a plate model that is less affected by the DCR effect. Finally, the original pixel coordinates 
+ are input into this plate model, allowing the positional residuals to represent pure DCR effects.
+
+DCR curves for the Johnson-B filter at different polynomial orders. In this paper, we use a second-order polynomial to prevent over-fitting.
+Figure 2.DCR curves for the Johnson-B filter at different polynomial orders. In this paper, we use a second-order polynomial to prevent over-fitting.
+Open in new tabDownload slide
+3.2.2 Correction for the no-filter
+Due to the short duration of our no-filter observations (about half an hour in the east, as detailed in Table 1), we are unable to reliably compute the DCR curve using the method described in Section 3.2.1. Therefore, we propose a 32-parameter model to correct the DCR effect, as given by
+
+ 
+ 
+ 
+(4)
+where 
+ and 
+ are the projected standard coordinates of 
+ and 
+⁠, respectively; 
+ represents the DCR coefficients estimated in the RA direction, and 
+ is its estimated value, which is directly used in the Dec. direction; c denotes the colour index, i.e. Gaia  
+⁠.
+
+As there are numerous reference stars in the Apophis field, we find that the coefficients of equation (4) can be effectively determined by the least-squares method. The final DCR coefficients for the no filter were determined as 
+ and 
+ arcsec, derived from all the observations.
+
+4 RESULTS AND DISCUSSIONS
+4.1 The colour of Apophis
+To correct the DCR effect of Apophis, we must first determine its colour index. We referenced several published studies and converted their measurements to the Gaia  
+ system (M. Riello et al. 2021). The results are presented in Table 2, and the colour index of Apophis is determined to be 1.00 mag by averaging.
+
+Table 2.Open in new tabEstimating the Gaia  
+ colour of Apophis.
+Work	Original colour	
+Uncertainty
+(mag)	(mag)	
+C. H. Lin et al. (2018)	
+1.102	0.071
+ 	
+0.915	0.047
+F. Yoshida et al. (2021)	
+0.995	0.046
+Total	–	1.00	0.03
+4.2 Astrometric results
+We corrected the DCR effect of Apophis using the coefficients determined in Section 3.2. By default, the (O–C) residuals in this paper are calculated using the JPL220/DE441 ephemerides. Table 3 lists the mean (O–C)s before and after DCR correction, along with the mean colour index (CI) of reference stars for each night. As can be seen, the effectiveness of DCR correction is related to the colour difference between object and reference stars. When the object’s colour is similar to the mean colour of reference stars, the DCR effect would be cancelled, as observed from February 4 to 6. In contrast, on other days (e.g. February 25 and 26), we can see that the DCR effect is more pronounced, resulting in a systematic shift ranging from approximately 5 to over 15 mas in either right ascension or declination. Additionally, the astrometric precision of Set2 is superior to that of Set1. This improvement may be attributed to the longer exposure time, which can reduce atmospheric turbulence errors (refer to equation 1).
+
+Table 3.Open in new tabStatistics of (O–C) residuals for Apophis before and after DCR correction. The mean CI represents the average colour index of reference stars in the field. The DCR effect of the Cousins-I filter is not corrected, as it is considered negligible for this filter. ‘SD’ represents the standard deviation.
+Date	Mean CI	DCR correction	
+ in RA	SD	
+ in Dec.	SD
+(mag)		(arcsec)		(arcsec)	
+B filter
+2013-02-04	1.09	before	–0.033	0.012	0.016	0.014
+ 	 	after	–0.034	0.012	0.015	0.014
+2013-02-05	1.11	before	–0.035	0.029	0.032	0.031
+ 	 	after	–0.036	0.029	0.028	0.031
+2013-02-06	1.11	before	–0.032	0.027	0.029	0.027
+ 	 	after	–0.034	0.027	0.025	0.027
+2013-02-07	1.33	before	–0.029	0.020	0.025	0.032
+ 	 	after	–0.025	0.020	0.014	0.033
+no filter
+2013-02-25	1.34	before	–0.020	0.015	0.027	0.018
+ 	 	after	–0.015	0.015	0.015	0.017
+2013-02-26	1.34	before	–0.052	0.009	0.051	0.014
+ 	 	after	–0.038	0.008	0.034	0.014
+2013-02-27	1.32	before	–0.026	0.014	0.037	0.014
+ 	 	after	–0.018	0.014	0.028	0.014
+2013-03-01	1.30	before	–0.024	0.009	0.036	0.024
+ 	 	after	–0.016	0.009	0.026	0.024
+2013-03-02	1.41	before	–0.037	0.007	0.031	0.016
+ 	 	after	–0.026	0.008	0.016	0.016
+I filter
+2013-02-04	 	–	–0.033	0.014	0.032	0.017
+Total	 	before	–0.032	0.021	0.029	0.025
+ 	 	after	–0.030	0.022	0.024	0.025
+We also compared our results with those from N. Wang et al. (2015), as shown in Table 4. The standard deviations in RA and Dec. improved from 0.040 to 0.022 arcsec and from 0.043 to 0.025 arcsec, respectively. Notably, there is a somewhat large difference between our mean (O–C) values and those of N. Wang et al. (2015), particularly in the RA direction. We attribute this discrepancy to two possible factors: (1) position errors in the UCAC4 catalogue referenced by N. Wang et al. (2015) and (2) N. Wang et al. (2015)’s use of the topocentric apparent position, in contrast to our use of the topocentric astrometric position, both retrieved from Jet Propulsion Laboratory (JPL) ephemerides. Fig. 3 illustrates the (O–C) values for each night, demonstrating our results’ better consistency over multiple nights.
+
+Comparison of the (O–C) residuals of Apophis in 2013, calculated using the JPL220/DE441 ephemerides. The mean (O–C)s presented in this paper, after applying only DCR corrections, exhibit greater consistency over several nights.
+Figure 3.Comparison of the (O–C) residuals of Apophis in 2013, calculated using the JPL220/DE441 ephemerides. The mean (O–C)s presented in this paper, after applying only DCR corrections, exhibit greater consistency over several nights.
+Open in new tabDownload slide
+Table 4.Open in new tabComparison with our previous work (see N. Wang et al. 2015). ‘Eph.’ denotes the ephemeris used, with #1 representing JPL193/DE431 and #2 representing JPL220/DE441. ‘SD’ represents the standard deviation. The first row presents results from the original paper. Subsequent rows are calculated using the new ephemeris, as the previously used ephemeris is no longer available.
+Work	Eph.	No.	
+ in RA	
+ in Dec.
+(arcsec)/SD	(arcsec)/SD
+Wang 2015	#1	298	0.016
+0.041	0.034
+0.045
+ 	#2	293	0.030
+0.040	0.014
+0.043
+This paper	#2	293	–0.030
+0.022	0.024
+0.025
+4.3 The effect of trailing
+In Set1 (from February 4 to 7), the apparent angular rate of Apophis ranged from 2.7 to 2.4 arcsec min−1. The atmospheric seeing, indicated by the full width at half-maximum (FWHM) of reference stars, was estimated to be approximately 2.0 arcsec, resulting in a trailing on Apophis images of about 0.6 
+ FWHM for a 30-s exposure. Differently, in Set2 (from February 25 to March 2), the trailing is estimated to be 1.3 
+ FWHM, accounting for an angular rate of 1.0 arcsec min−1, a 120-s exposure and 1.6 arcsec of atmospheric seeing. This indicates that the trailing problem in Set2 is more pronounced than in Set1 (see also Fig. 1).
+
+According to the analysis by P. Vereš et al. (2012) on asteroids images, a trailing of about 0.4 
+ FWHM (i.e. 1 
+ PSF in their paper) appears untrailed, while trailing greater than 2.0 
+ FWHM is clearly trailed to eye. Furthermore, trails longer than about 1.3 
+ FWHM can significantly impair the astrometric accuracy of the simple two-dimensional Gaussian method. As mentioned in Section 2, we initially used a symmetric two-dimensional Gaussian centering method for Set1 and a modified moment method for Set2, both based on our visual judgment. However, when plotting the (O–C) residuals in RA against those in Dec., we found that the result of Gaussian fitting were significantly affected by the trailing of Apophis images, whereas the modified moment method mitigated this effect (see Fig. 4).
+
+The left and middle panels display the overall (O–C) residuals of Apophis on Set1 and Set2, using two different centering methods. The Gaussian method’s results were significantly influenced by trailed images due to the object’s motion. In Set1, the position angle of Apophis’s direction of motion is approximately 317${}^{\circ }$, while in Set2, it is about 356${}^{\circ }$. The rightmost panel presents the new reduction results, all obtained using the modified moment method, in comparison to those from N. Wang et al. (2015). All (O–C) residuals were calculated using the JPL220/DE441 ephemerides.
+Figure 4.The left and middle panels display the overall (O–C) residuals of Apophis on Set1 and Set2, using two different centering methods. The Gaussian method’s results were significantly influenced by trailed images due to the object’s motion. In Set1, the position angle of Apophis’s direction of motion is approximately 317
+⁠, while in Set2, it is about 356
+⁠. The rightmost panel presents the new reduction results, all obtained using the modified moment method, in comparison to those from N. Wang et al. (2015). All (O–C) residuals were calculated using the JPL220/DE441 ephemerides.
+Open in new tabDownload slide
+We further present the astrometric results of Gaussian fitting and the modified moment method in Table 5. For Set1, the mean (O–C)s indicate a difference of approximately 15 mas in the RA direction and about 7 mas in the Dec. direction. The precision exhibits only subtle differences. For Set2, the precision of the Gaussian ‘GS’ method seems to be superior in RA but relatively poor in Dec.; in contrast, the precision of the modified moment ‘MM’ method is consistent in both directions. Overall, the modified moment method performs better across all our observations.
+
+Table 5.Open in new tabStatistics of (O–C) residuals for Apophis using two different centering method. The term ‘GS’ refers to the Gaussian fitting, while ‘MM’ denotes the modified moment method. ‘SD’ represents the standard deviation.
+Data	Frames	Method	
+_RA	
+_Dec.
+(No.)		(arcsec)/SD	(arcsec)/SD
+Set1	218	GS	–0.033
+0.023	0.023
+0.027
+ 	 	MM	–0.048
+0.022	0.030
+0.027
+Set2	75	GS	–0.011
+0.009	0.027
+0.040
+ 	 	MM	–0.022
+0.014	0.024
+0.018
+Total	293	GS	–0.027
+0.023	0.024
+0.031
+ 	 	MM	–0.041
+0.023	0.028
+0.025
+After updating the positions for Set1 using the modified method, all (O–C) residuals were compared with those from N. Wang et al. (2015), as shown in the last panel of Fig. 4. This comparison demonstrates a significant improvement. Table 6 lists an extract of the observed topocentric astrometric positions of Apophis. The complete table will be accessible on our website.2
+
+Table 6.Open in new tabExtract of the observations. The first column presents the exposure middle time of each CCD frame in Julian Date (utc). ‘RA’ and ‘Dec.’ are the observed topocentric astrometric positions in right ascension and declination, respectively.
+JD	RA	Dec.
+(utc)	(h m s)	(⁠
+  
+⁠)
+2456328.148149	07 08 22.0921	–06 22 17.027
+2456328.149493	07 08 21.8421	–06 22 13.417
+2456328.152501	07 08 21.2875	–06 22 05.312
+......	......	......
+2456354.020878	06 45 18.0806	08 16 14.734
+2456354.022436	06 45 18.0918	08 16 16.956
+2456354.023994	06 45 18.1027	08 16 19.160
+Last but not least, because Apophis passed through dense star fields during those days, about 14 per cent of its images exhibited slight overlap with neighbouring stars. We found that the modified moment method is more susceptible to these conditions than Gaussian fitting (J. N. Hao, Q. Y. Peng & B. F. Guo 2024). Therefore, we applied an effective point-spread function (ePSF) image subtracting method3 (J. Anderson & I. R. King 2000; Y. J. Shang et al. 2022) and a subtraction method4 proposed by C. Alard (2000) for image pre-processing (X. Lu et al. 2025a).
+
+4.4 Discussions
+As shown in Fig. 4 (the rightmost panel), our re-reduced results demonstrate improved precision; however, a systematic drift from both the centre of the figure and the results of N. Wang et al. (2015) is evident, on the order of tens of milliarcseconds. We attribute this discrepancy to several possible factors: (1) The Gaia DR3 catalogue offers substantially higher accuracy, which removes regional systematic errors present in the UCAC4 catalogue referenced by N. Wang et al. (2015). (2) Orientation offsets of approximately 10 mas exist between the dynamical reference frame defined by DE (Development Ephemeris) planetary ephemerides and the celestial reference frame (Gaia-CRF3; J. Yao et al. 2025). (3) The somewhat inaccuracy of ephemeris for Apophis in JPL during its close approach to Earth in 2013. None the less, this discrepancy merits further study and highlights the importance of high-precision astrometry for Apophis.
+
+5 CONCLUSIONS
+In this paper, we present precise astrometric positions of Apophis in 2013, based on the Gaia DR3 catalogue and DCR correction. Compared to our previous work (N. Wang et al. 2015), the precision is improved from 0.040 to 0.023 arcsec in right ascension and from 0.043 to 0.025 arcsec in declination. Additionally, the (O–C) residuals are more consistent across different nights after DCR correction. Furthermore, the images of Apophis exhibited trailing due to its rapid motion, and we found that the modified moment method outperforms the symmetric Gaussian fitting method under these conditions. When compared to the JPL ephemeris, a shift of about −0.04 arcsec in right ascension and 0.03 arcsec in deceleration is observed. We hope that our results will contribute to refining the orbital parameters of Apophis.
+
+ACKNOWLEDGEMENTS
+We acknowledge the support of the Lijiang 2.4-m telescope staff. Funding for the telescope has been provided by CAS and the People’s Government of Yunnan Province. This work was supported by the National Key R&D Program of China (grant no. 2022YFE0116800), by the National Natural Science Foundation of China (grant Nos 12563011, 12503073, 12203019, 11873026, 11273014), by the Natural Science Foundation of Jiangxi Province (grant No. 20242BAB20033), by the China Manned Space Program (grant nos CMS-CSST-2025-A16, CMS-CSST-2025-A19, CMS-CSST-2025-A20, CMS-CSST-2021-B08) and by the Joint Research Fund in Astronomy (grant no. U1431227). This work has made use of data from the European Space Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC, https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement. We are grateful to Dr Wei Tian at Shanghai Astronomical Observatory and Jianan Hao for their insightful discussions. We also sincerely thank the anonymous referee for his/her constructive comments.
+

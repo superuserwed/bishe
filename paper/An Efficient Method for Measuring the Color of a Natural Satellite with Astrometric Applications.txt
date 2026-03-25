@@ -1,0 +1,231 @@
+Abstract
+The Gaia DR3 catalog released in 2022 contains precise broadband photometry for more than one billion stars in the G, BP, and RP passbands, which is very useful for calibrating the differential color refraction (DCR) effect in ground-based observations. It is a pity, however, that the catalog does not provide color indices (e.g., BP − RP) for Solar System Objects, such as natural satellites. In this study, we try to measure the Gaia standard color of a natural satellite by transforming the instrumental color index to a Gaia standard one using a local Johnson–Cousins photometric system (BVRI). This method requires only a few CCD frames and a few reference stars in each frame. To verify its effectiveness and applicability, we measured the colors of three natural satellites: Himalia (JVI), Phoebe (SIX), and Triton (NI). We found that the results are quite good, with a measurement uncertainty that can be less than 0.01 mag. Based on the measured color indices, we corrected the DCR effect in our observations, significantly improving astrometric accuracy and precision. For example, the standard deviations of the positional (O − C) residuals (observed minus computed) for Himalia improved from 0
+084 to 0
+021 in R.A., and for Phoebe, from 0
+031 to 0
+012.
+
+Export citation and abstract
+BibTeXRIS
+
+Previous article in issue
+Next article in issue
+Related links
+
+Original content from this work may be used under the terms of the Creative Commons Attribution 4.0 licence. Any further distribution of this work must maintain attribution to the author(s) and the title of the work, journal citation and DOI.
+
+1. Introduction
+In recent years, the release of high-precision catalogs has significantly improved ground-based relative astrometry in both precision and accuracy. Typically, sufficient reference stars are available to solve a high-order plate model that can absorb geometric distortion in the CCD field (B. F. Guo et al. 2022). These developments highlight the importance of previously negligible issues, with differential color refraction (DCR) now considered as a primary factor limiting the precision of ground-based astrometry.
+
+When the light from stars passes through the Earth’s atmosphere, it refracts toward the zenith, with blue light being refracted more than red light. This effect is known as DCR, which introduces large systematic errors in ground-based observations. To calibrate the DCR effect, it is essential to determine the color of an object, indicated by its magnitude difference from two different passbands, i.e., the color index (CI). Early studies conducted absolute photometry to obtain the colors of reference stars and the program object. For instance, D. G. Monet et al. (1992) and W.-C. Jao et al. (2005) used the V − I color to solve the DCR model. R. C. Stone (2002) recommended using colors that include the passband as one of its component magnitudes, e.g., color V − R for the passband V. These solutions require observations of standard star fields during photometric nights, such as those cataloged by A. U. Landolt (1992). In the current era of Gaia astrometry, recent studies have found it convenient to use the BP − RP color to model the DCR effect (F. R. Lin et al. 2020; C. Zhai et al. 2024).
+
+Although the Gaia DR3 catalog (Gaia Collaboration et al. 2023) contains precise color information (e.g., BP − RP) for more than one billion stars, it currently does not provide the colors for solar system objects (SSOs), such as asteroids and natural satellites. Nevertheless, using the high-precision data products from Gaia DR3, we have two ways to estimate the color of a SSO. One method is to perform absolute photometry using common photometric systems, such as Johnson–Cousins (P. B. Stetson 2000), and then transform the color into the Gaia photometric system (see Section 5.5.1 in the Gaia DR3 documentation5 or Table C.2 in M. Riello et al. 2021). Another approach is to utilize the color–temperature relations derived from the Gaia data (refer to Figure 3 in R. Andrae et al. 2018). Using this relation, C. Zhai et al. (2024) estimated the BP − RP color of Near-Earth Objects to be 0.85 by assuming an effective temperature of 5800 K for solar spectrum. In addition, B. F. Guo et al. (2023) proposed an astrometric approach to measuring the BP − RP color of an object, which requires observations over a wide range of zenith distances.
+
+In this study, we present a transformation from the instrumental color index in the local Johnson–Cousins photometric system (BVRI) to the Gaia standard color index (e.g., BP − RP). This method efficiently estimates the color of an object using only a few frames. We applied this technique to measure several natural satellites, including Jupiter’s satellite Himalia (JVI), Saturn’s satellite Phoebe (SIX), and Neptune’ satellite Triton (NI), under various observational conditions. Our results demonstrate that the proposed method is both convenient and accurate for measuring the color of a natural satellite.
+
+The remainder of this paper is organized as follows. Section 2 introduces the observations. In Section 3, we present methods for estimating the color of an object and correcting the DCR effect. Section 4 provides the results of color estimation, and correction of the DCR effect. In Section 5, conclusions are given.
+
+2. Observations
+Our observations were conducted using a 0.8 m telescope at Yaoan Station, Purple Mountain Observatory (MPC code: O49). The CCD field of view is , with an approximate scale factor of 0348 pixel−1. We alternately used different filters (e.g., following the sequence BRIBRIBRI, etc.) to ensure that neighboring frames with different filters shared nearly the same air mass. These CCD frames were obtained across a wide range of zenith distances to evaluate the method’s applicability. An overview of our observations is presented in Table 1. All frames were corrected for bias and flat fielding, and images of Triton were preprocessed using a symmetric subtraction halo removal algorithm (C. Veiga & R. Vieira Martins 1995; H. J. Xie et al. 2019; X. Q. Fang et al. 2025).
+
+Table 1. Overview of Our Observations
+
+Date (UT)	Object	APmag	Filters	Frame No.	ExpTime	FWHM
+ 	 	 	 	 	(s)	(″)
+2024-10-29	Triton	13.5	I/C	50/62	60/30	1.9
+2024-10-30	 	⋯	I/C	32/34	60/30	1.9
+2024-11-29	Himalia	⋯	B/I/C	11/11/30	200/120/80	2.6
+ 	Phoebe	⋯	I/C	16/16	200/300	⋯
+2024-11-30	Himalia	14.7	B/R/I/C	11/11/11/32	200/120/120/80	2.5
+ 	Phoebe	16.6	I/C	16/18	200/300	⋯
+2024-12-01	Himalia	⋯	B/I/C	12/12/29	200/120/80	2.6
+ 	Phoebe	⋯	I/C	17/18	200/300	⋯
+2024-12-02	Himalia	⋯	B/I/C	10/10/32	200/120/80	2.9
+ 	Phoebe	⋯	I/C	17/17	200/300	⋯
+2025-02-26	NGC 2324	⋯	B/R/I/C	19/19/17/17	120/100/80/60	2.4
+2025-03-09	 	⋯	B/V/I	32/32/32	120/120/80	2.1
+
+Note. “APmag” denotes the object’s approximate apparent visual magnitudes. The B, R, I, and C filters correspond to the Johnson B, Cousins R, Cousins I, and clear filters, respectively. Full width at half maximum (FWHM) indicates atmospheric seeing.
+
+Download table as: 
+ASCIITypeset image
+
+3. Methods
+We begin with a fundamental transformation equation that calibrates the instrumental magnitudes to the standard system. Subsequently, we derive a transformation directly from the instrumental color index to the standard one. Finally, we introduce the method used to correct the DCR effect.
+
+3.1. Fundamental Transformation Equation
+The commonly used transformation equation (G. Da Costa 1992; W.-C. Jao et al. 2005) for finding the standard magnitude of an object is
+
+where m is the instrumental magnitude, X is the air mass for the observation, M denotes the standard system magnitude (e.g., V), and CI indicates the standard color index (e.g., V − R). The four coefficients that need to be determined are: and —the first- and second-order extinction coefficients for filter f, Tf—the transformation coefficient, and ZPf—the nightly zero point.
+
+Equation (1) is typically employed within a specific photometric system, such as Johnson–Cousins, where the coefficient Tf measures how well a local instrumental system approximates the standard system. In this context, we aim to transform the instrumental magnitudes from the Johnson–Cousins system to the Gaia standard system, as there are overlapping regions in their pass bands (see Figure 1). For example, we can use the Johnson B filter to approximate the Gaia BP filter, while the Cousins R filter to approximate the Gaia RP filter, resulting in the following equations:
+
+where mb and mr denote the instrumental magnitudes for the Johnson B and Cousins R filters, respectively. Bp and Rp represent the Gaia BP and RP standard magnitudes, and CI is the Gaia BP − RP color index. In this paper, we employed aperture photometry with aperture corrections (G. Da Costa 1992) to obtain instrumental magnitudes.
+
+Zoom InZoom OutReset image size
+Figure 1. The responses of the Johnson–Cousins BVRI filters and the Gaia DR3 G, BP, and RP filters (source: https://svo2.cab.inta-csic.es/svo/theory/fps3/).
+
+Download figure:
+
+Standard imageHigh-resolution image
+3.2. A Hidden Transformation
+Usually, the coefficients of the fundamental transformation equation (, and Zf in Equation (1)) do not change over a single night (G. Da Costa 1992). Assume that we observe in an alternating sequence, such as BRBRBR, the small field of view of our telescope ensures that neighboring frames share nearly the same air mass. For two neighboring frames captured with different filters, we can reformulate Equation (2) as follows
+
+where , C2 = (−k″b · Xi + Tb) − (−k″r · Xi + Tr), and Xi denotes the air mass of the ith pair of frames. In this context, both C1 and C2 can be considered constants.
+
+Equation (3) can be further reformulated as:
+
+which indicates that an instrumental color index can be directly transformed into the Gaia standard color index using only a pair of frames. A similar relationship is presented in B. D. Warner (2006) and D. Boyd (2012), where a linear transformation was applied within the Johnson–Cousins system, referred to as hidden transform in B. D. Warner (2006). In this study, we perform the transformation in two different photometric systems and have identified a weak higher-order relation. Therefore, we define a generalized function as follows
+
+
+We utilized observations of the cluster NGC 2324 to validate the transformation relationship from Johnson–Cousins instrumental color index to Gaia BP − RP, including the combinations of b − r, b − i and v − i. Examples of the transformations using neighboring paired frames are illustrated in Figure 2. We excluded 3σ outliers during the fitting process. A comprehensive analysis of the fit error using different filter combinations and polynomial orders is presented in Table 2, along with the observations of Himalia. Furthermore, we try to use the clear filter (denoted as c) to approximate the Gaia G filter. We presented the results of transformations from c − r and c − i to Gaia G − RP. We found that the b − i combination is more effective for estimating the Gaia BP − RP color, while c − i is more suitable for G − RP. Additionally, employing a second- or higher-order polynomial can further reduce the fitting error.
+
+Zoom InZoom OutReset image size
+Figure 2. Transformations from different instrumental color combinations to the Gaia standard color, using observations of NGC 2324 as an example. Each plot presents the results of a randomly selected pair of frames. For the BP − RP color, the b − i combination demonstrates smaller uncertainties compared to the others, while for the G − RP color, the c − i combination is preferred; refer to Table 2 for further details.
+
+Download figure:
+
+Standard imageHigh-resolution image
+Table 2. The Mean Polynomial Fit Error (rms) From Instrumental Color to Gaia Standard Color, Calculated Using a Series of Frame Pairs With Different Polynomial Orders
+
+Field	Instrumental	Standard	Pair (No.)	ZD	First Order	Second Order	Third Order
+ 	 	 	 	(deg)	 	 	 
+NGC 2324(2025-02-26)	b − r	BP − RP	19	25–51	0.026	0.021	0.021
+ 	b − i	 	17	25–50	0.018	0.016	0.015
+NGC 2324(2025-03-09)	b − i	 	32	27–57	0.020	0.015	0.015
+ 	v − i	 	32	27–59	0.023	0.023	0.023
+Himalia (2024-11-30)	b − r	 	11	28–59	0.023	0.019	0.019
+ 	b − i	 	11	27–60	0.016	0.014	0.013
+NGC 2324 (2025-02-26)	c − r	G − RP	17	24–50	0.047	0.046	0.046
+ 	c − i	 	17	24–50	0.017	0.017	0.017
+Himalia (2024-11-30)	c − r	 	10	26–57	0.075	0.074	0.073
+ 	c − i	 	11	26–59	0.017	0.017	0.017
+
+Note. The table displays the mean RMS values from multiple fits, with a standard deviation typically not exceeding 0.002 mag, demonstrating the method’s effectiveness across a wide range of zenith distances. The filters b, v, r, i, and c represent the B, V, R, I, and clear filters, respectively.
+
+Download table as: 
+ASCIITypeset image
+
+3.3. DCR Effect
+Due to atmospheric refraction, the light rays from stars are bent toward the zenith, with blue light bending more than red light. This phenomenon (DCR) can introduce a systematic error in astrometry when a program object and reference stars have different spectra. According to D. G. Monet et al. (1992), the components of refraction in the X (i.e., R.A., R.A.) and Y (i.e., decl., decl.) directions can be expressed as
+
+where F is a function solely of the color index, such as BP − RP. The quantities ZX and ZY represent the projected tangents of the zenith distance in the X and Y directions, respectively, and can be expressed as
+
+with
+
+where ξ represents the zenith distance of a star with decl. δ, as observed at an hour angle t from a site at latitude ϕ.
+
+Gaia’s unprecedented accuracy can provide a reference frame that has no DCR for ground-based observations. When a suitable plate model, such as a 30-parameter model (Q. Y. Peng & L. Y. Fan 2010), is employed, the positional residual shifts are solely attributed to DCR (F. R. Lin et al. 2020). For an individual star, we can fit the slope (Fi) of the residuals in R.A. against ZX (rather than residuals in decl. against ZY), as range of ZX varies more significantly than that of ZY with changes of hour angle during the observation period (see Figure 2 in D. G. Monet et al. 1992). After obtaining the Fi values for each star, we can fit an empirical DCR function F, as described in Equation (6). Additionally, an iterative process can be employed to derive a more precise DCR function.
+
+4. Results and Discussion
+First, we estimate the colors of our objects. Subsequently, we use the estimated colors to correct the DCR effect. Finally, we present a discussion of the proposed method and some considerations.
+
+4.1. Estimate the Colors of Objects
+In Section 3.2, we describe a hidden transform method for utilizing Johnson–Cousins filters to estimate the Gaia standard colors of an object. Our analysis indicates that the b − i combination provides a closer approximation to the BP − RP color (refer to Figure 2 and Table 2). We employed this combination to estimate the color of Himalia, with the results listed in Table 3. To prevent overfitting, we used a second-order polynomial for the hidden transform. The results from different nights are consistent and exhibit small uncertainties, which can be less than 0.01 mag. We employed the clear filter to approximate the Gaia G-band filter for observations of Phoebe and Triton, which also produced favorable results.
+
+Table 3. Estimated Colors of Objects Using the Hidden Transform Method
+
+Object	Date (UT)	Pair (No.)	Type	Color	SD
+ 	 	 	 	(mag)	 
+Himalia (JVI)	2024-11-29	11	(b − i) → (BP − RP)	0.863	0.009
+ 	2024-11-30	11	 	0.862	0.010
+ 	2024-12-01	12	 	0.869	0.006
+ 	2024-12-02	10	 	0.851	0.006
+ 	All	44	 	0.862	0.010
+Phoebe (SIX)	2024-11-29	16	(c − i) → (G − RP)	0.478	0.025
+ 	2024-11-30	16	 	0.475	0.026
+ 	2024-12-01	17	 	0.473	0.020
+ 	2024-12-02	17	 	0.488	0.021
+ 	All	66	 	0.478	0.024
+Triton (NI)	2024-10-29	50	(c − i) → (G − RP)	0.517	0.011
+ 	2024-10-30	32	 	0.523	0.009
+ 	All	83	 	0.520	0.011
+
+Note. “SD” denotes standard deviation.
+
+Download table as: 
+ASCIITypeset image
+
+Figure 3 illustrates example plots of the fitting results. We also provide plots of the phased colors, adopting a rotation period of 7.7819 hr for Himalia (F. Pilcher et al. 2012), 9.2735 hr (J. M. Bauer et al. 2004) for Phoebe, and 5.876994 days for Triton (from NASA Jet Propulsion Laboratory; JPL6 ). As can be seen, the estimated colors of these three satellites on different nights are largely consistent, with generally small measured uncertainties (see Table 3). Furthermore, the color of a natural satellite may change due to its rotation. If a significant change (which may reflect its physical properties) is observed over a short period, we can use an instantaneous color instead of a mean color to correct its DCR effect. For our observations, a mean color suffices, as change in the estimated color is small relative to the uncertainty.
+
+Zoom InZoom OutReset image size
+Figure 3. The upper panels display example plots for estimating the object’s color using a pair frames. The bottom panels show the phased colors of all observations.
+
+Download figure:
+
+Standard imageHigh-resolution image
+Table 4 presents the measured colors of objects from other studies for comparison. The original measured colors from these studies have been transformed to the Gaia standard following Gaia DR3 documentation (see Section 5.5.1), such as converting V − I to BP − RP. For the G − RP color, the Gaia documentation does not provide a direct transformation; instead, we derive it through two steps. For example, first converting V − I to G − V and RP − V, and then calculating G − RP by subtracting RP − V from G − V. Our results are generally consistent with those of other studies, and exhibit smaller uncertainties. Additionally, it should be noted that the color of a natural satellite may change over time and needs to be measured promptly for correcting the DCR effect.
+
+Table 4. Comparisons of the Measured Color Indices of Objects with Those from Other Studies
+
+Object	Observations	Original Color	Target Color	Value	Uncertainty
+ 	 	 	 	(mag)	 
+Himalia (JVI)	J. Degewij et al. (1980)	V − I = 0.73	BP − RP	0.824	0.050
+ 	J. Luu (1991)	V − I = 0.66	 	0.750	0.055
+ 	T. W. Rettig et al. (2001)	B − V = 0.62	 	0.853	0.069
+ 	Our work	⋯	 	0.862	0.010
+Phoebe (SIX)	T. Grav et al. (2003)	V − I = 0.64	G − RP	0.436	0.049
+ 	C. Miller et al. (2011)	V − I = 0.67	 	0.453	0.055
+ 	Our work	⋯	 	0.478	0.024
+Triton (NI)	B. Buratti et al. (2011)	V − I = 0.79	G − RP	0.525	0.063
+ 	M. D. Hicks et al. (2022)	B − V = 0.71	 	0.506	0.068
+ 	Our work	⋯	 	0.520	0.011
+
+Note. For other studies, we have transformed the original measured color indices to Gaia standard following Gaia DR3 documentation.
+
+Download table as: 
+ASCIITypeset image
+
+4.2. Correct the DCR Effect
+After obtaining the Gaia standard colors of these objects, we employed a method similar to that of D. G. Monet et al. (1992) to correct the DCR effect in the astrometric positions. Example plots of the DCR function (i.e., F in Equation (6)) are presented in Figure 4. The reduction procedures followed those of our previous work (X. Q. Fang et al. 2025), and the (O − C) values (observed minus computed) for the objects were calculated using the NASA JPL ephemerides.
+
+Zoom InZoom OutReset image size
+Figure 4. Example plots of the DCR function used to correct the DCR effect. The curves derived from different nights exhibit subtle differences, and the zero point varies each night due to changes of the background reference stars.
+
+Download figure:
+
+Standard imageHigh-resolution image
+Table 5 presents the astrometric results for the clear filter before and after DCR correction. As can be seen, the mean (O − C) residuals is notably smaller after DCR correction, particularly for Himalia and Phoebe. Furthermore, the improvement in the R.A. direction is more pronounced than that in the decl. direction, as clearly illustrated in Figure 5. The slight improvement observed in Triton may be attributed to the halo effect of Neptune. In our previous work (N. Wang et al. 2017), the use of the Cousins I filter for Triton demonstrated better precision (about 0012 in each direction). In the future, we shall use the Cousins I filter instead of the clear filter for observing Triton, as its images are less affected by the halo and it can also reduce the DCR effect.
+
+Table 5. Statistics of (O − C) Residuals (in Arcseconds) for the Clear Filter
+
+Object	Frame (No.)	DCR Correction	in R.A.	SD	in Decl.	SD
+Himalia (JVI)	123	before	0.026	0.084	0.019	0.019
+ 	 	after	0.008	0.021	0.002	0.015
+Phoebe (SIX)	69	before	0.031	0.031	0.030	0.019
+ 	 	after	0.003	0.012	0.003	0.018
+Triton (NI)	96	before	0.010	0.027	−0.002	0.038
+ 	 	after	0.007	0.027	−0.002	0.037
+
+Note. “R.A.” and “decl.” refer to R.A. and decl., respectively. “SD” denotes standard deviation.
+
+Download table as: 
+ASCIITypeset image
+
+Zoom InZoom OutReset image size
+Figure 5. The (O − C) residuals before and after DCR correction using the estimated colors.
+
+Download figure:
+
+Standard imageHigh-resolution image
+4.3. Discussion
+Our experiments demonstrate that the proposed method effectively estimates the color of a natural satellite under various observational conditions. These colors can be used to correct the DCR effect or analyze other physical properties. To achieve satisfactory results, several considerations should be included:
+
+
+1.  
+Observation scheme. Observations should be conducted at an altitude exceeding 30°, with the altitude difference between any two neighboring frames (e.g., BIBIBI) limited to less than one degree, to ensure that the air mass approximates constancy for the neighboring pairs. Although a pair of frames are sufficient to estimate the color, we recommend using at least 3–5 pairs to reduce uncertainty. Additionally, to obtain a more accurate mean color, these observations should be distributed across the beginning, middle, and end of an observing run.
+2.  
+Combination of filters. For estimating the BP − RP color, we recommend using a combination of the Johnson B and Cousins I filters. If a clear filter is employed, it is preferable to transform the instrumental c − i color to G − RP color. Both standard colors are useful for correcting the DCR effect.
+3.  
+Selection of reference stars. We select stars with a signal-to-noise ratio larger than 100 and a measurement error in the standard magnitude of less than 0.01 (e.g., e_BPmag < 0.01 for the Gaia catalog, which is typically sufficient). Occasionally, these criteria may need to be relaxed due to a shortage of reference stars in the field.
+4.  
+Polynomial order of the hidden transformation. If there are sufficient reference stars evenly distributed across the color range, a second or third order is preferable. Otherwise, it is advisable to reduce the order to avoid overfitting.
+5.  
+The effect of DCR correction. The DCR effect is relative, depending on the color distribution of reference stars within the field of view. If an object’s color is similar to the mean color of the reference stars, the improvement from DCR correction may be limited.
+
+5. Conclusion
+In this paper, we present an efficient method for estimating the color of a natural satellite, for which the measurement uncertainty can be less than 0.01 mag. We demonstrate its applicability through observations of several natural satellites, including Himalia (JVI), Phoebe (SIX), and Triton (NI). The estimated colors are useful for correcting the DCR effect in ground-based astrometry, thereby improving both accuracy and precision. For instance, the standard deviations of the positional (O − C) residuals (observed minus computed) improved from 0
+084 to 0
+021 in R.A. and from 0
+019 to 0
+015 in decl. for Himalia. This proposed method may also be applied to other small SSOs (such as asteroids) and to other local photometric systems (such as the Sloan Digital Sky Survey).

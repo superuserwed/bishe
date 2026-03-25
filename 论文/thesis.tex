@@ -1,0 +1,117 @@
+% !TEX program = xelatex
+% 暨南大学本科毕业论文LaTeX模板
+% 基于全连接神经网络的小行星DCR求解研究
+
+\documentclass[12pt,a4paper]{ctexart}
+
+% ==================== 宏包导入 ====================
+\usepackage[left=3cm,right=2cm,top=2.5cm,bottom=2.5cm]{geometry}  % 页边距
+\usepackage{fontspec}           % 字体设置
+\usepackage{setspace}           % 行距设置
+\usepackage{amsmath,amssymb}    % 数学公式
+\usepackage{graphicx}           % 图片
+\usepackage{booktabs}           % 三线表
+\usepackage{array}              % 表格增强
+\usepackage{caption}            % 图表标题
+\usepackage{subcaption}         % 子图
+\usepackage{float}              % 浮动体控制
+\usepackage{enumitem}           % 列表控制
+\usepackage{hyperref}           % 超链接
+\usepackage{xcolor}             % 颜色
+\usepackage{fancyhdr}           % 页眉页脚
+\usepackage{titlesec}           % 标题格式
+\usepackage{indentfirst}        % 首段缩进
+
+% ==================== 字体设置 ====================
+\setmainfont{Times New Roman}   % 英文字体
+\setCJKmainfont{SimSun}         % 中文宋体
+
+% ==================== 行距设置 ====================
+\linespread{1.5}                % 1.5倍行距
+
+% ==================== 段落设置 ====================
+\setlength{\parindent}{2em}     % 段首缩进2个汉字
+\setlength{\parskip}{0pt}       % 段间距为0（段与段之间不空行）
+
+% ==================== 标题格式设置 ====================
+% 章标题：小三号加黑
+\ctexset{
+    section = {
+        format = \zihao{-3}\heiti\bfseries,
+        beforeskip = 1ex plus 0.2ex minus 0.2ex,
+        afterskip = 1ex plus 0.2ex minus 0.2ex,
+    },
+    subsection = {
+        format = \zihao{4}\heiti\bfseries,
+        beforeskip = 0.5ex plus 0.1ex minus 0.1ex,
+        afterskip = 0.5ex plus 0.1ex minus 0.1ex,
+    },
+    subsubsection = {
+        format = \zihao{4}\heiti,
+        beforeskip = 0.5ex plus 0.1ex minus 0.1ex,
+        afterskip = 0.5ex plus 0.1ex minus 0.1ex,
+    }
+}
+
+% ==================== 公式编号格式 ====================
+\numberwithin{equation}{section}
+
+% ==================== 图表编号格式 ====================
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\captionsetup{labelsep=space}   % 图表标题格式
+
+% ==================== 页眉页脚设置 ====================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ==================== 超链接设置 ====================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+% ==================== 图片路径 ====================
+\graphicspath{{data/}{../data/}{../图片/第一章/}{../图片/第二章/}{../图片/第三章/}}
+
+% ==================== 文档开始 ====================
+\begin{document}
+
+% 正文字号：四号
+\zihao{4}
+
+% 公式上下间距设置（各约一个空行）
+\abovedisplayskip=0.8\baselineskip plus 3pt minus 3pt
+\belowdisplayskip=0.8\baselineskip plus 3pt minus 3pt
+\abovedisplayshortskip=0.5\baselineskip plus 3pt
+\belowdisplayshortskip=0.8\baselineskip plus 3pt minus 3pt
+
+% ==================== 摘要 ====================
+\input{sections/abstract.tex}
+
+\newpage
+
+% ==================== 正文 ====================
+\input{sections/chapter1.tex}
+
+\newpage
+\input{sections/chapter2.tex}
+
+\newpage
+\input{sections/chapter3.tex}
+
+\newpage
+\input{sections/chapter4.tex}
+
+\newpage
+\input{sections/chapter5.tex}
+
+% ==================== 参考文献 ====================
+\newpage
+\input{sections/references.tex}
+
+\end{document}

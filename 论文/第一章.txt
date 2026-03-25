@@ -1,0 +1,141 @@
+第1章 绪论
+1.1 研究背景
+1.1.1 天体测量与大气折射
+天体测量学（Astrometry）是天文学中最古老、最基础的分支之一，其核心任务是精确测定天体在天球上的位置、距离和运动。地基天文观测作为获取天体精确位置的基本手段，至今仍在小行星监测、近地天体（Near-Earth Objects, NEOs）轨道确定以及太阳系天体动力学研究中发挥着不可替代的作用。然而，地基观测不可避免地受到地球大气层的影响。来自天体的电磁辐射在穿越大气层时，由于大气密度随高度递减，光线发生连续弯折，导致天体的表观位置向天顶方向偏移，这一现象即为大气折射（Atmospheric Refraction）。
+早在20世纪80年代，Filippenko[11]就系统论述了大气较差折射在光谱观测中的重要性，指出即使在相对较小的天顶距下，大气色散效应也会对精密测量产生不可忽视的影响。大气折射量与天顶距之间近似满足正切关系，即折射量正比于tan z（其中z为天顶距）。当天顶距增大时，光线穿越的大气路径增长，折射效应迅速增强。更为关键的是，大气折射率本身是波长的函数——短波长（蓝光）的折射率大于长波长（红光），这意味着同一天体发出的不同波长的光线会经历不同程度的弯折，在焦平面上形成沿天顶方向展开的色散光谱。对于宽带成像观测而言，这种色散效应使得不同光谱类型（即不同颜色）的天体在CCD像面上产生不同的位置偏移，这一较差效应被称为大气较差颜色折射（Differential Color Refraction, DCR）[1-2]。
+Gubler和Tytler[12]于1998年对较差大气折射对相对天体测量精度的影响进行了系统分析，指出在天顶距45度、视场分离角30角秒的条件下，DCR引起的系统偏移可达12毫角秒（mas）量级。他们的研究表明，对于追求亚毫角秒精度的现代CCD天体测量而言，DCR已成为主要的系统误差源之一，必须予以精确修正。DCR效应的大小主要取决于以下因素：天体的光谱能量分布（通常以颜色指数表征）、观测时的天顶距、以及当地的大气状态参数（气压、温度、湿度等）。这些因素之间存在复杂的非线性耦合关系，使得DCR的精确计算具有相当的难度。
+
+1.1.2 小行星观测中的DCR修正难题
+
+在恒星天体测量领域，DCR修正已有较为成熟的方法。由于恒星的颜色指数、视差和自行等物理参数可从高精度星表中直接获取——特别是欧洲空间局（European Space Agency, ESA）的Gaia卫星自2018年起陆续发布的数据[3]，提供了超过18亿颗恒星的精确位置、视差和多波段测光信息——研究者可以利用这些已知的光谱信息，结合大气模型对恒星观测数据中的DCR效应进行有效校正。
+
+然而，小行星作为太阳系内的移动天体，面临着与恒星截然不同的观测条件。首先，小行星的实时颜色指数无法像恒星一样从标准星表中直接查询，其反射光谱取决于表面成分、相角和观测波段等多种因素，难以事先精确确定。其次，小行星在天球上的运动使其不能像恒星那样通过长时间积累观测来提高测量精度，每次观测都需要独立进行DCR修正。第三，在小行星巡天观测中，为了覆盖更多目标和更大天区，观测往往需要在较大的天顶距范围内进行，此时DCR效应更为显著。
+
+这一问题的实际重要性在近地小行星监测中尤为突出。Zheng等[16]利用中国科学院云南天文台丽江观测站的2.4米望远镜对三颗近地小行星（367943 Duende、99942 Apophis和2013 TV135）进行了天体测量观测，其中Apophis（阿波菲斯）的精确轨道确定对于评估其2029年近距离飞掠地球时的碰撞风险具有重要意义。在这类高精度观测中，未经修正的DCR效应将直接影响小行星位置测量的准确性，进而影响轨道预报精度。
+
+随着下一代大型巡天设施的建设，DCR修正的重要性进一步凸显。Vera C. Rubin天文台（原LSST项目）计划在10年内对全天进行重复巡天，预期将发现数百万颗小行星和数千颗近地天体。该项目对天体测量精度提出了极为严格的要求，微角秒量级的系统误差（包括DCR）必须得到有效控制。因此，发展一种高效、准确、适用于大规模数据处理的小行星DCR修正方法，具有重要的科学价值和迫切的实际需求。
+
+1.1.3 研究意义
+
+本研究的意义体现在以下两个层面。
+
+在科学与应用层面，传统的DCR物理计算方法依赖理想大气模型和精确的实时气象数据，计算复杂度高且难以精准捕捉环境参数的非线性扰动。本研究提出的数据驱动方案旨在提供一种计算效率更高、对气象参数依赖更少的修正方法，为大规模巡天数据的实时处理提供技术支撑。
+
+在跨学科探索与方法论层面，本研究将软件工程中的数据挖掘（Data Mining）技术与天体测量学相结合，探索深度学习（Deep Learning）在处理高噪声、非线性物理数据中的应用潜力。从方法论角度，本研究侧重于从数据科学视角出发，建立完善的基准对比（Baseline Comparison）和残差分析（Residual Analysis）体系，系统验证神经网络在处理此类复杂表格型数据（Tabular Data）回归问题上的有效性与局限性，为天文信息学领域的方法选型提供参考。
+
+1.2 国内外研究现状
+
+1.2.1 基于物理模型的传统DCR修正方法
+
+大气折射的精确计算是天体测量学中的经典课题。Stone[1]于1996年提出了一种精确计算大气折射的方法，通过建立多层大气模型并对折射率沿光路进行数值积分，给出了折射量与天顶距、气压、温度及湿度之间的高精度数学关系。该方法在天顶距70度以内能够达到0.1角秒的修正精度，被广泛应用于地基天文台的常规数据处理流程中。
+
+在此基础上，Stone[2]于2002年进一步提出了专门针对较差颜色折射的计算方法。该方法的核心思想是：将不同光谱类型天体的折射量差异表示为颜色指数和天顶距的函数，通过引入光谱响应函数的加权积分来量化DCR效应。具体而言，Stone的DCR公式可近似表示为：
+
+    DCR ∝ Δn(λ) × tan(z)
+
+其中Δn(λ)为不同波长处的折射率之差，z为天顶距。这一关系揭示了DCR效应与天顶距正切值之间的核心物理联系，也是后续数据驱动方法进行特征工程的物理基础。
+
+然而，上述物理模型存在若干局限性。第一，逐层积分的计算过程复杂度较高，对于包含数百万天体的大规模巡天数据，实时修正面临显著的计算瓶颈。第二，模型假设大气为球对称分层结构，在极大天顶距（z > 70°）或大气状态快速变化的情况下，这一简化假设导致预测精度显著下降。第三，模型对气象参数（尤其是温度垂直廓线和水汽含量）的实时性和准确性要求极高，而实际观测中台站气象记录通常只能提供地面单点数据，无法完整刻画大气状态的垂直分布。第四，对于CCD宽带成像观测，天体的有效波长还取决于探测器的量子效率曲线和滤光片透过率，进一步增加了精确计算的复杂性。
+
+1.2.2 基于高精度星表的数据校准方法
+
+随着空间天体测量技术的进步，利用高精度星表数据进行DCR校准成为近年来的主流研究方向。2013年发射的Gaia卫星是欧洲空间局实施的一项里程碑式的天体测量任务，其目标是以微角秒量级精度测量银河系中超过十亿颗恒星的位置、距离和运动。Gaia DR3[3]提供了约18亿个天体源的五参数天体测量解（位置、视差和自行），同时还包括多波段（G、BP、RP）的精密测光数据。这些高精度的颜色信息为地基观测中的DCR校准提供了前所未有的参考基准。
+
+Lin等[4]于2020年提出了一种基于Gaia DR2数据的DCR和CTE联合校正方法。该方法利用视场内已知恒星的Gaia颜色指数，建立观测残差（O-C，即观测值与星表位置之差）与颜色指数的回归关系，从而分离并修正DCR引起的系统偏移。该工作的重要贡献在于证明了利用少量（数十颗）参考恒星即可有效标定单幅CCD图像中的DCR效应，大大降低了对气象数据的依赖。Cardiel等[5]于2021年基于Gaia的测光数据，建立了涵盖1500万颗恒星的RGB测光校准体系，为颜色相关的系统误差修正提供了大规模、高质量的参考数据集。Zheng等[10]于2021年利用Gaia DR2数据对两种几何畸变（Geometric Distortion, GD）解决方案进行了系统比较，验证了高精度星表在天体测量校准中的关键作用，同时指出了色散效应对畸变解精度的影响。
+
+在地基宽视场成像天体测量方面，Anderson等[15]将最初为哈勃空间望远镜开发的高精度天体测量方法推广到地基宽视场CCD图像，在对球状星团的观测中达到了优于1毫角秒/年的自行测量精度。该工作系统分析了地基观测中的各类系统误差源，包括较差色折射效应，指出在宽色基线（约3个星等）和大气质量变化较大的条件下，DCR对天体测量精度的影响不容忽视。
+
+上述方法在恒星天体测量中取得了显著成效，但均建立在参考恒星颜色信息已知的前提下。对于小行星等移动目标，由于缺乏先验颜色信息，这些基于星表校准的方法不能直接应用。现有工作大多聚焦于恒星场的校准，针对小行星等移动天体结合多变量环境参数进行DCR预测和修正的系统性研究仍相对匮乏。
+
+1.2.3 深度学习在天文数据处理中的应用
+
+近年来，深度学习技术在天文学的多个分支领域展现了强大的应用潜力。LeCun等[6]在其里程碑式的综述中系统阐述了深度学习的基本原理，包括多层神经网络通过逐层抽象自动学习数据表示的能力，指出深度学习特别擅长处理高维、非线性的复杂映射问题。Goodfellow等[18]进一步在其著作中全面总结了深度学习的理论基础和实践方法，包括前馈神经网络、正则化技术和优化算法等核心概念，为神经网络在各领域的应用提供了系统性的理论框架。
+
+在天文数据处理领域，数据驱动方法的应用日益广泛。Gomez等[7]于2020年利用深度神经网络对天文瞬变源（Astronomical Transients）的图像序列进行自动分类，在高噪声、样本不均衡的条件下取得了优于传统方法的分类精度，证明了深度学习在处理天文观测数据方面的有效性。更与本研究直接相关的是，Gai和Cancelliere[13]早在2005年就尝试将神经网络应用于天体测量色差（Astrometric Chromaticity）的修正问题。他们针对Gaia卫星的数据处理管线，利用单隐层前馈神经网络学习天体颜色与位置偏差之间的映射关系，证明了神经网络能够有效捕捉色差效应中的非线性成分，修正精度优于传统的多项式拟合方法。这一开创性工作为本研究将全连接神经网络应用于地基DCR修正提供了重要的方法论先例。
+
+在网络架构方面，He等[14]于2016年提出的深度残差学习（Deep Residual Learning）框架解决了深层网络训练中的梯度退化问题。通过引入跳跃连接（Skip Connection），残差网络使得信息能够跨层直接传递，有效缓解了随着网络深度增加而出现的训练困难。这一架构思想已被广泛应用于各类前馈神经网络的设计中，包括全连接网络，对提升深层模型的训练稳定性和收敛性能具有重要意义。
+
+1.2.4 表格数据建模：神经网络与梯度提升树的比较
+
+DCR修正问题本质上是一个结构化表格数据（Tabular Data）的回归预测问题，即输入为若干数值型特征（天顶距、颜色指数等），输出为连续的位置偏差值。在这一数据类型上，深度学习方法与传统机器学习方法的性能对比一直是学术界关注的焦点。
+
+Chen和Guestrin[8]于2016年提出的XGBoost（eXtreme Gradient Boosting）算法是梯度提升决策树（Gradient Boosted Decision Trees, GBDT）方法的代表性实现。XGBoost通过迭代地构建弱学习器（决策树）并利用梯度信息逐步修正预测残差，在结构化数据的回归和分类任务中展现了卓越的性能，长期以来被视为表格数据建模的基准方法。Grinsztajn等[17]于2022年在NeurIPS会议上发表的基准研究系统地比较了树模型和深度学习模型在表格数据上的表现，得出了"在典型的中小规模表格数据集上，经过调优的梯度提升树通常仍优于现有的深度学习方法"这一重要结论。该研究指出，树模型天然具备处理不规则特征分布和保持对不相关特征鲁棒性的能力，而神经网络则在数据规模更大、特征交互更复杂的场景下具有潜在优势。
+
+上述研究为本文的实验设计提供了重要参考：一方面，将XGBoost作为机器学习基准纳入对比实验体系是必要的；另一方面，需要客观看待神经网络在中小规模表格数据上的性能，合理设定预期目标，并通过精心设计的特征工程将物理先验知识编码到输入特征中，以充分发挥神经网络的非线性拟合能力。
+
+1.2.5 模型可解释性方法
+
+数据驱动模型在天文学中应用的一个核心挑战是可解释性问题。与物理模型不同，神经网络通常被视为"黑箱"（Black Box），其预测结果难以直接与物理机制建立对应关系。为了使数据驱动方法的结论具有科学可信度，模型的可解释性分析不可或缺。
+
+Lundberg和Lee[9]于2017年提出的SHAP（SHapley Additive exPlanations）方法基于合作博弈论中的Shapley值理论，为量化各输入特征对模型预测的边际贡献提供了统一的理论框架。SHAP方法的核心优势在于其具有严格的数学基础（满足局部精确性、缺失性和一致性三个公理），能够为每个样本的每个特征计算一个贡献度分值，从而实现预测结果的逐样本归因。在本研究的应用场景中，SHAP分析可以揭示神经网络是否学习到了"天顶距正切值和颜色指数是DCR主要驱动因素"这一物理先验，为模型预测的物理一致性提供定量验证。
+
+1.3 现有研究的局限性
+
+综合上述分析，现有DCR修正研究主要存在以下四方面的局限性：
+
+（1）传统物理模型的计算效率与适应性不足。Stone[1-2]等建立的物理模型虽然理论严谨，但依赖逐层大气积分，计算复杂度高。同时，模型假设大气为理想的球对称分层结构，在极大天顶距或气象条件剧烈变化时预测精度下降。对于LSST等新一代巡天项目每晚产生的海量数据，传统方法面临计算瓶颈。
+
+（2）多变量非线性耦合的拟合困难。DCR效应受天顶距、颜色指数和气象参数的共同影响，这些因素之间存在复杂的非线性耦合关系。传统的线性回归方法受限于其线性假设，无法充分捕捉特征之间的高阶交互效应（如颜色指数与天顶距正切值的乘积项）。即便引入多项式展开，也面临特征维度急剧膨胀和过拟合的风险。
+
+（3）观测数据的噪声干扰与鲁棒性问题。地基天文观测数据通常伴随较高的随机噪声和测量误差，数据中存在的异常值（Outliers）——如因星像重叠、宇宙线击中或恶劣大气条件导致的坏点——可能显著影响模型的训练过程，导致参数估计偏差或预测失真。如何在含噪数据条件下保证模型的鲁棒性（Robustness），是数据驱动方法必须解决的关键问题。Huber[19]提出的稳健估计理论为这一问题提供了理论基础，但在深度学习框架中的系统应用尚有待探索。
+
+（4）针对移动天体的系统性研究不足。现有数据驱动方法（如Lin等[4]的工作）多面向恒星场的校准，利用的是已知颜色信息的参考星。Gai和Cancelliere[13]的神经网络方法虽然在Gaia数据处理管线中取得了成功，但其处理的是空间望远镜的色差问题，与地基观测中的大气DCR在物理机制和数据特征上存在显著差异。针对小行星等移动目标、结合地基观测环境参数进行神经网络直接修正的研究，在公开文献中仍较为少见。
+
+1.4 本文研究内容与技术路线
+
+针对上述局限性，本文提出基于全连接神经网络（Fully Connected Neural Network, FCNN）的小行星DCR求解方法。利用中国科学院云南天文台丽江观测站（海拔3193米）2.4米望远镜的实际观测数据，以视场内的Gaia参考恒星作为训练样本，构建从环境参数到DCR位置偏差的端到端回归预测模型，为后续推广到小行星目标奠定方法论基础。
+
+本文的具体研究内容包括以下四个方面：
+
+（1）观测数据的预处理与特征工程。对原始天文观测数据进行质量评估与清洗，利用四分位距（Interquartile Range, IQR）方法识别并剔除异常值，确保训练数据的质量。在特征工程方面，基于DCR的物理机制（DCR ∝ tan z × Δn(λ)），构造天顶距正切值（tan z）作为核心衍生特征；引入Gaia多波段分解的色指数（BP-G和G-RP），替代单一的BP-RP指数以更精细地表征光谱的蓝端和红端色梯度；进一步构造颜色指数与tan z的交互特征（如BP-G × tan z、G-RP × tan z），将物理公式的核心结构直接编码到输入特征中，增强模型对DCR物理规律的学习能力。同时，对每次曝光内的观测残差（O-C）进行组内去中心化处理，消除底片常数零点漂移的影响，使目标变量收敛到纯DCR信号。
+
+（2）全连接神经网络模型的构建与优化。基于PyTorch深度学习框架搭建全连接神经网络（命名为DCRNet）。网络架构包含多个残差块（Residual Block）[14]，每个残差块由全连接层、批归一化层（Batch Normalization）、LeakyReLU激活函数和Dropout正则化层组成，通过跳跃连接缓解深层网络的梯度退化问题。训练策略方面，采用Huber损失函数[19]替代均方误差（Mean Squared Error, MSE），利用其在小误差处近似MSE、大误差处退化为平均绝对误差（Mean Absolute Error, MAE）的特性，增强模型对离群点的鲁棒性。使用AdamW优化器进行参数更新，配合ReduceLROnPlateau学习率调度策略和Early Stopping机制，在保证收敛的前提下防止过拟合。
+
+（3）多模型对比与基准评估。为客观评估FCNN方法的有效性，本文构建了层次化的基准对比体系：以基于物理公式的学长基准模型（参照Lin等[4]的tan z × Color简化回归公式）作为物理模型基准；以包含全部特征的多元线性回归模型（基于Scikit-learn实现）作为统计学基准；以XGBoost[8]梯度提升树模型作为机器学习基准。通过均方根误差（RMSE）、平均绝对误差（MAE）、决定系数（R²）和Pearson相关系数等多维度指标，对各模型在相同测试集上的表现进行严格、公平的对比分析。
+
+（4）模型可解释性与物理一致性分析。利用SHAP归因分析方法[9]，基于核函数近似（Kernel SHAP）计算各输入特征对模型每个预测值的边际贡献。通过SHAP蜂群图（Beeswarm Plot）和特征重要度条形图，量化各特征的全局重要性排序，验证模型是否学习到了"颜色指数和天顶距正切值是DCR主要驱动因素"这一物理先验知识。若SHAP分析结果与DCR的物理机制一致，则可增强对模型预测结果的物理可信度。
+
+本文的技术路线遵循"数据清洗—特征工程—模型构建—对比评估—归因分析"的数据科学核心链路。数据层使用Pandas和NumPy进行结构化数据处理与Z-Score标准化，使用Astropy处理天文坐标信息；模型层使用PyTorch搭建DCRNet、Scikit-learn构建线性回归和XGBoost基准模型；评估层计算多维度统计指标，并通过Matplotlib和Seaborn生成符合论文发表标准的可视化图表；可解释性分析使用SHAP库实现特征归因。
+1.5 本文的主要贡献
+本文的主要贡献可归纳为以下三点：
+（1）提出了一种基于全连接神经网络的DCR端到端预测方法，将传统物理公式的核心结构（tan z × Color交互项）通过特征工程编码到模型输入中，实现了物理先验与数据驱动的有机结合。
+（2）建立了包含物理公式基准、线性回归基准和XGBoost基准在内的层次化对比评估体系，并通过SHAP归因分析验证了模型学习结果的物理一致性，为天文信息学中神经网络方法的可靠性评估提供了范例。
+
+（3）基于丽江2.4米望远镜的真实观测数据进行了系统实验，验证了所提方法相对于传统物理公式基准的性能提升，同时客观分析了FCNN在中小规模表格数据上相对于梯度提升树方法的优势与不足，为同类问题的方法选型提供了实证参考。
+
+1.6 论文组织结构
+
+本文共分为五章，各章内容安排如下：
+
+第1章为绪论，介绍本文的研究背景与意义、国内外研究现状、现有方法的局限性、研究内容与技术路线以及主要贡献。
+
+第2章为相关理论基础，阐述大气折射与DCR效应的物理原理及其数学表达、全连接神经网络的基本理论（包括前向传播、反向传播、残差连接和正则化技术）以及本文所采用的评估指标体系（RMSE、MAE、R²）。
+
+第3章为数据处理与模型设计，详细描述观测数据的来源（丽江2.4米望远镜）、数据格式与预处理流程（异常值剔除、去中心化、标准化）、特征工程方案（tan z构造、颜色指数分解、交互特征）以及DCRNet模型的网络架构设计与训练策略。
+
+第4章为实验结果与分析，展示模型训练过程（损失曲线、收敛行为）、多模型对比实验结果、残差分析（残差分布、天顶距-残差关系）以及SHAP特征归因分析，讨论各方法的优劣及其物理含义。
+
+第5章为总结与展望，总结本文的主要工作与结论，分析研究的局限性并提出未来改进方向。
+
+参考文献
+
+[1] STONE R C. An accurate method for computing atmospheric refraction[J]. Publications of the Astronomical Society of the Pacific, 1996, 108(728): 1051-1058.
+[2] STONE R C. A new method for computing differential color refraction[J]. Publications of the Astronomical Society of the Pacific, 2002, 114(800): 1070-1086.
+[3] GAIA COLLABORATION, VALLENARI A, BROWN A G A, et al. Gaia Data Release 3: Summary of the content and survey properties[J]. Astronomy & Astrophysics, 2023, 674: A1.
+[4] LIN F, PENG Q, ZHENG Z. Using Gaia DR2 to solve differential colour refraction and charge transfer efficiency issues[J]. Monthly Notices of the Royal Astronomical Society, 2020, 498(1): 258-264.
+[5] CARDIEL N, ZAMORANO J, CARRASCO J M, et al. RGB photometric calibration of 15 million Gaia stars[J]. Monthly Notices of the Royal Astronomical Society, 2021, 507(1): 318-329.
+[6] LECUN Y, BENGIO Y, HINTON G. Deep learning[J]. Nature, 2015, 521(7553): 436-444.
+[7] GÓMEZ C, NEIRA M, HERNÁNDEZ HOYOS M, et al. Classifying image sequences of astronomical transients with deep neural networks[J]. Monthly Notices of the Royal Astronomical Society, 2020, 499(3): 3130-3138.
+[8] CHEN T, GUESTRIN C. XGBoost: A scalable tree boosting system[C]. In: KRISHNAPURAM B, et al. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining. New York: ACM, 2016: 785-794.
+[9] LUNDBERG S M, LEE S I. A unified approach to interpreting model predictions[C]. In: GUYON I, et al. Advances in Neural Information Processing Systems 30. Red Hook: Curran Associates, Inc., 2017: 4765-4774.
+[10] ZHENG Z, PENG Q, LIN F. Using Gaia DR2 to make a systematic comparison between two geometric distortion solutions[J]. Monthly Notices of the Royal Astronomical Society, 2021, 502(4): 6216-6224.
+[11] FILIPPENKO A V. The importance of atmospheric differential refraction in spectrophotometry[J]. Publications of the Astronomical Society of the Pacific, 1982, 94: 715-721.
+[12] GUBLER J, TYTLER D. Differential atmospheric refraction and limitations on the relative astrometric accuracy[J]. Publications of the Astronomical Society of the Pacific, 1998, 110(748): 738-746.
+[13] GAI M, CANCELLIERE R. Neural network correction of astrometric chromaticity[J]. Monthly Notices of the Royal Astronomical Society, 2005, 362(4): 1483-1488.
+[14] HE K, ZHANG X, REN S, et al. Deep residual learning for image recognition[C]. In: Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR). Las Vegas: IEEE, 2016: 770-778.
+[15] ANDERSON J, BEDIN L R, PIOTTO G, et al. Ground-based CCD astrometry with wide field imagers. I[J]. Astronomy & Astrophysics, 2006, 454: 1029-1045.
+[16] ZHENG Z, PENG Q, VIENNE A, et al. Astrometry of three near Earth asteroids with the Lijiang 2.4 m telescope[J]. Research in Astronomy and Astrophysics, 2015, 15(3): 435-444.
+[17] GRINSZTAJN L, OYALLON E, VAROQUAUX G. Why do tree-based models still outperform deep learning on typical tabular data?[C]. In: Advances in Neural Information Processing Systems 35. Red Hook: Curran Associates, Inc., 2022.
+[18] GOODFELLOW I, BENGIO Y, COURVILLE A. Deep Learning[M]. Cambridge: MIT Press, 2016.
+[19] HUBER P J. Robust estimation of a location parameter[J]. Annals of Mathematical Statistics, 1964, 35(1): 73-101.
+[20] LOSHCHILOV I, HUTTER F. Decoupled weight decay regularization[C]. In: Proceedings of the 7th International Conference on Learning Representations (ICLR). New Orleans: OpenReview.net, 2019.

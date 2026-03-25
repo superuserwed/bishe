@@ -281,10 +281,21 @@ def plot_before_after_correction(
     左图: 校正前 (原始 O-C)，散点应呈现与 DCR 物理驱动量相关的趋势。
     右图: 校正后 (O-C − 预测值)，趋势被消除，残差趋于随机。
     """
-    color_idx = feature_names.index("color_index")
+    # 检查必需的特征是否存在
+    has_color = ("color_index" in feature_names
+                 or ("bp_g" in feature_names and "g_rp" in feature_names))
+    if not has_color or "tan_z" not in feature_names:
+        print(f"  [跳过] 校正前后对比图需要色指数和 tan_z 特征")
+        return
     tan_z_idx = feature_names.index("tan_z")
+    if "color_index" in feature_names:
+        color_col = X_test_raw[:, feature_names.index("color_index")]
+    else:
+        # BP-RP = BP-G + G-RP，重构等效颜色指数
+        color_col = (X_test_raw[:, feature_names.index("bp_g")]
+                     + X_test_raw[:, feature_names.index("g_rp")])
     # DCR 物理驱动量: color_index × tan(z)  (Stone, 1996 [1])
-    dcr_driver = X_test_raw[:, color_idx] * X_test_raw[:, tan_z_idx]
+    dcr_driver = color_col * X_test_raw[:, tan_z_idx]
     residuals_after = y_true - y_pred
 
     fig, axes = plt.subplots(1, 2, figsize=(14, 5), sharey=True)
@@ -386,27 +397,42 @@ def plot_dcr_heatmap(
 
     注意: 仅支持真实数据的 3 特征模式，模拟数据 (6 特征) 跳过。
     """
-    # 模拟数据有 6 个特征，无法生成 2D 热力图，跳过
-    if len(feature_names) != 3:
-        print(f"  [跳过] DCR 热力图仅支持 3 特征模式，当前特征数: {len(feature_names)}")
-        return
-
     z_range = np.linspace(5, 70, 60)
-    color_range = np.linspace(-0.5, 3.0, 60)
+    color_range = np.linspace(-0.5, 3.0, 60)  # 等效 BP-RP 范围
     Z_grid, C_grid = np.meshgrid(z_range, color_range)
 
-    # 构造完整特征矩阵（原始物理单位）
     z_flat = Z_grid.ravel()
-    c_flat = C_grid.ravel()
+    c_flat = C_grid.ravel()     # 等效 BP-RP
     tan_z_flat = np.tan(np.deg2rad(z_flat))
 
-    # 按 feature_names 顺序组装特征
-    raw_features = np.column_stack([z_flat, c_flat, tan_z_flat])
-    # 如果特征顺序不是 [zenith_distance, color_index, tan_z]，需要重排
-    expected_order = ["zenith_distance", "color_index", "tan_z"]
-    if feature_names != expected_order:
-        idx_map = [expected_order.index(f) for f in feature_names]
-        raw_features = raw_features[:, idx_map]
+    # 构造特征字典，支持多种特征组合
+    feat_dict = {
+        "zenith_distance": z_flat,
+        "tan_z": tan_z_flat,
+    }
+    if "color_index" in feature_names:
+        feat_dict["color_index"] = c_flat
+    if "bp_g" in feature_names and "g_rp" in feature_names:
+        # 用 scaler 的训练集统计量确定 BP-G / G-RP 典型比例
+        bp_g_mean = scaler.mean_[feature_names.index("bp_g")]
+        g_rp_mean = scaler.mean_[feature_names.index("g_rp")]
+        total = bp_g_mean + g_rp_mean
+        ratio_bp_g = bp_g_mean / total if total != 0 else 0.4
+        ratio_g_rp = g_rp_mean / total if total != 0 else 0.6
+        feat_dict["bp_g"] = c_flat * ratio_bp_g
+        feat_dict["g_rp"] = c_flat * ratio_g_rp
+    # 交互特征: color × tan(z)
+    if "bp_g_tan_z" in feature_names and "bp_g" in feat_dict:
+        feat_dict["bp_g_tan_z"] = feat_dict["bp_g"] * tan_z_flat
+    if "g_rp_tan_z" in feature_names and "g_rp" in feat_dict:
+        feat_dict["g_rp_tan_z"] = feat_dict["g_rp"] * tan_z_flat
+
+    # 检查所有特征是否已覆盖
+    missing = set(feature_names) - set(feat_dict.keys())
+    if missing:
+        print(f"  [跳过] DCR 热力图缺少特征: {missing}")
+        return
+    raw_features = np.column_stack([feat_dict[f] for f in feature_names])
 
     # 标准化后送入模型
     X_scaled = scaler.transform(raw_features)

@@ -1,0 +1,143 @@
+============================================================
+  DCR 特征工程 — 论文全文阅读记录
+============================================================
+
+【已读论文】
+
+────────────────────────────────────────
+第 1 篇: Lu 2025 MNRAS 542
+"Precise measurement for DCR and its application to faint natural satellites"
+────────────────────────────────────────
+- 使用的色指数: BP-RP（唯一）
+- DCR 曲线: Rm = a0 + a1*CI + a2*CI^2, CI = BP-RP（二阶多项式）
+- Gmag: 仅用于描述参考星亮度（Table 3），非 DCR 建模特征
+- 参考星筛选: SNR > 100（对应 G < 16 mag）
+- P/T: 在典型观测条件下视为常数（论文原文确认）
+- 未提到: BP-G, G-RP, nueff, Teff, 2MASS
+- 结论: 无新特征
+
+────────────────────────────────────────
+第 2 篇: Fang 2025 AJ 170
+"An Efficient Method for Measuring the Color of a Natural Satellite"
+────────────────────────────────────────
+⭐ 关键发现: G-RP 被明确使用！
+- Phoebe 和 Triton 的颜色测量使用 G-RP（非 BP-RP）
+  - Phoebe: G-RP = 0.478 ± 0.024
+  - Triton: G-RP = 0.520 ± 0.011
+- Clear filter ≈ Gaia G band（论文正式确认）
+- 论文推荐（Section 4.3 第2点）:
+  "If a clear filter is employed, it is preferable to transform
+   the instrumental c-i color to G-RP color."
+- 多种仪器色→标准色转换（Table 2）:
+  b-r → BP-RP (RMS=0.021)
+  b-i → BP-RP (RMS=0.015, 最优)
+  v-i → BP-RP (RMS=0.023)
+  c-r → G-RP  (RMS=0.046)
+  c-i → G-RP  (RMS=0.017, 最优)
+- 参考星筛选: SNR > 100, e_BPmag < 0.01
+- 结论: G-RP 有直接文献支撑用于 Clear filter 的 DCR 校正
+
+────────────────────────────────────────
+第 3 篇: Fang 2025 MNRAS 543
+"Improved precise positions of Apophis in 2013"
+────────────────────────────────────────
+- 使用的色指数: BP-RP（唯一），Gaia DR3
+- B filter: DCR 曲线 = Δn(c) 的二阶多项式，c = BP-RP
+- N (no) filter: 32参数板模型，DCR 系数 × BP-RP 嵌入
+- 关键数据: 这就是你的 Apophis 2013 数据来源！
+  - Set1: Johnson-B filter, ZD=31-50°, 曝光20-40s
+  - Set2: N (no) filter, ZD=20-29°, 曝光120s
+  - Mean CI of reference stars ≈ 1.09-1.41 mag (BP-RP)
+  - Apophis CI ≈ 1.00 mag (BP-RP, 由文献平均得出)
+- DCR 校正效果与目标和参考星的颜色差有关（Table 3 关键结论）
+- 拖尾效应: modified moment method 优于 Gaussian fitting
+- 未提到: BP-G, G-RP, nueff, Teff, 2MASS
+- 结论: 无新特征，但确认了你的数据背景
+
+────────────────────────────────────────
+第 4 篇: Peng 2025 中国科学 55(10)
+"大气较差颜色折射的建模及其在天体测量中的应用"
+────────────────────────────────────────
+- 使用的色指数: Bp-Rp（唯一），Gaia DR3
+- DCR 颜色曲线:
+  - 二阶: F(c) = -0.16420×c + 0.01951×c², 拟合误差 0.00414
+  - 三阶: F(c) = -0.16969×c + 0.00846×c² + 0.00269×c³, 拟合误差 0.00410
+  - 论文选用三阶多项式
+- 参考星筛选: Gmag < 16, RUWE < 1.5
+  ⭐ RUWE 首次出现！可作为数据质量筛选条件
+- 空滤光片(Clear) 80s 短曝光 DCR校正后 > I滤光片 120s 长曝光
+  → 证明 Clear filter + DCR 校正的优越性
+- J6 (Himalia): c = 0.85±0.01 (Bp-Rp)
+- S9 (Phoebe): c = 0.81±0.02 (Bp-Rp)
+- 关键结论（第6节）: "DCR本质上取决于望远镜光学系统特性、
+  CCD照相机以及所用的滤光片的光学响应"
+- 未提到: BP-G, G-RP, nueff, Teff, 2MASS
+- 结论: 无新 DCR 特征，但 RUWE<1.5 可用于参考星质量筛选
+
+────────────────────────────────────────
+第 5 篇: Zheng 2025 AJ 169
+"A Refined Astrometric Approach Based on the Precision Premium"
+────────────────────────────────────────
+- 本文主题: 精度溢价加权方案，非 DCR 专题论文
+- DCR 仅作为"静态误差"之一被简要提及（Section 2 第48行）
+- 第181行关键句: "the correction for the DCR effects of Himalia
+  is based on the BP-RP derived by Guo et al. (2023a)"
+  → 仍然使用 BP-RP
+- Fig 7: "Residual vs (BP-RP)_Gaia before and after DCR correction,
+  based on stars brighter than 16 Gmag"
+  → 再次确认 Gmag<16 作为筛选条件
+- 未提到: BP-G, G-RP, nueff, Teff, 2MASS, 任何新色指数
+- 结论: 无新 DCR 特征
+
+────────────────────────────────────────
+第 6 篇: Fang 2025 P&SS 260
+"Astrometric performance of the five major uranian satellites
+ using a narrow-band Methane filter"
+────────────────────────────────────────
+- 使用的色指数: BP-RP（唯一），Gaia 系统
+- DCR 公式 (Eq.3): DCR = (a1 + a2*CI) × tan(z), CI = BP-RP
+  ⭐ 注意: 这里 DCR 对 CI 是一阶线性！与 Lu/Peng 的二/三阶不同
+- 三种滤光片对比: Methane (889nm, 15nm宽) / Clear / Cousins-I
+  - Methane: DCR 系数 ≈ 0（窄带，理论预期）
+  - Clear: DCR 系数显著（~-86 to -114 mas/mag）
+  - I: DCR 可忽略（小天顶距观测）
+- 测量了天王星四颗亮卫星的 BP-RP 色指数（Table 4）
+- SNR 与天体测量误差: FWHM/SNR ∝ 天体测量误差
+  → SNR 可作为数据质量指标
+- 推荐: 视星等 < 15 mag 时使用 Methane 滤光片（SNR≈55, 200s曝光）
+- 未提到: BP-G, G-RP, nueff, Teff, 2MASS
+- 结论: 无新 DCR 特征
+
+============================================================
+============================================================
+  【6 篇论文全文阅读总结】
+============================================================
+
+一、所有论文使用的 DCR 色指数:
+   - 6/6 篇均使用 BP-RP 作为 DCR 建模的色指数
+   - 仅 Fang 2025 AJ 额外使用了 G-RP（Clear filter → G-RP）
+   - 没有任何论文使用 BP-G、nueff、Teff、2MASS 等
+
+二、有文献支撑的特征:
+   ✅ BP-RP    — 所有论文
+   ✅ G-RP     — Fang 2025 AJ（Clear filter 推荐）
+   ✅ tan(z)   — 所有论文
+   ✅ zenith_distance — 所有论文
+
+三、有文献支撑的数据质量筛选条件:
+   ✅ Gmag < 16       — Lu, Peng, Zheng
+   ✅ RUWE < 1.5      — Peng 2025 中国科学
+   ✅ SNR > 100       — Lu, Fang AJ
+   ✅ e_BPmag < 0.01  — Fang AJ
+
+四、无文献支撑但有物理意义的候选特征（需导师确认）:
+   ⚠️ BP-G     — BP-RP = (BP-G) + (G-RP) 的自然分解
+   ⚠️ nueff    — Gaia 有效波数，直接描述等效波长
+   ⚠️ Teff     — 有效温度，决定 SED 形状
+
+五、DCR 经验公式汇总:
+   - Lu 2025:  F(c) = a0 + a1*c + a2*c²（二阶）
+   - Peng 2025: F(c) = a1*c + a2*c² + a3*c³（三阶）
+   - Fang P&SS: DCR = (a1 + a2*c) × tan(z)（一阶）
+   → DCR-CI 关系是非线性的，FCNN 可以自动学习
+============================================================

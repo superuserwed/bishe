@@ -28,10 +28,28 @@ class DCRDataset(Dataset):
         return self.X[idx], self.y[idx]
 
 
+class _ResBlock(nn.Module):
+    """残差块: LeakyReLU( BN(Linear(x)) + skip(x) ) → Dropout。"""
+
+    def __init__(self, in_dim: int, out_dim: int, dropout_rate: float):
+        super().__init__()
+        self.fc = nn.Linear(in_dim, out_dim)
+        self.bn = nn.BatchNorm1d(out_dim)
+        self.act = nn.LeakyReLU(0.1)
+        self.drop = nn.Dropout(p=dropout_rate)
+        # 维度不匹配时用线性投影做 skip connection
+        self.skip = nn.Linear(in_dim, out_dim) if in_dim != out_dim else nn.Identity()
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        out = self.act(self.bn(self.fc(x)) + self.skip(x))
+        return self.drop(out)
+
+
 class DCRNet(nn.Module):
     """
-    全连接神经网络 (LeCun et al., 2015 [6])。
-    架构: Input → [Linear → BatchNorm → ReLU → Dropout] × N → Output(1)
+    带残差连接的全连接神经网络 (LeCun et al., 2015 [6]; He et al., 2016)。
+    架构: Input → [ResBlock] × N → Dropout → Output(1)
+    残差连接缓解深层网络梯度退化，LeakyReLU 避免神经元死亡。
     天文领域 DNN 应用参考 Gómez et al. (2020) [7]。
     """
 
@@ -44,19 +62,16 @@ class DCRNet(nn.Module):
         super().__init__()
         if hidden_dims is None:
             hidden_dims = [128, 64, 32]
-        layers: List[nn.Module] = []
+        blocks: List[nn.Module] = []
         prev_dim = input_dim
         for h_dim in hidden_dims:
-            layers.extend([
-                nn.Linear(prev_dim, h_dim),
-                nn.BatchNorm1d(h_dim),
-                nn.ReLU(),
-                nn.Dropout(p=dropout_rate),
-            ])
+            blocks.append(_ResBlock(prev_dim, h_dim, dropout_rate))
             prev_dim = h_dim
-        layers.append(nn.Linear(prev_dim, 1))
-        self.network = nn.Sequential(*layers)
+        self.blocks = nn.ModuleList(blocks)
+        self.head = nn.Linear(prev_dim, 1)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        for block in self.blocks:
+            x = block(x)
         # squeeze(-1): (batch, 1) → (batch,)，与 y_batch shape 对齐
-        return self.network(x).squeeze(-1)
+        return self.head(x).squeeze(-1)
