@@ -30,6 +30,10 @@ def preprocess_features(df: pd.DataFrame) -> pd.DataFrame:
         df_out["P_over_T"] = (
             df_out["pressure"] / (df_out["temperature"] + 273.15)
         )
+    # 滤光片类型 One-Hot 编码: 不同波段的有效波长不同，DCR 强度差异显著
+    if "filter_type" in df_out.columns:
+        for ft in ["N", "B", "I", "R"]:
+            df_out[f"filter_{ft}"] = (df_out["filter_type"] == ft).astype(float)
     return df_out
 
 

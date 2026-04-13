@@ -12,6 +12,21 @@ REAL_DATA_DIR = (
     r"\StarDCR_ultra\StarDCR_ultra\AddBpRp2ReduceFile_2\single_file"
 )
 
+# ── 数据筛选: 只保留 2.4m 望远镜数据 ──
+# 去除 1m (M23)、GDC 望远镜数据、重复的 apophis_130204_I
+DATA_FOLDER_FILTER_MAP = {
+    "apophis_130218_302": "N",       # Apophis 2013/02-03, 宽波段 (无滤光片)
+    "apophis_130204_all": "mixed",   # Apophis 2013/02/04, B+I 按文件编号分配
+    "s9_140426_15":       "R",       # 土卫九 Phoebe 2014/04, R 波段
+}
+# apophis_130204_all 内按 FITS 编号区分滤光片 (与指导教师确认)
+# YFwb030357 ~ YFwb030389: I 滤光片;  YFwb030390 ~ YFwb030430: B 滤光片
+APOPHIS_204_FILTER_RANGES = {
+    "I": (30357, 30389),
+    "B": (30390, 30430),
+}
+FILTER_TYPES = ["N", "B", "I", "R"]  # 所有滤光片类别 (One-Hot 编码用)
+
 # ── 训练超参数 ──
 BATCH_SIZE = 128
 MAX_EPOCHS = 500

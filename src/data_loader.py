@@ -2,8 +2,9 @@
 """
 数据加载模块：真实观测数据读取 & 模拟数据生成。
 """
+import re
 from pathlib import Path
-from typing import List, Optional
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -20,9 +21,43 @@ def _is_numeric(s: str) -> bool:
         return False
 
 
-def load_real_data(data_dir: str) -> pd.DataFrame:
+def _resolve_filter_type(
+    folder_name: str,
+    filename: str,
+    folder_filter_map: Dict[str, str],
+    filter_ranges: Optional[Dict[str, Tuple[int, int]]] = None,
+) -> Optional[str]:
+    """
+    根据文件夹名和文件名确定滤光片类型。
+
+    对于 "mixed" 文件夹，从文件名提取 FITS 编号并按 filter_ranges 分配。
+    """
+    ftype = folder_filter_map.get(folder_name)
+    if ftype == "mixed" and filter_ranges:
+        nums = re.findall(r'\d+', Path(filename).stem)
+        if nums:
+            fits_num = int(nums[0])
+            for ft, (lo, hi) in filter_ranges.items():
+                if lo <= fits_num <= hi:
+                    return ft
+        return None  # 编号不在已知范围内，跳过
+    return ftype
+
+
+def load_real_data(
+    data_dir: str,
+    folder_filter_map: Optional[Dict[str, str]] = None,
+    filter_ranges: Optional[Dict[str, Tuple[int, int]]] = None,
+) -> pd.DataFrame:
     """
     从学长处理后的 single_file 格式文件中读取真实观测数据。
+
+    Args:
+        data_dir: 数据根目录 (single_file/)
+        folder_filter_map: {文件夹名: 滤光片类型}。
+            若提供，仅读取指定文件夹; 值为 "mixed" 时按 filter_ranges 分配。
+        filter_ranges: 混合文件夹的 FITS 编号→滤光片映射。
+            格式: {"I": (30357, 30389), "B": (30390, 30430)}
 
     文件格式（每个 .txt 对应一次曝光）:
         Header 行（空格分隔）:
@@ -38,17 +73,42 @@ def load_real_data(data_dir: str) -> pd.DataFrame:
             Col13: RP mag
 
     返回 DataFrame，列: exposure_id, zenith_distance, color_index, bp_g, g_rp,
-                       g_mag, ra_oc, dec_oc
+                       g_mag, ra_oc, dec_oc[, filter_type]
     """
     records: List[dict] = []
     data_path = Path(data_dir)
-    txt_files = sorted(data_path.rglob("*.txt"))
+
+    # 确定要读取的文件列表
+    if folder_filter_map:
+        txt_files: List[Path] = []
+        for folder_name in folder_filter_map:
+            folder_path = data_path / folder_name
+            if folder_path.exists():
+                txt_files.extend(sorted(folder_path.glob("*.txt")))
+            else:
+                print(f"  [警告] 文件夹不存在: {folder_path}")
+        txt_files.sort()
+    else:
+        txt_files = sorted(data_path.rglob("*.txt"))
 
     if not txt_files:
         raise FileNotFoundError(f"在 {data_dir} 下未找到任何 .txt 文件")
 
+    n_skipped = 0
     for txt_file in txt_files:
         zenith_distance: Optional[float] = None
+
+        # 确定该文件的滤光片类型
+        filter_type: Optional[str] = None
+        if folder_filter_map:
+            folder_name = txt_file.parent.name
+            filter_type = _resolve_filter_type(
+                folder_name, txt_file.name, folder_filter_map, filter_ranges
+            )
+            if filter_type is None:
+                n_skipped += 1
+                continue  # 无法确定滤光片的文件跳过
+
         try:
             with open(txt_file, mode="r", encoding="utf-8", errors="ignore") as f:
                 for line in f:
@@ -69,7 +129,7 @@ def load_real_data(data_dir: str) -> pd.DataFrame:
                             g_mag = float(tokens[5])
                             bp = float(tokens[12])
                             rp = float(tokens[13])
-                            records.append({
+                            record = {
                                 "exposure_id":     txt_file.name,
                                 "zenith_distance": zenith_distance,
                                 "color_index":     bp - rp,   # BP-RP: 传统单色指数
@@ -78,7 +138,10 @@ def load_real_data(data_dir: str) -> pd.DataFrame:
                                 "g_mag":           g_mag,      # G 星等，信噪比代理量
                                 "ra_oc":           float(tokens[10]),
                                 "dec_oc":          float(tokens[11]),
-                            })
+                            }
+                            if filter_type:
+                                record["filter_type"] = filter_type
+                            records.append(record)
                         except ValueError:
                             continue
         except OSError:
@@ -88,6 +151,10 @@ def load_real_data(data_dir: str) -> pd.DataFrame:
     n_files = len(txt_files)
     print(f"  [真实数据] 读取完成: {len(df):,} 个星-曝光对，"
           f"来自 {n_files} 个曝光文件")
+    if n_skipped:
+        print(f"  [跳过] {n_skipped} 个文件无法确定滤光片类型")
+    if "filter_type" in df.columns:
+        print(f"  [滤光片分布] {df['filter_type'].value_counts().to_dict()}")
     return df
 
 

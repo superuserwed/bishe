@@ -104,11 +104,16 @@ def main(mode: str = "auto") -> None:
 
     if using_real_data:
         print(f"  [数据源] 真实观测数据: {cfg.REAL_DATA_DIR}")
-        df_raw = load_real_data(cfg.REAL_DATA_DIR)
+        df_raw = load_real_data(
+            cfg.REAL_DATA_DIR,
+            folder_filter_map=cfg.DATA_FOLDER_FILTER_MAP,
+            filter_ranges=cfg.APOPHIS_204_FILTER_RANGES,
+        )
         target_col = "dec_oc"
         feature_names = [
             "zenith_distance", "color_index", "bp_g", "g_rp", "tan_z",
             "bp_g_tan_z", "g_rp_tan_z",  # 交互特征: DCR ∝ Δn(λ)×tan(z)
+            "filter_N", "filter_B", "filter_I", "filter_R",  # 滤光片 One-Hot
         ]
         outlier_cols  = ["color_index", "bp_g", "g_rp", "tan_z", "dec_oc"]
         print(f"  特征: {feature_names}  目标: {target_col}")
